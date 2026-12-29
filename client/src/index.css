@@ -1,24 +1,83 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-blue: #0052B4;
-  --color-brand-navy: #0F172A;
-  --color-brand-green: #009A44;
-  --color-brand-red: #D91B24;
+  /* ShED Forum Official Logo Palette */
+  --color-shed-blue: #0050A0;
+  --color-shed-blue-deep: #003B78;
+  --color-shed-blue-tint: #EBF2FA;
+  --color-shed-green: #008830;
+  --color-shed-green-tint: #EAF5EE;
+  --color-shed-red: #D90416;
+  --color-shed-red-tint: #FCECED;
+  --color-shed-sky: #00B0F8;
+
+  /* Clean Luminous Pratham-Style Surfaces */
+  --color-paper: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-surface-warm: #F4F6F9;
+  --color-ink: #121820;
+  --color-ink-muted: #4E5A68;
+  --color-rule: #D6DCE3;
+  --color-rule-soft: #E8ECF0;
+
+  /* Legacy alias mappings for existing inner pages */
+  --color-brand-blue: #0050A0;
+  --color-brand-navy: #121820;
+  --color-brand-green: #008830;
+  --color-brand-red: #D90416;
+
+  /* Typography */
+  --font-display: 'Marcellus', Georgia, serif;
+  --font-serif: 'Libre Caslon Text', Georgia, serif;
+  --font-sans: 'Archivo', Arial, Helvetica, sans-serif;
 }
 
-html, body {
-  background-color: #FFFFFF;
-  color: #1E293B;
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  overflow-x: hidden;
-  max-width: 100vw;
-  width: 100%;
-  -webkit-tap-highlight-color: transparent;
-  -webkit-font-smoothing: antialiased;
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    caret-color: var(--color-shed-blue);
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    width: 100%;
+    max-width: 100vw;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+
+  h4, h5, h6 {
+    font-family: var(--font-sans);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--color-shed-blue);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-shed-blue);
+    color: #FFFFFF;
+  }
 }
 
-/* Hide scrollbars for horizontal filter rows on touch & mobile while preserving scrollability */
+/* Hide scrollbars for horizontal filter rows on touch & mobile */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -27,76 +86,108 @@ html, body {
   scrollbar-width: none;
 }
 
-h1, h2, h3 {
-  font-family: 'Lora', Georgia, serif;
-  letter-spacing: -0.01em;
+/* Editorial utility classes (thebugs.in grammar) */
+.editorial-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
 }
 
-h4, h5, h6 {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  letter-spacing: -0.01em;
+.editorial-rule {
+  border-color: var(--color-rule);
 }
 
-.font-serif-heading, .font-editorial {
-  font-family: 'Lora', Georgia, serif;
+.editorial-dotted-top {
+  border-top: 2px dotted var(--color-rule);
+}
+
+.editorial-dotted-bottom {
+  border-bottom: 2px dotted var(--color-rule);
+}
+
+.editorial-kicker {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 2px;
+}
+
+.editorial-kicker-blue {
+  background-color: var(--color-shed-blue-tint);
+  color: var(--color-shed-blue);
+}
+
+.editorial-kicker-green {
+  background-color: var(--color-shed-green-tint);
+  color: var(--color-shed-green);
+}
+
+.editorial-kicker-red {
+  background-color: var(--color-shed-red-tint);
+  color: var(--color-shed-red);
+}
+
+.editorial-link {
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif-heading,
+.font-editorial {
+  font-family: var(--font-display);
+}
+
+.font-reading {
+  font-family: var(--font-serif);
 }
 
 .font-sans-heading {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-sans);
 }
 
 .font-pratham-handwriting {
-  font-family: 'Caveat', cursive;
+  font-family: var(--font-serif);
+  font-style: italic;
 }
 
-.font-pratham-condensed {
-  font-family: 'Amatic SC', cursive;
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
-/* Clean Editorial NGO Utility Classes */
-.ngo-hero-bg {
-  background-color: #FFFFFF;
-}
-
+/* Flat editorial card compatibility for inner pages */
 .ngo-card {
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-  transition: all 0.3s ease;
+  background: var(--color-surface);
+  border: 1px solid var(--color-rule-soft);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .ngo-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
-  border-color: #CBD5E1;
+  border-color: var(--color-rule);
 }
 
-.ngo-badge-blue {
-  background-color: #EFF6FF;
-  color: #0052B4;
-  border: 1px solid #BFDBFE;
-}
-
-.ngo-badge-green {
-  background-color: #ECFDF5;
-  color: #009A44;
-  border: 1px solid #A7F3D0;
-}
-
-.ngo-badge-red {
-  background-color: #FEF2F2;
-  color: #D91B24;
-  border: 1px solid #FECACA;
-}
-
-/* Custom Scrollbar */
+/* Subtle custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #F8FAFC;
+  background: var(--color-paper);
 }
 ::-webkit-scrollbar-thumb {
-  background: #0052B4;
+  background: #A9A49A;
   border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-shed-blue);
 }

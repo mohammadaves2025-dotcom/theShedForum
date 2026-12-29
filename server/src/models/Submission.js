@@ -57,5 +57,9 @@ const submissionSchema = new mongoose.Schema({
   toObject: { virtuals: true }
 });
 
+submissionSchema.index({ createdAt: -1 });
+submissionSchema.index({ status: 1, createdAt: -1 });
+submissionSchema.index({ university: 1, createdAt: -1 });
+
 // Avoid model recompilation errors in serverless environments
 export const Submission = mongoose.models.Submission || mongoose.model('Submission', submissionSchema);

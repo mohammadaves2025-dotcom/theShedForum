@@ -513,7 +513,7 @@ export const UnitDetailPage: React.FC<UnitDetailPageProps> = ({ unitIdProp, onOp
   if (loading) {
     return (
       <div className="max-w-7xl mx-auto px-4 py-24 text-center">
-        <div className="inline-block animate-spin text-[#0052B4]">
+        <div className="inline-block animate-spin text-[#0050A0]">
           <GraduationCap className="w-12 h-12" />
         </div>
         <p className="text-xs text-slate-500 mt-2 font-bold">Loading Unit Details...</p>
@@ -526,7 +526,7 @@ export const UnitDetailPage: React.FC<UnitDetailPageProps> = ({ unitIdProp, onOp
       <div className="max-w-7xl mx-auto px-4 py-24 text-center space-y-4">
         <h2 className="text-2xl font-black text-slate-900">Unit Not Found</h2>
         <p className="text-xs text-slate-600 font-medium">The requested university unit page could not be located.</p>
-        <Link to="/units" className="inline-flex items-center gap-2 bg-[#0052B4] text-white text-xs px-5 py-2.5 rounded-xl font-black">
+        <Link to="/units" className="inline-flex items-center gap-2 bg-[#0050A0] text-white text-xs px-5 py-2.5 rounded-xl font-black">
           <ArrowLeft className="w-4 h-4" />
           <span>Back to All Units</span>
         </Link>
@@ -554,11 +554,11 @@ export const UnitDetailPage: React.FC<UnitDetailPageProps> = ({ unitIdProp, onOp
     switch (color) {
       case 'blue':
         return {
-          badge: 'bg-blue-50 text-[#0052B4] border-blue-200',
-          avatar: 'bg-gradient-to-br from-[#0052B4] to-blue-700 text-white',
-          iconBg: 'bg-blue-100 text-[#0052B4]',
-          accentBorder: 'border-l-4 border-l-[#0052B4]',
-          checkColor: 'text-[#0052B4]'
+          badge: 'bg-blue-50 text-[#0050A0] border-blue-200',
+          avatar: 'bg-gradient-to-br from-[#0050A0] to-blue-700 text-white',
+          iconBg: 'bg-blue-100 text-[#0050A0]',
+          accentBorder: 'border-l-4 border-l-[#0050A0]',
+          checkColor: 'text-[#0050A0]'
         };
       case 'emerald':
         return {
@@ -570,19 +570,19 @@ export const UnitDetailPage: React.FC<UnitDetailPageProps> = ({ unitIdProp, onOp
         };
       case 'amber':
         return {
-          badge: 'bg-amber-50 text-amber-900 border-amber-200',
-          avatar: 'bg-gradient-to-br from-amber-500 to-orange-600 text-white',
-          iconBg: 'bg-amber-100 text-amber-800',
-          accentBorder: 'border-l-4 border-l-amber-500',
-          checkColor: 'text-amber-600'
+          badge: 'bg-[#EBF2FA] text-[#0050A0] border-[#BFD4EC]',
+          avatar: 'bg-[#0050A0] text-white',
+          iconBg: 'bg-[#EBF2FA] text-[#0050A0]',
+          accentBorder: 'border border-[#BFD4EC]',
+          checkColor: 'text-[#0050A0]'
         };
       case 'purple':
         return {
-          badge: 'bg-purple-50 text-purple-900 border-purple-200',
-          avatar: 'bg-gradient-to-br from-purple-600 to-indigo-700 text-white',
-          iconBg: 'bg-purple-100 text-purple-700',
-          accentBorder: 'border-l-4 border-l-purple-600',
-          checkColor: 'text-purple-600'
+          badge: 'bg-[#EBF2FA] text-[#0050A0] border-[#BFD4EC]',
+          avatar: 'bg-[#0050A0] text-white',
+          iconBg: 'bg-[#EBF2FA] text-[#0050A0]',
+          accentBorder: 'border border-[#BFD4EC]',
+          checkColor: 'text-[#0050A0]'
         };
     }
   };
@@ -591,17 +591,18 @@ export const UnitDetailPage: React.FC<UnitDetailPageProps> = ({ unitIdProp, onOp
     <div className="bg-white min-h-screen">
       {/* --- PRATHAM-STYLE TOP HERO BANNER --- */}
       <PageHeroBanner
-        image={images[0] || "/gallery/jmi-unit/jmi-group-centenary-gate-01.jpg"}
-        badgeText={`${unit.code} UNIT`}
+        image={images[0] || "/images/hero/hero-1.jpg"}
+        badgeText={`${unit.code} Unit`}
+        subtitle={unit.name}
         alt={unit.name}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
 
         {/* ── Top Navigation & Campus Quick Switcher ─────────────────── */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-slate-50/90 backdrop-blur-xs p-3.5 sm:p-4 rounded-2xl border border-slate-200">
-          <Link to="/units" className="inline-flex items-center gap-2 text-xs font-black text-slate-700 hover:text-[#0052B4] transition-colors shrink-0">
-            <ArrowLeft className="w-4 h-4 text-[#0052B4]" />
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-slate-50/90 backdrop-blur-xs p-3.5 sm:p-4 rounded-[4px] border border-slate-200">
+          <Link to="/units" className="inline-flex items-center gap-2 text-xs font-black text-slate-700 hover:text-[#0050A0] transition-colors shrink-0">
+            <ArrowLeft className="w-4 h-4 text-[#0050A0]" />
             <span>Back to All 7 Units</span>
           </Link>
 
@@ -626,8 +627,8 @@ export const UnitDetailPage: React.FC<UnitDetailPageProps> = ({ unitIdProp, onOp
                   to={`/${u.id}`}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
                     isSelected
-                      ? 'bg-[#0052B4] text-white shadow-sm ring-2 ring-blue-300/50'
-                      : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200/80 hover:text-[#0052B4]'
+                      ? 'bg-[#0050A0] text-white shadow-sm ring-2 ring-blue-300/50'
+                      : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200/80 hover:text-[#0050A0]'
                   }`}
                 >
                   <img
@@ -644,7 +645,7 @@ export const UnitDetailPage: React.FC<UnitDetailPageProps> = ({ unitIdProp, onOp
         </div>
 
         {/* ── Main Editorial Overview Card (Redesigned with Official University Logo) ── */}
-        <div className="bg-white rounded-3xl p-6 sm:p-10 lg:p-12 border border-slate-200 shadow-sm space-y-8 relative overflow-hidden">
+        <div className="bg-white rounded-[6px] p-6 sm:p-10 lg:p-12 border border-slate-200 shadow-sm space-y-8 relative overflow-hidden">
           
           {/* Background Watermark Crest */}
           <img
@@ -659,7 +660,7 @@ export const UnitDetailPage: React.FC<UnitDetailPageProps> = ({ unitIdProp, onOp
             
             {/* Floating Official Crest Seal Card */}
             <div className="shrink-0 relative group self-center md:self-start">
-              <div className="w-24 h-24 sm:w-32 sm:h-32 bg-white rounded-3xl p-3 sm:p-4 shadow-xl border border-slate-200/90 ring-8 ring-blue-50/70 flex items-center justify-center transition-all duration-300 group-hover:scale-105 group-hover:shadow-2xl">
+              <div className="w-24 h-24 sm:w-32 sm:h-32 bg-white rounded-[6px] p-3 sm:p-4 shadow-sm border border-slate-200/90 ring-8 ring-blue-50/70 flex items-center justify-center transition-all duration-300 group-hover:scale-105 group-hover:shadow-sm">
                 <img
                   src={unit.logo || `/logos/universities/${unit.code.toLowerCase().replace(/[^a-z]/g, '')}.png`}
                   alt={`${unit.name} Crest`}
@@ -671,7 +672,7 @@ export const UnitDetailPage: React.FC<UnitDetailPageProps> = ({ unitIdProp, onOp
                 />
               </div>
               <div className="absolute -bottom-2.5 inset-x-0 flex justify-center">
-                <span className="text-[9px] font-black uppercase tracking-wider bg-slate-900 text-amber-300 px-2.5 py-0.5 rounded-full shadow-md whitespace-nowrap">
+                <span className="text-[9px] font-black uppercase tracking-wider bg-slate-900 text-[#DCE9F7] px-2.5 py-0.5 rounded-full shadow-md whitespace-nowrap">
                   Official Seal
                 </span>
               </div>
@@ -680,8 +681,8 @@ export const UnitDetailPage: React.FC<UnitDetailPageProps> = ({ unitIdProp, onOp
             {/* Title & Institutional Badges */}
             <div className="space-y-3.5 flex-1 text-center md:text-left">
               <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
-                <span className="text-xs font-bold text-[#0052B4] bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200 shadow-xs flex items-center gap-1.5">
-                  <Calendar className="w-3.5 h-3.5 text-[#0052B4]" />
+                <span className="text-xs font-bold text-[#0050A0] bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200 shadow-xs flex items-center gap-1.5">
+                  <Calendar className="w-3.5 h-3.5 text-[#0050A0]" />
                   Established {unit.established}
                 </span>
                 <span className="text-xs font-bold text-slate-800 bg-slate-100 px-3.5 py-1 rounded-full border border-slate-200">
@@ -691,8 +692,8 @@ export const UnitDetailPage: React.FC<UnitDetailPageProps> = ({ unitIdProp, onOp
                   <BadgeCheck className="w-3.5 h-3.5 text-emerald-600" />
                   Recognized Central University
                 </span>
-                <span className="text-xs font-bold text-amber-800 bg-amber-50 px-3.5 py-1 rounded-full border border-amber-200 flex items-center gap-1">
-                  <Building2 className="w-3.5 h-3.5 text-amber-700" />
+                <span className="text-xs font-bold text-[#0050A0] bg-[#EBF2FA] px-3.5 py-1 rounded-full border border-[#BFD4EC] flex items-center gap-1">
+                  <Building2 className="w-3.5 h-3.5 text-[#0050A0]" />
                   CWC Governance
                 </span>
               </div>
@@ -709,37 +710,37 @@ export const UnitDetailPage: React.FC<UnitDetailPageProps> = ({ unitIdProp, onOp
 
           {/* ── Key Campus Stat Cards (4 Pillars) ────────────────────── */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 relative z-10">
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-1">
+            <div className="p-4 rounded-[4px] bg-slate-50 border border-slate-200/90 space-y-1">
               <div className="flex items-center gap-2 text-slate-500">
-                <MapPin className="w-4 h-4 text-[#0052B4]" />
+                <MapPin className="w-4 h-4 text-[#0050A0]" />
                 <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">Campus City</span>
               </div>
               <p className="text-sm sm:text-base font-black text-slate-900 truncate">{unit.location}</p>
               <p className="text-[11px] text-slate-500 font-medium">Residential Campus</p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-100 space-y-1">
+            <div className="p-4 rounded-[4px] bg-emerald-50/50 border border-emerald-100 space-y-1">
               <div className="flex items-center gap-2 text-emerald-700">
-                <Users className="w-4 h-4 text-[#009A44]" />
+                <Users className="w-4 h-4 text-[#008830]" />
                 <span className="text-[10px] font-black uppercase tracking-wider text-emerald-800">Student Body</span>
               </div>
               <p className="text-sm sm:text-base font-black text-emerald-950">{unit.studentsCount}+ Active Scholars</p>
               <p className="text-[11px] text-emerald-700 font-medium">UG • PG • Ph.D. Fellows</p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-blue-50/50 border border-blue-100 space-y-1">
+            <div className="p-4 rounded-[4px] bg-blue-50/50 border border-blue-100 space-y-1">
               <div className="flex items-center gap-2 text-blue-700">
-                <GraduationCap className="w-4 h-4 text-[#0052B4]" />
+                <GraduationCap className="w-4 h-4 text-[#0050A0]" />
                 <span className="text-[10px] font-black uppercase tracking-wider text-blue-800">Unit Foundation</span>
               </div>
               <p className="text-sm sm:text-base font-black text-slate-900">Year {unit.established}</p>
               <p className="text-[11px] text-slate-500 font-medium">{unit.isFirstUnit ? 'Founding First Chapter' : 'Premier University Chapter'}</p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-amber-50/50 border border-amber-100 space-y-1">
-              <div className="flex items-center gap-2 text-amber-800">
-                <ShieldCheck className="w-4 h-4 text-amber-700" />
-                <span className="text-[10px] font-black uppercase tracking-wider text-amber-800">Governance</span>
+            <div className="p-4 rounded-[4px] bg-[#EBF2FA]/50 border border-[#BFD4EC] space-y-1">
+              <div className="flex items-center gap-2 text-[#0050A0]">
+                <ShieldCheck className="w-4 h-4 text-[#0050A0]" />
+                <span className="text-[10px] font-black uppercase tracking-wider text-[#0050A0]">Governance</span>
               </div>
               <p className="text-sm sm:text-base font-black text-slate-900">4-Member UWC Board</p>
               <p className="text-[11px] text-slate-500 font-medium">CWC Apex Oversight</p>
@@ -751,9 +752,9 @@ export const UnitDetailPage: React.FC<UnitDetailPageProps> = ({ unitIdProp, onOp
             <div className="flex flex-wrap items-center gap-3">
               <button
                 onClick={onOpenHelpdesk}
-                className="inline-flex items-center gap-2 bg-[#0052B4] hover:bg-[#003D87] text-white font-black py-3.5 px-6 rounded-xl text-xs transition-all shadow-md active:scale-95 cursor-pointer"
+                className="inline-flex items-center gap-2 bg-[#0050A0] hover:bg-[#003B78] text-white font-black py-3.5 px-6 rounded-xl text-xs transition-all shadow-md active:scale-95 cursor-pointer"
               >
-                <Sparkles className="w-4 h-4 text-amber-300" />
+                <Sparkles className="w-4 h-4 text-[#DCE9F7]" />
                 <span>Contact {unit.code} Helpdesk</span>
               </button>
 
@@ -764,14 +765,14 @@ export const UnitDetailPage: React.FC<UnitDetailPageProps> = ({ unitIdProp, onOp
                 }}
                 className="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3.5 px-5 rounded-xl text-xs transition-colors cursor-pointer"
               >
-                <UserCheck className="w-4 h-4 text-[#0052B4]" />
+                <UserCheck className="w-4 h-4 text-[#0050A0]" />
                 <span>View Campus Committee</span>
               </button>
             </div>
 
             {hasImages && (
               <div className="flex items-center gap-2 text-xs font-bold text-slate-600 bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200">
-                <Camera className="w-4 h-4 text-[#0052B4]" />
+                <Camera className="w-4 h-4 text-[#0050A0]" />
                 <span>{images.length} Archival Photographs</span>
               </div>
             )}
@@ -782,20 +783,20 @@ export const UnitDetailPage: React.FC<UnitDetailPageProps> = ({ unitIdProp, onOp
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
         {/* Left Column: Key Functions & University Working Committee Showcase */}
-        <div className="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 space-y-8 shadow-sm">
+        <div className="lg:col-span-8 bg-white rounded-[6px] p-6 sm:p-8 border border-slate-200 space-y-8 shadow-sm">
           
           {/* Key Functions */}
           <div className="space-y-4">
             <h2 className="text-xl font-black text-slate-900 border-b border-slate-100 pb-3 flex items-center justify-between">
               <span>Unit Key Operational Functions</span>
-              <span className="text-xs font-bold text-[#0052B4] bg-blue-50 px-3 py-1 rounded-full border border-blue-100">
+              <span className="text-xs font-bold text-[#0050A0] bg-blue-50 px-3 py-1 rounded-full border border-blue-100">
                 Active Chapter
               </span>
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               {unit.highlights?.map((item: string, idx: number) => (
-                <div key={idx} className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-blue-200 hover:bg-blue-50/40 transition-colors flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-[#0052B4] shrink-0 mt-0.5" />
+                <div key={idx} className="p-4 rounded-[4px] bg-slate-50 border border-slate-200/80 hover:border-blue-200 hover:bg-blue-50/40 transition-colors flex items-start gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-[#0050A0] shrink-0 mt-0.5" />
                   <span className="text-xs sm:text-sm font-bold text-slate-800 leading-snug">{item}</span>
                 </div>
               ))}
@@ -815,8 +816,8 @@ export const UnitDetailPage: React.FC<UnitDetailPageProps> = ({ unitIdProp, onOp
                   Executive campus leadership managed under the Central Working Committee (CWC)
                 </p>
               </div>
-              <span className="text-[11px] font-bold text-[#0052B4] bg-blue-50 px-3 py-1 rounded-full border border-blue-200 w-fit flex items-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#0052B4]" />
+              <span className="text-[11px] font-bold text-[#0050A0] bg-blue-50 px-3 py-1 rounded-full border border-blue-200 w-fit flex items-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#0050A0]" />
                 <span>CWC Apex Oversight</span>
               </span>
             </div>
@@ -828,10 +829,10 @@ export const UnitDetailPage: React.FC<UnitDetailPageProps> = ({ unitIdProp, onOp
                 return (
                   <div
                     key={idx}
-                    className={`bg-white rounded-2xl p-5 border border-slate-200/90 hover:border-blue-300 hover:shadow-lg transition-all duration-300 flex items-center gap-4 relative group ${styling.accentBorder}`}
+                    className={`bg-white rounded-[4px] p-5 border border-slate-200/90 hover:border-blue-300 hover:shadow-xs transition-all duration-300 flex items-center gap-4 relative group ${styling.accentBorder}`}
                   >
                     {/* Modern Avatar with Initials & Role Mini-Icon */}
-                    <div className={`w-14 h-14 rounded-2xl flex items-center justify-center font-serif-heading font-bold text-lg shadow-sm shrink-0 relative ${styling.avatar}`}>
+                    <div className={`w-14 h-14 rounded-[4px] flex items-center justify-center font-serif-heading font-bold text-lg shadow-sm shrink-0 relative ${styling.avatar}`}>
                       {member.initials}
                       <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-white flex items-center justify-center shadow-xs border border-slate-100">
                         {getRoleIcon(member.iconType, 'w-3 h-3 text-slate-700')}
@@ -847,7 +848,7 @@ export const UnitDetailPage: React.FC<UnitDetailPageProps> = ({ unitIdProp, onOp
                         </span>
                       </div>
 
-                      <h4 className="text-base font-black text-slate-900 group-hover:text-[#0052B4] transition-colors truncate">
+                      <h4 className="text-base font-black text-slate-900 group-hover:text-[#0050A0] transition-colors truncate">
                         {member.name}
                       </h4>
 
@@ -864,7 +865,7 @@ export const UnitDetailPage: React.FC<UnitDetailPageProps> = ({ unitIdProp, onOp
         </div>
 
         {/* Right Column: Support Desk & CWC Liaison (With Watermark Crest) */}
-        <div className="relative overflow-hidden lg:col-span-4 bg-slate-50 rounded-3xl p-6 sm:p-7 border border-slate-200 space-y-6 shadow-sm self-start">
+        <div className="relative overflow-hidden lg:col-span-4 bg-slate-50 rounded-[6px] p-6 sm:p-7 border border-slate-200 space-y-6 shadow-sm self-start">
           {/* Subtle University Logo Watermark */}
           <img
             src={unit.logo || `/logos/universities/${unit.code.toLowerCase().replace(/[^a-z]/g, '')}.png`}
@@ -875,11 +876,11 @@ export const UnitDetailPage: React.FC<UnitDetailPageProps> = ({ unitIdProp, onOp
           />
 
           <div className="space-y-2 border-b border-slate-200 pb-4 relative z-10">
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#0052B4] bg-blue-50 px-2.5 py-0.5 rounded-md border border-blue-100">
+            <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#0050A0] bg-blue-50 px-2.5 py-0.5 rounded-md border border-blue-100">
               Direct Campus Desk
             </span>
             <h3 className="text-lg font-black text-slate-900 flex items-center gap-2">
-              <Mail className="w-5 h-5 text-[#0052B4]" />
+              <Mail className="w-5 h-5 text-[#0050A0]" />
               Unit Support Desk
             </h3>
             <p className="text-xs text-slate-600 leading-relaxed font-medium">
@@ -902,7 +903,7 @@ export const UnitDetailPage: React.FC<UnitDetailPageProps> = ({ unitIdProp, onOp
               <span className="block text-[10px] font-black uppercase tracking-wider text-slate-400">
                 Official Unit Email
               </span>
-              <span className="text-[#0052B4] font-mono font-bold block break-all">{unit.contactEmail}</span>
+              <span className="text-[#0050A0] font-mono font-bold block break-all">{unit.contactEmail}</span>
               <span className="text-[11px] text-slate-500 font-medium">
                 Monitored by Unit Secretary & Media Incharge
               </span>
@@ -923,9 +924,9 @@ export const UnitDetailPage: React.FC<UnitDetailPageProps> = ({ unitIdProp, onOp
           <div className="pt-2 space-y-3 border-t border-slate-200">
             <button
               onClick={onOpenHelpdesk}
-              className="w-full bg-[#0052B4] text-white font-black py-3.5 rounded-xl text-xs hover:bg-[#003D87] transition-all shadow-md flex items-center justify-center gap-2 active:scale-98"
+              className="w-full bg-[#0050A0] text-white font-black py-3.5 rounded-xl text-xs hover:bg-[#003B78] transition-all shadow-md flex items-center justify-center gap-2 active:scale-98"
             >
-              <Sparkles className="w-4 h-4 text-amber-300" />
+              <Sparkles className="w-4 h-4 text-[#DCE9F7]" />
               <span>Request Campus Assistance</span>
             </button>
             <p className="text-[11px] text-center text-slate-500 font-medium">
@@ -940,7 +941,7 @@ export const UnitDetailPage: React.FC<UnitDetailPageProps> = ({ unitIdProp, onOp
         <div className="space-y-5">
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-black text-slate-900 flex items-center gap-2">
-              <Images className="w-5 h-5 text-[#0052B4]" />
+              <Images className="w-5 h-5 text-[#0050A0]" />
               {unit.code} Photo Gallery
             </h2>
             <span className="text-xs font-semibold text-slate-400 bg-slate-100 px-3 py-1 rounded-full">
@@ -953,7 +954,7 @@ export const UnitDetailPage: React.FC<UnitDetailPageProps> = ({ unitIdProp, onOp
               <button
                 key={idx}
                 onClick={() => setLightboxIndex(idx)}
-                className="group relative overflow-hidden rounded-2xl border-2 border-transparent hover:border-[#0052B4]/40 transition-all duration-300 hover:shadow-xl hover:scale-[1.02] focus:outline-none"
+                className="group relative overflow-hidden rounded-[4px] border-2 border-transparent hover:border-[#0050A0]/40 transition-all duration-300 hover:shadow-sm hover:scale-[1.02] focus:outline-none"
                 style={{ height: idx % 3 === 1 ? '180px' : '140px' }}
               >
                 <img
@@ -963,9 +964,9 @@ export const UnitDetailPage: React.FC<UnitDetailPageProps> = ({ unitIdProp, onOp
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                 />
                 {/* Hover overlay */}
-                <div className="absolute inset-0 bg-[#0052B4]/0 group-hover:bg-[#0052B4]/20 transition-colors duration-200 flex items-center justify-center">
-                  <div className="w-9 h-9 bg-white rounded-full flex items-center justify-center shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 scale-75 group-hover:scale-100">
-                    <Camera className="w-4 h-4 text-[#0052B4]" />
+                <div className="absolute inset-0 bg-[#0050A0]/0 group-hover:bg-[#0050A0]/20 transition-colors duration-200 flex items-center justify-center">
+                  <div className="w-9 h-9 bg-white rounded-full flex items-center justify-center shadow-xs opacity-0 group-hover:opacity-100 transition-opacity duration-200 scale-75 group-hover:scale-100">
+                    <Camera className="w-4 h-4 text-[#0050A0]" />
                   </div>
                 </div>
                 {/* Index badge */}

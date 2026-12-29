@@ -99,7 +99,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
       icon: Briefcase,
       composition: "Placement Coordinator + Corporate Alumni Mentors + Civil Services Study Group Leads",
       desc: "Coordinates job-oriented technical bootcamps, resume clinics, mock interview circles, UPSC/BPSC study circles, and campus recruitment pipelines.",
-      accent: "border-amber-200 bg-amber-50/30"
+      accent: "border-[#BFD4EC] bg-[#EBF2FA]/30"
     },
     { 
       name: "Media & Strategic Communications Desk", 
@@ -107,7 +107,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
       icon: Megaphone,
       composition: "Media Incharge + Content Editors + Digital Designers + Video Documentation Volunteers",
       desc: "Manages real-time entrance alerts, verified university admission bulletins, press releases, quarterly newsletters, and field campaign documentation.",
-      accent: "border-purple-200 bg-purple-50/30"
+      accent: "border-[#BFD4EC] bg-[#EBF2FA]/30"
     }
   ];
 
@@ -119,7 +119,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
       badge: "Pre-Enrollment Stage",
       accentBorder: "border-blue-300",
       accentBg: "bg-blue-50/60",
-      accentText: "text-[#0052B4]",
+      accentText: "text-[#0050A0]",
       icon: GraduationCap,
       description: "Intensive grassroots mobilization across Seemanchal villages, online CUET entrance preparation, and 24/7 helpdesks at premier central university gates.",
       cohort: "Targeting Class 12th & Undergraduate Aspirants across Seemanchal",
@@ -149,7 +149,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
       badge: "Campus Integration Stage",
       accentBorder: "border-emerald-300",
       accentBg: "bg-emerald-50/60",
-      accentText: "text-[#009A44]",
+      accentText: "text-[#008830]",
       icon: BookOpen,
       description: "Overcoming imposter syndrome, mastering university academic standards, and eliminating vernacular language barriers through peer adoption.",
       cohort: "Enrolled 1st & 2nd Year Central University Scholars",
@@ -177,9 +177,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
       season: "Annual Cycles",
       title: "Community, Culture & Career Launchpad",
       badge: "Transition & Alumni Stage",
-      accentBorder: "border-amber-300",
-      accentBg: "bg-amber-50/60",
-      accentText: "text-amber-700",
+      accentBorder: "border-[#BFD4EC]",
+      accentBg: "bg-[#EBF2FA]/60",
+      accentText: "text-[#0050A0]",
       icon: HeartHandshake,
       description: "Fostering brotherhood, honoring women leaders, connecting scholars to corporate careers, and preparing graduating seniors for alumni mentorship.",
       cohort: "Graduating Seniors, Research Fellows & Community Patrons",
@@ -208,7 +208,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
     { 
       item: "Grassroots Higher Education Outreach Campaign", 
       category: "Ground Outreach",
-      badgeColor: "bg-emerald-50 text-[#009A44] border-emerald-200",
+      badgeColor: "bg-emerald-50 text-[#008830] border-emerald-200",
       cost: "₹2,50,000 – ₹3,00,000", 
       timeline: "Summer & Winter Breaks",
       utilization: "Travel logistics across 12+ rural districts in Bihar/Bengal/Jharkhand, school assembly banners, informational pamphlets & village community meetings."
@@ -216,7 +216,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
     { 
       item: "SCG CUET Coaching Preparation Program", 
       category: "Academic Coaching",
-      badgeColor: "bg-blue-50 text-[#0052B4] border-blue-200",
+      badgeColor: "bg-blue-50 text-[#0050A0] border-blue-200",
       cost: "₹3,00,000 – ₹3,50,000", 
       timeline: "November to June",
       utilization: "Printed syllabus modules, test paper series aligned with NTA CUET, guest faculty honorariums, and digital test infrastructure."
@@ -224,7 +224,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
     { 
       item: "English Spoken & Communication Skills Training", 
       category: "Skill Development",
-      badgeColor: "bg-amber-50 text-amber-700 border-amber-200",
+      badgeColor: "bg-[#EBF2FA] text-[#0050A0] border-[#BFD4EC]",
       cost: "₹1,50,000 – ₹2,00,000", 
       timeline: "6 Months (Jul – Dec)",
       utilization: "Specialized language instructors, audio-visual study materials, seminar presentation materials, and student workbook kits."
@@ -232,7 +232,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
     { 
       item: "University Help Desks Across 7 Campuses", 
       category: "Admissions Support",
-      badgeColor: "bg-purple-50 text-purple-700 border-purple-200",
+      badgeColor: "bg-[#EBF2FA] text-[#0050A0] border-[#BFD4EC]",
       cost: "₹25,000 – ₹30,000", 
       timeline: "January to June",
       utilization: "Physical gate kiosks at JMI, AMU, MANUU, DU, JNU, HCU & Patna Univ, informational flyers, and helpline telecommunications."
@@ -264,7 +264,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
     { 
       item: "Job-Oriented Training & Career Support Cell", 
       category: "Career & Livelihood",
-      badgeColor: "bg-indigo-50 text-indigo-700 border-indigo-200",
+      badgeColor: "bg-[#EBF2FA] text-[#0050A0] border-[#BFD4EC]",
       cost: "₹25,000 – ₹30,000", 
       timeline: "Year-Round",
       utilization: "Mock interview expert panels, resume review printing, corporate networking drives, and technical workshops."
@@ -301,7 +301,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
                   }}
                   className={`px-4 sm:px-5 py-2.5 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 sm:gap-2.5 whitespace-nowrap cursor-pointer min-h-[42px] select-none ${
                     isActive
-                      ? 'bg-[#ffbe00] text-black font-extrabold shadow-md scale-[1.02] border border-amber-400/80 ring-2 ring-black/5'
+                      ? 'bg-[#0050A0] text-white font-extrabold shadow-md scale-[1.02] border border-[#BFD4EC]/80 ring-2 ring-black/5'
                       : 'bg-white text-slate-700 hover:text-slate-950 hover:bg-slate-50 font-semibold border border-slate-200/90 hover:border-slate-300 shadow-2xs'
                   }`}
                 >
@@ -337,10 +337,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
             {/* Chapter 1: THE FIRST STEPS (Arrow Badge Banner) */}
             <div className="pt-4 space-y-4">
               <div className="inline-flex items-center">
-                <div className="bg-[#ffbe00] text-black font-extrabold text-sm sm:text-base px-6 py-2.5 uppercase tracking-wider shadow-xs">
+                <div className="bg-[#0050A0] text-white font-extrabold text-sm sm:text-base px-6 py-2.5 uppercase tracking-wider shadow-xs">
                   THE FIRST STEPS
                 </div>
-                <div className="w-0 h-0 border-y-[18px] border-y-transparent border-l-[16px] border-l-[#ffbe00]" />
+                <div className="w-0 h-0 border-y-[18px] border-y-transparent border-l-[16px] border-l-[#0050A0]" />
               </div>
 
               <div className="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed font-normal">
@@ -359,10 +359,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
             {/* Chapter 2: EXPANSION AND MODELS (Arrow Badge Banner) */}
             <div className="pt-6 space-y-4">
               <div className="inline-flex items-center">
-                <div className="bg-[#ffbe00] text-black font-extrabold text-sm sm:text-base px-6 py-2.5 uppercase tracking-wider shadow-xs">
+                <div className="bg-[#0050A0] text-white font-extrabold text-sm sm:text-base px-6 py-2.5 uppercase tracking-wider shadow-xs">
                   EXPANSION AND MODELS
                 </div>
-                <div className="w-0 h-0 border-y-[18px] border-y-transparent border-l-[16px] border-l-[#ffbe00]" />
+                <div className="w-0 h-0 border-y-[18px] border-y-transparent border-l-[16px] border-l-[#0050A0]" />
               </div>
 
               <div className="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed font-normal">
@@ -409,7 +409,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
           
           {/* Header with Pratham Eyebrow Badge & Standfirst */}
           <div className="space-y-4 max-w-4xl">
-            <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider bg-[#ffbe00] text-black px-3.5 py-1.5 rounded-sm shadow-xs">
+            <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider bg-[#0050A0] text-white px-3.5 py-1.5 rounded-sm shadow-xs">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>Democratic Governance Architecture</span>
             </div>
@@ -424,9 +424,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
           </div>
 
           {/* Keynote Patron Banner Linking to /patrons-message */}
-          <div className="bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-slate-50 border border-amber-200/90 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xs">
+          <div className="bg-[#EBF2FA] border border-[#BFD4EC] rounded-[6px] p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-2xl bg-[#ffbe00] text-black flex items-center justify-center font-bold shrink-0 shadow-sm">
+              <div className="w-12 h-12 rounded-[4px] bg-[#0050A0] text-white flex items-center justify-center font-bold shrink-0 shadow-sm">
                 <Award className="w-6 h-6 text-black" />
               </div>
               <div className="space-y-1">
@@ -434,7 +434,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
                   <h3 className="font-serif-heading font-bold text-slate-900 text-lg sm:text-xl">
                     Guided by Respected Patrons & Chief Mentors
                   </h3>
-                  <span className="text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full border border-amber-300">
+                  <span className="text-[10px] font-bold uppercase tracking-wider bg-[#EBF2FA] text-[#0050A0] px-2.5 py-0.5 rounded-full border border-[#BFD4EC]">
                     Institutional Integrity
                   </span>
                 </div>
@@ -445,10 +445,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
             </div>
             <Link
               to="/patrons-message"
-              className="bg-[#0052B4] hover:bg-[#003D87] text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-md transition-all flex items-center gap-2 whitespace-nowrap active:scale-98 shrink-0 cursor-pointer"
+              className="bg-[#0050A0] hover:bg-[#003B78] text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-md transition-all flex items-center gap-2 whitespace-nowrap active:scale-98 shrink-0 cursor-pointer"
             >
               <span>Read Patron Messages</span>
-              <ArrowRight className="w-4 h-4 text-amber-300" />
+              <ArrowRight className="w-4 h-4 text-[#DCE9F7]" />
             </Link>
           </div>
 
@@ -456,7 +456,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
           <div className="space-y-6">
             <div className="flex items-center justify-between border-b border-slate-200 pb-3">
               <h3 className="text-xl font-serif-heading font-semibold text-slate-900 flex items-center gap-2">
-                <Users className="w-5 h-5 text-[#0052B4]" />
+                <Users className="w-5 h-5 text-[#0050A0]" />
                 <span>Four Pillars of Institutional Governance</span>
               </h3>
               <span className="text-xs text-slate-500 font-medium hidden sm:inline-block">
@@ -470,30 +470,30 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
                 return (
                   <div 
                     key={idx} 
-                    className="group bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 hover:border-slate-300 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between space-y-5 relative overflow-hidden"
+                    className="group bg-white rounded-[6px] p-6 sm:p-7 border border-slate-200 hover:border-slate-300 shadow-xs hover:shadow-sm transition-all duration-300 flex flex-col justify-between space-y-5 relative overflow-hidden"
                   >
                     {/* Top Accent Gradient Bar */}
                     <div className={`absolute top-0 left-0 right-0 h-1.5 ${
-                      item.accent === 'amber' ? 'bg-[#ffbe00]' :
-                      item.accent === 'blue' ? 'bg-[#0052B4]' :
-                      item.accent === 'emerald' ? 'bg-[#009A44]' : 'bg-purple-600'
+                      item.accent === 'amber' ? 'bg-[#0050A0]' :
+                      item.accent === 'blue' ? 'bg-[#0050A0]' :
+                      item.accent === 'emerald' ? 'bg-[#008830]' : 'bg-[#0050A0]'
                     }`} />
 
                     <div className="space-y-4">
                       <div className="flex items-center justify-between gap-2">
                         <span className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border ${
-                          item.accent === 'amber' ? 'bg-amber-50 text-amber-900 border-amber-200' :
+                          item.accent === 'amber' ? 'bg-[#EBF2FA] text-[#0050A0] border-[#BFD4EC]' :
                           item.accent === 'blue' ? 'bg-blue-50 text-blue-900 border-blue-200' :
                           item.accent === 'emerald' ? 'bg-emerald-50 text-emerald-900 border-emerald-200' :
-                          'bg-purple-50 text-purple-900 border-purple-200'
+                          'bg-[#EBF2FA] text-[#0050A0] border-[#BFD4EC]'
                         }`}>
                           {item.badge}
                         </span>
                         <div className={`w-8 h-8 rounded-xl flex items-center justify-center ${
-                          item.accent === 'amber' ? 'bg-amber-100 text-amber-800' :
-                          item.accent === 'blue' ? 'bg-blue-100 text-[#0052B4]' :
-                          item.accent === 'emerald' ? 'bg-emerald-100 text-[#009A44]' :
-                          'bg-purple-100 text-purple-700'
+                          item.accent === 'amber' ? 'bg-[#EBF2FA] text-[#0050A0]' :
+                          item.accent === 'blue' ? 'bg-blue-100 text-[#0050A0]' :
+                          item.accent === 'emerald' ? 'bg-emerald-100 text-[#008830]' :
+                          'bg-[#EBF2FA] text-[#0050A0]'
                         }`}>
                           <Icon className="w-4 h-4" />
                         </div>
@@ -528,7 +528,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
           <div className="space-y-6">
             <div className="flex items-center justify-between border-b border-slate-200 pb-3">
               <h3 className="text-xl font-serif-heading font-semibold text-slate-900 flex items-center gap-2">
-                <Building2 className="w-5 h-5 text-[#0052B4]" />
+                <Building2 className="w-5 h-5 text-[#0050A0]" />
                 <span>Executive Operating Wings</span>
               </h3>
               <span className="text-xs text-slate-500 font-medium hidden sm:inline-block">
@@ -542,18 +542,18 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
                 return (
                   <div 
                     key={idx} 
-                    className="bg-white p-6 sm:p-7 rounded-3xl border border-slate-200/90 hover:border-slate-300 shadow-2xs hover:shadow-lg transition-all space-y-4"
+                    className="bg-white p-6 sm:p-7 rounded-[6px] border border-slate-200/90 hover:border-slate-300 shadow-2xs hover:shadow-xs transition-all space-y-4"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="space-y-1">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#0052B4] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#0050A0] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
                           {exec.type}
                         </span>
                         <h4 className="font-serif-heading font-bold text-slate-900 text-base sm:text-lg">
                           {exec.name}
                         </h4>
                       </div>
-                      <div className="w-10 h-10 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+                      <div className="w-10 h-10 rounded-[4px] bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
                         <Icon className="w-5 h-5 text-slate-700" />
                       </div>
                     </div>
@@ -562,7 +562,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
                       {exec.desc}
                     </p>
 
-                    <div className="bg-slate-50/80 p-3.5 rounded-2xl border border-slate-200/70 space-y-1">
+                    <div className="bg-slate-50/80 p-3.5 rounded-[4px] border border-slate-200/70 space-y-1">
                       <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
                         Composition Structure
                       </span>
@@ -577,8 +577,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
           </div>
 
           {/* 100% Voluntary Model Trust Badge */}
-          <div className="bg-emerald-50/70 border border-emerald-200 rounded-3xl p-6 sm:p-8 flex items-start sm:items-center gap-4">
-            <div className="w-10 h-10 rounded-2xl bg-[#009A44] text-white flex items-center justify-center shrink-0 shadow-xs">
+          <div className="bg-emerald-50/70 border border-emerald-200 rounded-[6px] p-6 sm:p-8 flex items-start sm:items-center gap-4">
+            <div className="w-10 h-10 rounded-[4px] bg-[#008830] text-white flex items-center justify-center shrink-0 shadow-xs">
               <CheckCircle2 className="w-5 h-5 text-white" />
             </div>
             <div className="space-y-1">
@@ -602,7 +602,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
           
           {/* Header with Pratham Eyebrow Badge & Standfirst */}
           <div className="space-y-4 max-w-4xl">
-            <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider bg-[#ffbe00] text-black px-3.5 py-1.5 rounded-sm shadow-xs">
+            <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider bg-[#0050A0] text-white px-3.5 py-1.5 rounded-sm shadow-xs">
               <Calendar className="w-3.5 h-3.5" />
               <span>Year-Round Student Lifecycle Roadmap</span>
             </div>
@@ -623,7 +623,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
               return (
                 <div 
                   key={idx}
-                  className={`bg-white rounded-3xl border border-slate-200/90 hover:border-slate-300 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden relative`}
+                  className={`bg-white rounded-[6px] border border-slate-200/90 hover:border-slate-300 shadow-xs hover:shadow-sm transition-all duration-300 flex flex-col justify-between overflow-hidden relative`}
                 >
                   {/* Phase Top Header Bar */}
                   <div className="p-6 sm:p-7 space-y-4 border-b border-slate-100">
@@ -653,15 +653,15 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
                   {/* Checklist of Deliverables */}
                   <div className="p-6 sm:p-7 space-y-4 flex-grow bg-slate-50/40">
                     <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-                      <Check className="w-3.5 h-3.5 text-[#009A44]" />
+                      <Check className="w-3.5 h-3.5 text-[#008830]" />
                       <span>Key Program Deliverables</span>
                     </div>
 
                     <div className="space-y-3.5">
                       {phase.milestones.map((m, mIdx) => (
-                        <div key={mIdx} className="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-2xs space-y-1">
+                        <div key={mIdx} className="bg-white p-3.5 rounded-[4px] border border-slate-200/80 shadow-2xs space-y-1">
                           <div className="flex items-start gap-2">
-                            <span className="text-[#ffbe00] font-black shrink-0 text-sm mt-0.5">●</span>
+                            <span className="text-[#0050A0] font-black shrink-0 text-sm mt-0.5">●</span>
                             <h4 className="text-xs font-bold text-slate-900 leading-snug">
                               {m.title}
                             </h4>
@@ -678,7 +678,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
                   <div className="p-4 sm:p-5 bg-slate-100/70 border-t border-slate-200/80">
                     <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Target Cohort</div>
                     <div className="text-xs font-semibold text-slate-800 mt-0.5 flex items-center gap-1.5">
-                      <Target className="w-3.5 h-3.5 text-[#0052B4] shrink-0" />
+                      <Target className="w-3.5 h-3.5 text-[#0050A0] shrink-0" />
                       <span>{phase.cohort}</span>
                     </div>
                   </div>
@@ -689,9 +689,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
           </div>
 
           {/* Quick Helpdesk Banner */}
-          <div className="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-xl">
+          <div className="bg-slate-900 text-white rounded-[6px] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-sm">
             <div className="space-y-1">
-              <span className="text-[10px] font-black uppercase tracking-widest text-[#ffbe00] bg-black/40 px-3 py-1 rounded-full border border-amber-400/30 inline-block">
+              <span className="text-[10px] font-black uppercase tracking-widest text-[#0050A0] bg-black/40 px-3 py-1 rounded-full border border-[#BFD4EC]/30 inline-block">
                 Admissions & Guidance Active
               </span>
               <h3 className="text-xl sm:text-2xl font-serif-heading font-semibold text-white">
@@ -703,7 +703,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
             </div>
             <button
               onClick={() => onOpenHelpdesk ? onOpenHelpdesk() : window.location.href = '/contact'}
-              className="bg-[#ffbe00] hover:bg-[#e5ab00] text-black font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-lg transition-all flex items-center gap-2 whitespace-nowrap active:scale-98 cursor-pointer shrink-0"
+              className="bg-[#0050A0] hover:bg-[#003B78] text-white font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-xs transition-all flex items-center gap-2 whitespace-nowrap active:scale-98 cursor-pointer shrink-0"
             >
               <Sparkles className="w-4 h-4 text-black" />
               <span>Connect with Helpdesk</span>
@@ -721,7 +721,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
           
           {/* Header with Pratham Eyebrow Badge & Standfirst */}
           <div className="space-y-4 max-w-4xl">
-            <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider bg-[#ffbe00] text-black px-3.5 py-1.5 rounded-sm shadow-xs">
+            <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider bg-[#0050A0] text-white px-3.5 py-1.5 rounded-sm shadow-xs">
               <Coins className="w-3.5 h-3.5" />
               <span>Fiscal Transparency & Resource Allocation</span>
             </div>
@@ -737,12 +737,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
 
           {/* 3 Top Governance & Transparency Metric Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            <div className="bg-gradient-to-br from-amber-50/60 to-white rounded-3xl p-6 sm:p-7 border border-amber-200/90 shadow-xs space-y-2">
+            <div className="bg-[#F2EFE9] rounded-[6px] p-6 sm:p-7 border border-[#CFC9BE] space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-amber-900 bg-amber-100 px-2.5 py-0.5 rounded-full border border-amber-300">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#0050A0] bg-[#EBF2FA] px-2.5 py-0.5 rounded-full border border-[#BFD4EC]">
                   Annual Impact Pool
                 </span>
-                <Coins className="w-5 h-5 text-amber-700" />
+                <Coins className="w-5 h-5 text-[#0050A0]" />
               </div>
               <div className="text-2xl sm:text-3xl font-serif-heading font-black text-slate-900">
                 ₹7.5L – ₹9.5L
@@ -752,14 +752,14 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
               </p>
             </div>
 
-            <div className="bg-gradient-to-br from-emerald-50/60 to-white rounded-3xl p-6 sm:p-7 border border-emerald-200/90 shadow-xs space-y-2">
+            <div className="bg-gradient-to-br from-emerald-50/60 to-white rounded-[6px] p-6 sm:p-7 border border-emerald-200/90 shadow-xs space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-900 bg-emerald-100 px-2.5 py-0.5 rounded-full border border-emerald-300">
                   Administrative Overhead
                 </span>
-                <ShieldCheck className="w-5 h-5 text-[#009A44]" />
+                <ShieldCheck className="w-5 h-5 text-[#008830]" />
               </div>
-              <div className="text-2xl sm:text-3xl font-serif-heading font-black text-[#009A44]">
+              <div className="text-2xl sm:text-3xl font-serif-heading font-black text-[#008830]">
                 0.0% Deductions
               </div>
               <p className="text-xs text-slate-600 leading-relaxed font-normal">
@@ -767,14 +767,14 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
               </p>
             </div>
 
-            <div className="bg-gradient-to-br from-blue-50/60 to-white rounded-3xl p-6 sm:p-7 border border-blue-200/90 shadow-xs space-y-2">
+            <div className="bg-gradient-to-br from-blue-50/60 to-white rounded-[6px] p-6 sm:p-7 border border-blue-200/90 shadow-xs space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-blue-900 bg-blue-100 px-2.5 py-0.5 rounded-full border border-blue-300">
                   Funding Mechanism
                 </span>
-                <HeartHandshake className="w-5 h-5 text-[#0052B4]" />
+                <HeartHandshake className="w-5 h-5 text-[#0050A0]" />
               </div>
-              <div className="text-2xl sm:text-3xl font-serif-heading font-black text-[#0052B4]">
+              <div className="text-2xl sm:text-3xl font-serif-heading font-black text-[#0050A0]">
                 100% Voluntary
               </div>
               <p className="text-xs text-slate-600 leading-relaxed font-normal">
@@ -787,7 +787,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
           <div className="space-y-4">
             <div className="flex items-center justify-between border-b border-slate-200 pb-3">
               <h3 className="text-xl font-serif-heading font-semibold text-slate-900 flex items-center gap-2">
-                <FileText className="w-5 h-5 text-[#0052B4]" />
+                <FileText className="w-5 h-5 text-[#0050A0]" />
                 <span>Component-Wise Expenditure Breakdown</span>
               </h3>
               <span className="text-xs text-slate-500 font-medium hidden sm:inline-block">
@@ -795,7 +795,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
               </span>
             </div>
 
-            <div className="bg-white rounded-3xl border border-slate-200/90 shadow-xs overflow-hidden">
+            <div className="bg-white rounded-[6px] border border-slate-200/90 shadow-xs overflow-hidden">
               <div className="overflow-x-auto no-scrollbar">
                 <table className="w-full text-left border-collapse">
                   <thead>
@@ -822,7 +822,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
                           {row.timeline}
                         </td>
                         <td className="py-4 px-6 whitespace-nowrap">
-                          <span className="text-xs sm:text-sm font-bold text-[#009A44] font-mono bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200">
+                          <span className="text-xs sm:text-sm font-bold text-[#008830] font-mono bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200">
                             {row.cost}
                           </span>
                         </td>
@@ -838,9 +838,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
           </div>
 
           {/* Dual-Tier Audit Governance Card & Support CTA */}
-          <div className="bg-gradient-to-r from-slate-900 to-slate-950 text-white rounded-3xl p-6 sm:p-10 border border-slate-800 shadow-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+          <div className="bg-gradient-to-r from-slate-900 to-slate-950 text-white rounded-[6px] p-6 sm:p-10 border border-slate-800 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
             <div className="space-y-2 max-w-2xl">
-              <span className="text-[10px] font-black uppercase tracking-widest text-[#ffbe00] bg-black/40 px-3 py-1 rounded-full border border-amber-400/30 inline-block">
+              <span className="text-[10px] font-black uppercase tracking-widest text-[#0050A0] bg-black/40 px-3 py-1 rounded-full border border-[#BFD4EC]/30 inline-block">
                 Governance & Verification
               </span>
               <h3 className="text-2xl font-serif-heading font-semibold text-white">
@@ -853,7 +853,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0 w-full sm:w-auto">
               <button
                 onClick={() => onOpenHelpdesk ? onOpenHelpdesk() : window.location.href = '/contact'}
-                className="bg-[#ffbe00] hover:bg-[#e5ab00] text-black font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 active:scale-98 cursor-pointer"
+                className="bg-[#0050A0] hover:bg-[#003B78] text-white font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 active:scale-98 cursor-pointer"
               >
                 <Sparkles className="w-4 h-4 text-black" />
                 <span>Support an Initiative</span>

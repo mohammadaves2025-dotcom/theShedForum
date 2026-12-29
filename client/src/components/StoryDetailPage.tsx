@@ -72,7 +72,7 @@ export const StoryDetailPage: React.FC<StoryDetailPageProps> = ({ onOpenHelpdesk
         </p>
         <Link
           to="/student-stories"
-          className="inline-flex items-center gap-2 bg-[#0052B4] hover:bg-[#003D87] text-white text-xs font-bold px-6 py-3 rounded-xl shadow-md transition-all"
+          className="inline-flex items-center gap-2 bg-[#0050A0] hover:bg-[#003B78] text-white text-xs font-bold px-6 py-3 rounded-xl shadow-md transition-all"
         >
           <ChevronLeft className="w-4 h-4" />
           <span>Back to All Stories of Change</span>
@@ -89,16 +89,16 @@ export const StoryDetailPage: React.FC<StoryDetailPageProps> = ({ onOpenHelpdesk
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4 text-xs">
           
           <div className="flex items-center gap-2 text-slate-500 truncate">
-            <Link to="/" className="hover:text-[#0052B4] font-medium transition-colors">Home</Link>
+            <Link to="/" className="hover:text-[#0050A0] font-medium transition-colors">Home</Link>
             <span>/</span>
-            <Link to="/student-stories" className="hover:text-[#0052B4] font-medium transition-colors">Stories of Change</Link>
+            <Link to="/student-stories" className="hover:text-[#0050A0] font-medium transition-colors">Stories of Change</Link>
             <span>/</span>
             <span className="text-slate-800 font-bold truncate">{story.name}</span>
           </div>
 
           <Link
             to="/student-stories"
-            className="flex items-center gap-1.5 font-bold text-[#0052B4] hover:underline shrink-0 bg-white px-3 py-1.5 rounded-lg border border-slate-200 shadow-xs hover:border-[#0052B4] transition-all"
+            className="flex items-center gap-1.5 font-bold text-[#0050A0] hover:underline shrink-0 bg-white px-3 py-1.5 rounded-lg border border-slate-200 shadow-xs hover:border-[#0050A0] transition-all"
           >
             <ChevronLeft className="w-4 h-4" />
             <span className="hidden sm:inline">All Stories</span>
@@ -113,10 +113,10 @@ export const StoryDetailPage: React.FC<StoryDetailPageProps> = ({ onOpenHelpdesk
         {/* Category Badge & Meta Line */}
         <div className="space-y-3">
           <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-            <span className="bg-[#FFBE00]/20 text-[#B45309] border border-[#FFBE00]/40 px-3 py-1 rounded-full uppercase tracking-wider">
+            <span className="bg-[#0050A0]/20 text-[#B45309] border border-[#0050A0]/40 px-3 py-1 rounded-full uppercase tracking-wider">
               Stories of Change
             </span>
-            <span className="bg-blue-50 text-[#0052B4] border border-blue-200 px-3 py-1 rounded-full">
+            <span className="bg-blue-50 text-[#0050A0] border border-blue-200 px-3 py-1 rounded-full">
               {story.tag}
             </span>
             <span className="text-slate-400">•</span>
@@ -132,7 +132,7 @@ export const StoryDetailPage: React.FC<StoryDetailPageProps> = ({ onOpenHelpdesk
           </h1>
 
           {/* Standfirst / Subtitle in Italic */}
-          <p className="text-sm sm:text-lg md:text-xl font-serif italic text-slate-700 leading-relaxed border-l-4 border-amber-400 pl-3.5 sm:pl-4 py-1.5 bg-amber-50/40 rounded-r-2xl">
+          <p className="text-sm sm:text-lg md:text-xl font-reading italic text-[#525C68] leading-relaxed editorial-dotted-top pt-4">
             {story.editorialSubtitle}
           </p>
 
@@ -178,7 +178,7 @@ export const StoryDetailPage: React.FC<StoryDetailPageProps> = ({ onOpenHelpdesk
 
         {/* ── LARGE FEATURED HERO PHOTOGRAPHY (PRATHAM FORMAT) ─────────────── */}
         <figure className="space-y-2">
-          <div className="relative rounded-3xl overflow-hidden shadow-xl aspect-[16/10] sm:aspect-[16/9] bg-slate-100 border border-slate-200">
+          <div className="relative rounded-[6px] overflow-hidden shadow-sm aspect-[16/10] sm:aspect-[16/9] bg-slate-100 border border-slate-200">
             <img 
               src={story.image} 
               alt={story.name} 
@@ -191,7 +191,7 @@ export const StoryDetailPage: React.FC<StoryDetailPageProps> = ({ onOpenHelpdesk
             
             {/* Top location tag */}
             <div className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 flex items-center gap-1.5 bg-white/95 backdrop-blur-md text-slate-800 text-[11px] sm:text-xs font-bold px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full shadow-md">
-              <MapPin className="w-3.5 h-3.5 text-[#D91B24]" />
+              <MapPin className="w-3.5 h-3.5 text-[#D90416]" />
               <span>{story.nativeDistrict}</span>
             </div>
 
@@ -209,12 +209,12 @@ export const StoryDetailPage: React.FC<StoryDetailPageProps> = ({ onOpenHelpdesk
         </figure>
 
         {/* ── BIG PULL-QUOTE CALLOUT ───────────────────────────────────────── */}
-        <div className="bg-gradient-to-r from-blue-50/80 via-slate-50 to-amber-50/50 p-6 sm:p-10 rounded-3xl border border-blue-100 relative shadow-xs my-8">
-          <Quote className="w-12 h-12 text-[#0052B4]/15 absolute top-5 right-5 pointer-events-none" />
+        <div className="bg-[#F2EFE9] p-6 sm:p-10 rounded-[6px] border border-[#CFC9BE] relative my-8">
+          <Quote className="w-12 h-12 text-[#0050A0]/15 absolute top-5 right-5 pointer-events-none" />
           <blockquote className="text-lg sm:text-2xl font-serif italic text-slate-800 leading-relaxed">
             "{story.quote}"
           </blockquote>
-          <p className="text-xs sm:text-sm font-bold text-[#0052B4] mt-4 uppercase tracking-wider">
+          <p className="text-xs sm:text-sm font-bold text-[#0050A0] mt-4 uppercase tracking-wider">
             — {story.name}, {story.degree} ({story.university})
           </p>
         </div>
@@ -229,18 +229,18 @@ export const StoryDetailPage: React.FC<StoryDetailPageProps> = ({ onOpenHelpdesk
         </div>
 
         {/* ── IMPACT AT A GLANCE (KEY FACTSHEET) ───────────────────────────── */}
-        <div className="bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-xs space-y-5 my-10">
+        <div className="bg-slate-50 rounded-[6px] p-6 sm:p-8 border border-slate-200/90 shadow-xs space-y-5 my-10">
           <div className="flex items-center gap-2">
-            <Award className="w-5 h-5 text-amber-500" />
+            <Award className="w-5 h-5 text-[#0050A0]" />
             <h3 className="text-sm font-bold uppercase tracking-wider text-slate-900">
               Impact at a Glance • Verified Milestones
             </h3>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs space-y-1">
+            <div className="p-4 rounded-[4px] bg-white border border-slate-200/80 shadow-xs space-y-1">
               <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-[#D91B24]" />
+                <MapPin className="w-3.5 h-3.5 text-[#D90416]" />
                 Native District &amp; Region
               </span>
               <p className="text-sm font-bold text-slate-800">
@@ -248,9 +248,9 @@ export const StoryDetailPage: React.FC<StoryDetailPageProps> = ({ onOpenHelpdesk
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs space-y-1">
+            <div className="p-4 rounded-[4px] bg-white border border-slate-200/80 shadow-xs space-y-1">
               <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
-                <GraduationCap className="w-3.5 h-3.5 text-[#0052B4]" />
+                <GraduationCap className="w-3.5 h-3.5 text-[#0050A0]" />
                 Admitted Program &amp; University
               </span>
               <p className="text-sm font-bold text-slate-800">
@@ -258,7 +258,7 @@ export const StoryDetailPage: React.FC<StoryDetailPageProps> = ({ onOpenHelpdesk
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs space-y-1">
+            <div className="p-4 rounded-[4px] bg-white border border-slate-200/80 shadow-xs space-y-1">
               <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
                 <Award className="w-3.5 h-3.5 text-emerald-600" />
                 Grassroots Milestone
@@ -268,9 +268,9 @@ export const StoryDetailPage: React.FC<StoryDetailPageProps> = ({ onOpenHelpdesk
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs space-y-1">
+            <div className="p-4 rounded-[4px] bg-white border border-slate-200/80 shadow-xs space-y-1">
               <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
-                <UserCheck className="w-3.5 h-3.5 text-[#0052B4]" />
+                <UserCheck className="w-3.5 h-3.5 text-[#0050A0]" />
                 Pay-It-Forward Mentorship
               </span>
               <p className="text-sm font-bold text-slate-800">
@@ -284,14 +284,14 @@ export const StoryDetailPage: React.FC<StoryDetailPageProps> = ({ onOpenHelpdesk
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-8 border-t border-slate-200">
           <Link
             to={`/student-stories/${prevStory.id}`}
-            className="p-5 rounded-2xl border border-slate-200 hover:border-[#0052B4] text-left transition-all hover:bg-slate-50 group flex items-center gap-4 bg-white shadow-xs"
+            className="p-5 rounded-[4px] border border-slate-200 hover:border-[#0050A0] text-left transition-all hover:bg-slate-50 group flex items-center gap-4 bg-white shadow-xs"
           >
-            <ChevronLeft className="w-6 h-6 text-slate-400 group-hover:text-[#0052B4] group-hover:-translate-x-1 transition-transform shrink-0" />
+            <ChevronLeft className="w-6 h-6 text-slate-400 group-hover:text-[#0050A0] group-hover:-translate-x-1 transition-transform shrink-0" />
             <div className="truncate">
               <span className="text-[10.5px] font-bold text-slate-400 uppercase tracking-wider block">
                 ← Previous Story
               </span>
-              <span className="text-sm sm:text-base font-bold text-slate-900 group-hover:text-[#0052B4] transition-colors truncate block">
+              <span className="text-sm sm:text-base font-bold text-slate-900 group-hover:text-[#0050A0] transition-colors truncate block">
                 {prevStory.name}
               </span>
               <span className="text-xs text-slate-500 truncate block">
@@ -302,27 +302,27 @@ export const StoryDetailPage: React.FC<StoryDetailPageProps> = ({ onOpenHelpdesk
 
           <Link
             to={`/student-stories/${nextStory.id}`}
-            className="p-5 rounded-2xl border border-slate-200 hover:border-[#0052B4] text-right transition-all hover:bg-slate-50 group flex items-center justify-end gap-4 bg-white shadow-xs"
+            className="p-5 rounded-[4px] border border-slate-200 hover:border-[#0050A0] text-right transition-all hover:bg-slate-50 group flex items-center justify-end gap-4 bg-white shadow-xs"
           >
             <div className="truncate">
               <span className="text-[10.5px] font-bold text-slate-400 uppercase tracking-wider block">
                 Next Story →
               </span>
-              <span className="text-sm sm:text-base font-bold text-slate-900 group-hover:text-[#0052B4] transition-colors truncate block">
+              <span className="text-sm sm:text-base font-bold text-slate-900 group-hover:text-[#0050A0] transition-colors truncate block">
                 {nextStory.name}
               </span>
               <span className="text-xs text-slate-500 truncate block">
                 {nextStory.university.split('(')[0]}
               </span>
             </div>
-            <ChevronRight className="w-6 h-6 text-slate-400 group-hover:text-[#0052B4] group-hover:translate-x-1 transition-transform shrink-0" />
+            <ChevronRight className="w-6 h-6 text-slate-400 group-hover:text-[#0050A0] group-hover:translate-x-1 transition-transform shrink-0" />
           </Link>
         </div>
 
         {/* ── PRATHAM DONATION & SUPPORT CALLOUT ───────────────────────────── */}
-        <div className="bg-gradient-to-br from-slate-900 via-slate-900 to-[#0F172A] rounded-3xl p-8 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 border border-slate-800">
+        <div className="bg-gradient-to-br from-slate-900 via-slate-900 to-[#0F172A] rounded-[6px] p-8 sm:p-10 text-white shadow-sm flex flex-col md:flex-row items-center justify-between gap-6 border border-slate-800">
           <div className="space-y-2 text-center md:text-left">
-            <span className="text-xs font-bold uppercase tracking-wider text-amber-300 bg-white/10 px-3 py-1 rounded-full border border-white/20 inline-block">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#DCE9F7] bg-white/10 px-3 py-1 rounded-full border border-white/20 inline-block">
               Support First-Generation Scholars
             </span>
             <h3 className="text-xl sm:text-2xl font-serif-heading font-bold">
@@ -336,7 +336,7 @@ export const StoryDetailPage: React.FC<StoryDetailPageProps> = ({ onOpenHelpdesk
           <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0 w-full md:w-auto">
             <Link
               to="/donate"
-              className="w-full sm:w-auto bg-[#D91B24] hover:bg-[#b5161e] text-white font-bold text-xs px-6 py-3.5 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 active:scale-95"
+              className="w-full sm:w-auto bg-[#D90416] hover:bg-[#b5161e] text-white font-bold text-xs px-6 py-3.5 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 active:scale-95"
             >
               <Heart className="w-4 h-4 text-white" />
               <span>Donate to ShED</span>
@@ -347,7 +347,7 @@ export const StoryDetailPage: React.FC<StoryDetailPageProps> = ({ onOpenHelpdesk
                 onClick={onOpenHelpdesk}
                 className="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white font-semibold text-xs px-5 py-3.5 rounded-xl border border-white/20 transition-all flex items-center justify-center gap-1.5"
               >
-                <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                <Sparkles className="w-3.5 h-3.5 text-[#DCE9F7]" />
                 <span>Connect With A Mentor</span>
               </button>
             )}
@@ -358,7 +358,7 @@ export const StoryDetailPage: React.FC<StoryDetailPageProps> = ({ onOpenHelpdesk
         <div className="space-y-6 pt-10 border-t border-slate-200">
           <div className="flex justify-between items-center">
             <div>
-              <span className="text-xs font-bold text-[#009A44] uppercase tracking-wider">
+              <span className="text-xs font-bold text-[#008830] uppercase tracking-wider">
                 Explore More Journeys
               </span>
               <h3 className="text-xl sm:text-2xl font-serif-heading font-bold text-slate-900">
@@ -367,7 +367,7 @@ export const StoryDetailPage: React.FC<StoryDetailPageProps> = ({ onOpenHelpdesk
             </div>
             <Link
               to="/student-stories"
-              className="text-xs font-bold text-[#0052B4] hover:underline flex items-center gap-1"
+              className="text-xs font-bold text-[#0050A0] hover:underline flex items-center gap-1"
             >
               <span>View All 10 Stories</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -379,7 +379,7 @@ export const StoryDetailPage: React.FC<StoryDetailPageProps> = ({ onOpenHelpdesk
               <Link
                 key={rel.id}
                 to={`/student-stories/${rel.id}`}
-                className="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
+                className="group bg-white rounded-[4px] border border-slate-200 overflow-hidden shadow-xs hover:shadow-xs transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
                   <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
@@ -393,10 +393,10 @@ export const StoryDetailPage: React.FC<StoryDetailPageProps> = ({ onOpenHelpdesk
                     </div>
                   </div>
                   <div className="p-4 space-y-2">
-                    <span className="text-[10px] font-bold text-[#009A44] bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/60 inline-block">
+                    <span className="text-[10px] font-bold text-[#008830] bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/60 inline-block">
                       {rel.tag}
                     </span>
-                    <h4 className="font-serif-heading font-bold text-sm text-slate-900 group-hover:text-[#0052B4] transition-colors leading-snug line-clamp-2">
+                    <h4 className="font-serif-heading font-bold text-sm text-slate-900 group-hover:text-[#0050A0] transition-colors leading-snug line-clamp-2">
                       {rel.editorialTitle}
                     </h4>
                     <p className="text-xs text-slate-500 line-clamp-2 italic font-serif">
@@ -407,7 +407,7 @@ export const StoryDetailPage: React.FC<StoryDetailPageProps> = ({ onOpenHelpdesk
 
                 <div className="p-4 pt-0 border-t border-slate-100 flex justify-between items-center text-xs">
                   <span className="text-[11px] text-slate-400 font-medium">{rel.batch}</span>
-                  <span className="text-xs font-bold text-[#0052B4] flex items-center gap-1 group-hover:underline">
+                  <span className="text-xs font-bold text-[#0050A0] flex items-center gap-1 group-hover:underline">
                     Read Story <ChevronRight className="w-3.5 h-3.5" />
                   </span>
                 </div>

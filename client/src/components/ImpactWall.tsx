@@ -50,7 +50,7 @@ export const impactStoriesData: StudentStory[] = [
     mentorContribution: 'Currently mentoring 8 high school graduates from Katihar & Purnea for CUET 2026 entrance tests.',
     category: 'PG',
     tag: 'SCG Coaching Scholar',
-    tagColor: 'bg-blue-50 text-[#0052B4] border-blue-200',
+    tagColor: 'bg-blue-50 text-[#0050A0] border-blue-200',
     highlightMetric: '1st in Village to Attend Jamia',
     featured: true,
     editorialTitle: 'Md Tariq Anwer: A Journey of Possibility from Katihar to Central University Merit',
@@ -80,7 +80,7 @@ export const impactStoriesData: StudentStory[] = [
     mentorContribution: 'Co-leads the ShED Women’s Educational Mentorship Cell across 7 campuses, mentoring 14 young women.',
     category: 'PG',
     tag: 'Women Leader • 38% Pillar',
-    tagColor: 'bg-emerald-50 text-[#009A44] border-emerald-200',
+    tagColor: 'bg-emerald-50 text-[#008830] border-emerald-200',
     highlightMetric: 'Leading 38% Women Drive',
     featured: true,
     editorialTitle: 'Saima Parween: Championing Women’s Higher Education Across Seemanchal',
@@ -109,7 +109,7 @@ export const impactStoriesData: StudentStory[] = [
     mentorContribution: 'Volunteers as Technical Lead for ShED Online CUET Mock Test Portal and conducts coding sessions.',
     category: 'UG',
     tag: 'STEM Excellence',
-    tagColor: 'bg-purple-50 text-purple-700 border-purple-200',
+    tagColor: 'bg-[#EBF2FA] text-[#0050A0] border-[#BFD4EC]',
     highlightMetric: 'Top AMU Engineering Merit',
     editorialTitle: 'Abu Sufiyan: Cracking AMU Computer Engineering Against All Odds',
     editorialSubtitle: 'From a small village in Forbesganj to Aligarh Muslim University, Sufiyan proved that rural students can excel in premier national STEM programs with free mentorship.',
@@ -137,7 +137,7 @@ export const impactStoriesData: StudentStory[] = [
     mentorContribution: 'Serves on the Central Academic Advisory Committee guiding doctoral aspirants and fellowship applicants.',
     category: 'Research',
     tag: 'Doctoral Scholar',
-    tagColor: 'bg-amber-50 text-amber-700 border-amber-200',
+    tagColor: 'bg-[#EBF2FA] text-[#0050A0] border-[#BFD4EC]',
     highlightMetric: 'JNU Doctoral Fellow',
     editorialTitle: 'Firdous Alam: From Rural Urdu Schooling to Doctoral Research at JNU',
     editorialSubtitle: 'Overcoming language and resource hurdles, Firdous is publishing research on rural education policy at Jawaharlal Nehru University in New Delhi.',
@@ -165,7 +165,7 @@ export const impactStoriesData: StudentStory[] = [
     mentorContribution: 'Manages the DU North Campus Helpdesk for fresh undergraduate entrants arriving from rural districts.',
     category: 'UG',
     tag: 'DU North Campus Unit',
-    tagColor: 'bg-rose-50 text-[#D91B24] border-rose-200',
+    tagColor: 'bg-rose-50 text-[#D90416] border-rose-200',
     highlightMetric: 'Delhi University Scholar',
     editorialTitle: 'Zakir Hussain: Finding a Home at Delhi University’s North Campus',
     editorialSubtitle: 'Arriving in the capital with two bags and no contacts, ShED’s student reception network turned uncertainty into academic success.',
@@ -193,7 +193,7 @@ export const impactStoriesData: StudentStory[] = [
     mentorContribution: 'Conducts weekly online science problem-solving sessions for high school girls preparing for central university entrances.',
     category: 'PG',
     tag: 'Science & Innovation',
-    tagColor: 'bg-cyan-50 text-[#00A3E0] border-cyan-200',
+    tagColor: 'bg-cyan-50 text-[#00B0F8] border-cyan-200',
     highlightMetric: 'GAT-B National Ranker',
     editorialTitle: 'Shagufta Naz: Conquering National Science Entrances to Reach HCU',
     editorialSubtitle: 'Clearing national GAT-B entrance exams with top percentiles, Shagufta is pioneering biotechnology research at University of Hyderabad.',
@@ -221,7 +221,7 @@ export const impactStoriesData: StudentStory[] = [
     mentorContribution: 'Helps manage ShED Forum media publications and conducts spoken English workshops.',
     category: 'UG',
     tag: 'Media & Public Voice',
-    tagColor: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+    tagColor: 'bg-[#EBF2FA] text-[#0050A0] border-[#BFD4EC]',
     highlightMetric: 'JMI Mass Media Scholar',
     editorialTitle: 'Aamir Abbas: Giving Voice to the Underrepresented Through Journalism',
     editorialSubtitle: 'Inspiring a new generation of rural communicators, Aamir is studying Mass Communication at Jamia Millia Islamia in New Delhi.',
@@ -276,7 +276,7 @@ export const impactStoriesData: StudentStory[] = [
     mentorContribution: 'Organizes chemistry revision bootcamps for Class 12th board and CUET aspirants.',
     category: 'UG',
     tag: 'Pure Sciences',
-    tagColor: 'bg-blue-50 text-[#0052B4] border-blue-200',
+    tagColor: 'bg-blue-50 text-[#0050A0] border-blue-200',
     highlightMetric: 'AMU Chemistry Department',
     editorialTitle: 'Tawseef Raza: Building Scientific Excellence at Aligarh Muslim University',
     editorialSubtitle: 'Utilizing SCG question banks and senior guidance, Tawseef earned his place in AMU’s Department of Chemistry.',
@@ -303,7 +303,7 @@ export const impactStoriesData: StudentStory[] = [
     mentorContribution: 'Drafts legal literacy pamphlets and conducts constitutional awareness drives during vacation.',
     category: 'UG',
     tag: 'Legal Literacy & Law',
-    tagColor: 'bg-amber-50 text-amber-700 border-amber-200',
+    tagColor: 'bg-[#EBF2FA] text-[#0050A0] border-[#BFD4EC]',
     highlightMetric: 'Patna Law Faculty Scholar',
     editorialTitle: 'Gulzar Alam: Defending Constitutional Rights and Legal Literacy',
     editorialSubtitle: 'Studying law at Patna University, Gulzar is introducing constitutional literacy camps to remote villages in Katihar.',
@@ -387,7 +387,7 @@ export const ImpactWall: React.FC<{ onOpenHelpdesk?: () => void }> = ({ onOpenHe
         
         {/* Editorial Heading */}
         <div className="space-y-3 max-w-3xl">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#0052B4] bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#0050A0] bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200">
             Stories of Change • Voices of Empowerment
           </span>
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif-heading font-semibold text-slate-900 tracking-tight leading-[1.15]">
@@ -401,12 +401,12 @@ export const ImpactWall: React.FC<{ onOpenHelpdesk?: () => void }> = ({ onOpenHe
       {/* ── IMPACT METRICS RIBBON (PRATHAM STYLE) ─────────────────────────── */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
         {[
-          { number: '1,000+', label: 'University Scholars', sub: 'Across 7 Central Universities', color: 'text-[#0052B4]', bg: 'bg-blue-50/60 border-blue-100' },
-          { number: '38%', label: 'Women Enrollment', sub: 'Breaking Regional Barriers', color: 'text-[#009A44]', bg: 'bg-emerald-50/60 border-emerald-100' },
-          { number: '12+', label: 'Districts Covered', sub: 'Bihar, Bengal & Jharkhand', color: 'text-[#D91B24]', bg: 'bg-red-50/60 border-red-100' },
-          { number: '100%', label: 'Free Coaching & Help', sub: 'Zero Cost at Any Stage', color: 'text-[#00A3E0]', bg: 'bg-cyan-50/60 border-cyan-100' },
+          { number: '1,000+', label: 'University Scholars', sub: 'Across 7 Central Universities', color: 'text-[#0050A0]', bg: 'bg-blue-50/60 border-blue-100' },
+          { number: '38%', label: 'Women Enrollment', sub: 'Breaking Regional Barriers', color: 'text-[#008830]', bg: 'bg-emerald-50/60 border-emerald-100' },
+          { number: '12+', label: 'Districts Covered', sub: 'Bihar, Bengal & Jharkhand', color: 'text-[#D90416]', bg: 'bg-red-50/60 border-red-100' },
+          { number: '100%', label: 'Free Coaching & Help', sub: 'Zero Cost at Any Stage', color: 'text-[#00B0F8]', bg: 'bg-cyan-50/60 border-cyan-100' },
         ].map((stat, i) => (
-          <div key={i} className={`p-4 sm:p-6 rounded-2xl sm:rounded-3xl border ${stat.bg} shadow-xs space-y-1 text-center bg-white transition-all hover:shadow-md`}>
+          <div key={i} className={`p-4 sm:p-6 rounded-[4px] sm:rounded-[6px] border ${stat.bg} shadow-xs space-y-1 text-center bg-white transition-all hover:shadow-md`}>
             <div className={`text-2xl sm:text-4xl lg:text-5xl font-serif-heading font-bold ${stat.color} tracking-tight`}>
               {stat.number}
             </div>
@@ -418,7 +418,7 @@ export const ImpactWall: React.FC<{ onOpenHelpdesk?: () => void }> = ({ onOpenHe
 
       {/* ── FEATURED SPOTLIGHT STORY (PRATHAM-INSPIRED SPLIT SHOWCASE) ───── */}
       {featuredStory && !searchQuery && selectedCategory === 'All' && selectedUniversity === 'All' && (
-        <div className="bg-gradient-to-br from-slate-900 via-slate-900 to-[#0F172A] rounded-3xl overflow-hidden shadow-2xl border border-slate-700 text-white grid grid-cols-1 lg:grid-cols-12 items-stretch group">
+        <div className="bg-gradient-to-br from-slate-900 via-slate-900 to-[#0F172A] rounded-[6px] overflow-hidden shadow-sm border border-slate-700 text-white grid grid-cols-1 lg:grid-cols-12 items-stretch group">
           
           {/* Big Visual Photo */}
           <Link 
@@ -440,10 +440,10 @@ export const ImpactWall: React.FC<{ onOpenHelpdesk?: () => void }> = ({ onOpenHe
             {/* Badges on photo */}
             <div className="absolute top-4 left-4 flex flex-wrap gap-2">
               <span className="bg-white/95 backdrop-blur-md text-slate-800 text-xs font-bold px-3 py-1.5 rounded-full shadow-md flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-[#D91B24]" />
+                <MapPin className="w-3.5 h-3.5 text-[#D90416]" />
                 {featuredStory.nativeDistrict}
               </span>
-              <span className="bg-[#0052B4] text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-md">
+              <span className="bg-[#0050A0] text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-md">
                 {featuredStory.highlightMetric}
               </span>
             </div>
@@ -458,12 +458,12 @@ export const ImpactWall: React.FC<{ onOpenHelpdesk?: () => void }> = ({ onOpenHe
           {/* Story Narrative Column */}
           <div className="lg:col-span-5 p-6 sm:p-10 flex flex-col justify-between space-y-6 bg-slate-900/90">
             <div className="space-y-4">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-300 bg-amber-400/10 px-3.5 py-1 rounded-full border border-amber-300/20">
-                <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#DCE9F7] bg-[#0050A0]/10 px-3.5 py-1 rounded-full border border-[#BFD4EC]/20">
+                <Sparkles className="w-3.5 h-3.5 text-[#DCE9F7]" />
                 Featured Story of Change
               </div>
 
-              <blockquote className="text-base sm:text-lg font-serif italic text-slate-200 leading-relaxed border-l-3 border-[#0052B4] pl-4 py-1">
+              <blockquote className="text-base sm:text-lg font-serif italic text-slate-200 leading-relaxed border-l-3 border-[#0050A0] pl-4 py-1">
                 "{featuredStory.quote}"
               </blockquote>
 
@@ -472,9 +472,9 @@ export const ImpactWall: React.FC<{ onOpenHelpdesk?: () => void }> = ({ onOpenHe
               </p>
 
               {/* Mentorship Tag */}
-              <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-1">
-                <span className="text-xs font-bold text-amber-300 flex items-center gap-1.5">
-                  <UserCheck className="w-3.5 h-3.5 text-amber-300" />
+              <div className="p-3.5 rounded-[4px] bg-white/5 border border-white/10 space-y-1">
+                <span className="text-xs font-bold text-[#DCE9F7] flex items-center gap-1.5">
+                  <UserCheck className="w-3.5 h-3.5 text-[#DCE9F7]" />
                   Pay-It-Forward Impact:
                 </span>
                 <p className="text-xs text-slate-300 font-normal">
@@ -487,7 +487,7 @@ export const ImpactWall: React.FC<{ onOpenHelpdesk?: () => void }> = ({ onOpenHe
               <span className="text-xs text-slate-400 font-medium">{featuredStory.batch} Alumni</span>
               <Link
                 to={`/student-stories/${featuredStory.id}`}
-                className="bg-[#0052B4] hover:bg-[#003D87] text-white px-5 py-2.5 rounded-xl font-semibold text-xs transition-all flex items-center gap-2 shadow-sm active:scale-95"
+                className="bg-[#0050A0] hover:bg-[#003B78] text-white px-5 py-2.5 rounded-xl font-semibold text-xs transition-all flex items-center gap-2 shadow-sm active:scale-95"
               >
                 <span>Read Full Journey</span>
                 <ArrowRight className="w-4 h-4" />
@@ -499,7 +499,7 @@ export const ImpactWall: React.FC<{ onOpenHelpdesk?: () => void }> = ({ onOpenHe
       )}
 
       {/* ── FILTER & SEARCH BAR ───────────────────────────────────────────── */}
-      <div className="bg-slate-50 rounded-3xl p-6 border border-slate-200/90 space-y-4 shadow-xs">
+      <div className="bg-slate-50 rounded-[6px] p-6 border border-slate-200/90 space-y-4 shadow-xs">
         <div className="flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between">
           
           {/* Category Tabs */}
@@ -510,8 +510,8 @@ export const ImpactWall: React.FC<{ onOpenHelpdesk?: () => void }> = ({ onOpenHe
                 onClick={() => setSelectedCategory(tab.key)}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
                   selectedCategory === tab.key 
-                    ? 'bg-[#0052B4] text-white shadow-sm' 
-                    : 'bg-white text-slate-700 border border-slate-200 hover:border-[#0052B4] hover:text-[#0052B4]'
+                    ? 'bg-[#0050A0] text-white shadow-sm' 
+                    : 'bg-white text-slate-700 border border-slate-200 hover:border-[#0050A0] hover:text-[#0050A0]'
                 }`}
               >
                 {tab.label}
@@ -525,7 +525,7 @@ export const ImpactWall: React.FC<{ onOpenHelpdesk?: () => void }> = ({ onOpenHe
             <select 
               value={selectedUniversity}
               onChange={(e) => setSelectedUniversity(e.target.value)}
-              className="w-full sm:w-auto px-3.5 py-2 rounded-xl border border-slate-300 text-xs bg-white font-semibold outline-none text-slate-800 focus:ring-2 focus:ring-[#0052B4]"
+              className="w-full sm:w-auto px-3.5 py-2 rounded-xl border border-slate-300 text-xs bg-white font-semibold outline-none text-slate-800 focus:ring-2 focus:ring-[#0050A0]"
             >
               {universities.map(u => (
                 <option key={u} value={u}>{u === 'All' ? 'All Universities (7 Units)' : u}</option>
@@ -539,7 +539,7 @@ export const ImpactWall: React.FC<{ onOpenHelpdesk?: () => void }> = ({ onOpenHe
                 placeholder="Search scholars, districts..." 
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-[#0052B4] outline-none font-medium text-slate-800"
+                className="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-[#0050A0] outline-none font-medium text-slate-800"
               />
             </div>
 
@@ -556,7 +556,7 @@ export const ImpactWall: React.FC<{ onOpenHelpdesk?: () => void }> = ({ onOpenHe
                 setSelectedUniversity('All');
                 setSearchQuery('');
               }}
-              className="text-[#0052B4] font-semibold hover:underline"
+              className="text-[#0050A0] font-semibold hover:underline"
             >
               Reset All Filters
             </button>
@@ -566,7 +566,7 @@ export const ImpactWall: React.FC<{ onOpenHelpdesk?: () => void }> = ({ onOpenHe
 
       {/* ── VISUAL STORIES GRID (PRATHAM LARGE-PHOTO FORMAT) ─────────────── */}
       {filteredStories.length === 0 ? (
-        <div className="py-20 text-center space-y-3 bg-white rounded-3xl border border-slate-200">
+        <div className="py-20 text-center space-y-3 bg-white rounded-[6px] border border-slate-200">
           <GraduationCap className="w-12 h-12 text-slate-300 mx-auto" />
           <h3 className="text-base font-semibold text-slate-700">No stories found matching your filter</h3>
           <p className="text-xs text-slate-500">Try adjusting your category, university, or search keyword.</p>
@@ -577,7 +577,7 @@ export const ImpactWall: React.FC<{ onOpenHelpdesk?: () => void }> = ({ onOpenHe
             <Link 
               key={story.id}
               to={`/student-stories/${story.id}`}
-              className="group bg-white rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-2xl transition-all duration-300 overflow-hidden flex flex-col justify-between cursor-pointer border-t-4 border-t-amber-400/80 hover:border-t-[#0052B4]"
+              className="group bg-white rounded-[4px] border border-[#CFC9BE] hover:border-[#0050A0] transition-colors overflow-hidden flex flex-col justify-between cursor-pointer"
             >
               <div>
                 {/* ── Large Visual Photo Header ── */}
@@ -596,7 +596,7 @@ export const ImpactWall: React.FC<{ onOpenHelpdesk?: () => void }> = ({ onOpenHe
 
                   {/* Top-left: Location Pill */}
                   <div className="absolute top-3 left-3 flex items-center gap-1 bg-white/95 backdrop-blur-sm text-slate-800 text-[10.5px] font-bold px-2.5 py-1 rounded-full shadow-sm">
-                    <MapPin className="w-3 h-3 text-[#D91B24]" />
+                    <MapPin className="w-3 h-3 text-[#D90416]" />
                     <span>{story.nativeDistrict}</span>
                   </div>
 
@@ -607,10 +607,10 @@ export const ImpactWall: React.FC<{ onOpenHelpdesk?: () => void }> = ({ onOpenHe
 
                   {/* Bottom Text Over Photo */}
                   <div className="absolute bottom-3 left-3 right-3">
-                    <span className="inline-block text-[9.5px] font-bold text-[#009A44] bg-white/95 px-2.5 py-0.5 rounded-full border border-emerald-200 mb-1">
+                    <span className="inline-block text-[9.5px] font-bold text-[#008830] bg-white/95 px-2.5 py-0.5 rounded-full border border-emerald-200 mb-1">
                       {story.tag}
                     </span>
-                    <h3 className="text-white font-serif-heading font-bold text-lg leading-tight drop-shadow-md group-hover:text-amber-200 transition-colors">
+                    <h3 className="text-white font-serif-heading font-bold text-lg leading-tight drop-shadow-md group-hover:text-[#DCE9F7] transition-colors">
                       {story.name}
                     </h3>
                     <p className="text-blue-100 text-[11px] font-semibold mt-0.5 truncate">
@@ -622,20 +622,20 @@ export const ImpactWall: React.FC<{ onOpenHelpdesk?: () => void }> = ({ onOpenHe
                 {/* ── Card Content Body ── */}
                 <div className="p-5 space-y-3.5">
                   {/* Pratham-Style Story Headline & Excerpt */}
-                  <h4 className="text-sm font-bold text-slate-900 leading-snug group-hover:text-[#0052B4] transition-colors line-clamp-2">
+                  <h4 className="text-sm font-bold text-slate-900 leading-snug group-hover:text-[#0050A0] transition-colors line-clamp-2">
                     {story.editorialTitle}
                   </h4>
 
                   {/* Large Pull Quote */}
-                  <blockquote className="text-xs text-slate-700 italic leading-relaxed font-serif bg-slate-50 p-3.5 rounded-2xl border border-slate-200/70 relative">
+                  <blockquote className="text-xs text-slate-700 italic leading-relaxed font-serif bg-slate-50 p-3.5 rounded-[4px] border border-slate-200/70 relative">
                     <Quote className="w-4 h-4 text-slate-300 absolute top-2 right-2 pointer-events-none" />
                     "{story.quote}"
                   </blockquote>
 
                   {/* Mentorship Impact Box */}
-                  <div className="text-[11px] text-slate-600 space-y-1 bg-amber-50/60 p-3 rounded-xl border border-amber-200/60">
-                    <span className="font-bold text-amber-800 flex items-center gap-1.5">
-                      <UserCheck className="w-3.5 h-3.5 text-amber-700" />
+                  <div className="text-[11px] text-slate-600 space-y-1 bg-[#EBF2FA]/60 p-3 rounded-xl border border-[#BFD4EC]/60">
+                    <span className="font-bold text-[#0050A0] flex items-center gap-1.5">
+                      <UserCheck className="w-3.5 h-3.5 text-[#0050A0]" />
                       Pay-It-Forward Impact:
                     </span>
                     <p className="text-[11px] text-slate-700 leading-snug line-clamp-2">
@@ -648,7 +648,7 @@ export const ImpactWall: React.FC<{ onOpenHelpdesk?: () => void }> = ({ onOpenHe
               {/* ── Card Footer ── */}
               <div className="px-5 pb-5 pt-2 border-t border-slate-100 flex justify-between items-center text-xs">
                 <span className="text-[11px] font-semibold text-slate-400">{story.batch}</span>
-                <span className="font-bold text-[#0052B4] flex items-center gap-1 group-hover:translate-x-0.5 transition-transform group-hover:underline">
+                <span className="font-bold text-[#0050A0] flex items-center gap-1 group-hover:translate-x-0.5 transition-transform group-hover:underline">
                   <span>Read Full Journey</span>
                   <ChevronRight className="w-3.5 h-3.5" />
                 </span>
@@ -660,7 +660,7 @@ export const ImpactWall: React.FC<{ onOpenHelpdesk?: () => void }> = ({ onOpenHe
       )}
 
       {/* ── BOTTOM CALLOUT: JOIN THE MENTOR NETWORK ──────────────────────── */}
-      <div className="bg-gradient-to-r from-slate-900 to-slate-800 rounded-3xl p-8 sm:p-12 text-white border border-slate-700 flex flex-col md:flex-row items-center justify-between gap-8 shadow-xl">
+      <div className="bg-gradient-to-r from-slate-900 to-slate-800 rounded-[6px] p-8 sm:p-12 text-white border border-slate-700 flex flex-col md:flex-row items-center justify-between gap-8 shadow-sm">
         <div className="space-y-2 max-w-xl text-center md:text-left">
           <span className="text-xs font-bold uppercase tracking-wider text-emerald-300 bg-white/10 px-3 py-1 rounded-full border border-white/20 inline-flex items-center gap-1.5">
             <Users className="w-3.5 h-3.5 text-emerald-300" />
@@ -676,9 +676,9 @@ export const ImpactWall: React.FC<{ onOpenHelpdesk?: () => void }> = ({ onOpenHe
 
         <button
           onClick={onOpenHelpdesk}
-          className="bg-[#0052B4] hover:bg-[#003D87] text-white font-bold px-8 py-4 rounded-xl shadow-lg transition-all text-xs shrink-0 flex items-center gap-2 active:scale-95"
+          className="bg-[#0050A0] hover:bg-[#003B78] text-white font-bold px-8 py-4 rounded-xl shadow-xs transition-all text-xs shrink-0 flex items-center gap-2 active:scale-95"
         >
-          <Sparkles className="w-4 h-4 text-amber-300" />
+          <Sparkles className="w-4 h-4 text-[#DCE9F7]" />
           <span>Join Mentor Network</span>
         </button>
       </div>

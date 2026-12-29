@@ -2,6 +2,18 @@ import { initialData } from '../data/initialData';
 
 const API_BASE = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000/api' : '/api');
 
+function getAuthHeaders(includeJson = true): Record<string, string> {
+  const headers: Record<string, string> = {};
+  if (includeJson) headers['Content-Type'] = 'application/json';
+  try {
+    const token = localStorage.getItem('shed_admin_token');
+    if (token) headers['Authorization'] = `Bearer ${token}`;
+  } catch {
+    // ignore storage errors
+  }
+  return headers;
+}
+
 async function fetchWithFallback<T>(endpoint: string, fallbackData: T): Promise<T> {
   try {
     const res = await fetch(`${API_BASE}${endpoint}`);
@@ -22,7 +34,7 @@ export const ApiService = {
     try {
       const res = await fetch(`${API_BASE}/stats`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getAuthHeaders(true),
         body: JSON.stringify(newStats)
       });
       return await res.json();
@@ -57,7 +69,7 @@ export const ApiService = {
     try {
       const res = await fetch(`${API_BASE}/events`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getAuthHeaders(true),
         body: JSON.stringify(eventData)
       });
       return await res.json();
@@ -70,7 +82,7 @@ export const ApiService = {
 
   async deleteEvent(id: string) {
     try {
-      await fetch(`${API_BASE}/events/${id}`, { method: 'DELETE' });
+      await fetch(`${API_BASE}/events/${id}`, { method: 'DELETE', headers: getAuthHeaders(false) });
     } catch (e) {
       initialData.events = initialData.events.filter((e: any) => e.id !== id);
     }
@@ -95,6 +107,7 @@ export const ApiService = {
 
         const res = await fetch(`${API_BASE}/gallery`, {
           method: 'POST',
+          headers: getAuthHeaders(false),
           body: formData
         });
         return await res.json();
@@ -102,7 +115,7 @@ export const ApiService = {
 
       const res = await fetch(`${API_BASE}/gallery`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getAuthHeaders(true),
         body: JSON.stringify(item)
       });
       return await res.json();
@@ -119,6 +132,7 @@ export const ApiService = {
       formData.append('image', file);
       const res = await fetch(`${API_BASE}/upload`, {
         method: 'POST',
+        headers: getAuthHeaders(false),
         body: formData
       });
       return await res.json();
@@ -129,7 +143,7 @@ export const ApiService = {
 
   async deleteGalleryItem(id: string) {
     try {
-      await fetch(`${API_BASE}/gallery/${id}`, { method: 'DELETE' });
+      await fetch(`${API_BASE}/gallery/${id}`, { method: 'DELETE', headers: getAuthHeaders(false) });
     } catch (e) {
       initialData.gallery = initialData.gallery.filter((g: any) => g.id !== id);
     }
@@ -151,37 +165,43 @@ export const ApiService = {
   },
 
   async getContactSubmissions() {
-    return fetchWithFallback('/contact', initialData.contactSubmissions);
+    try {
+      const res = await fetch(`${API_BASE}/contact`, { headers: getAuthHeaders(false) });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      return json.data || [];
+    } catch {
+      return [];
+    }
   },
 
   async updateContactStatus(id: string, status: string) {
     try {
       const res = await fetch(`${API_BASE}/contact/${id}`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getAuthHeaders(true),
         body: JSON.stringify({ status })
       });
       return await res.json();
-    } catch (e) {
-      return { success: true };
+    } catch {
+      return { success: false };
     }
   },
 
   async deleteContactSubmission(id: string) {
     try {
-      const res = await fetch(`${API_BASE}/contact/${id}`, { method: 'DELETE' });
+      const res = await fetch(`${API_BASE}/contact/${id}`, { method: 'DELETE', headers: getAuthHeaders(false) });
       return await res.json();
-    } catch (e) {
-      (initialData as any).contactSubmissions = (initialData as any).contactSubmissions.filter((c: any) => c.id !== id && c._id !== id);
-      return { success: true };
+    } catch {
+      return { success: false };
     }
   },
 
   async setHeroImage(id: string) {
     try {
-      const res = await fetch(`${API_BASE}/gallery/${id}/hero`, { method: 'PUT' });
+      const res = await fetch(`${API_BASE}/gallery/${id}/hero`, { method: 'PUT', headers: getAuthHeaders(false) });
       return await res.json();
-    } catch (e) {
+    } catch {
       return { success: false };
     }
   },
@@ -190,11 +210,11 @@ export const ApiService = {
     try {
       const res = await fetch(`${API_BASE}/gallery/set-hero`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getAuthHeaders(true),
         body: JSON.stringify({ url, title })
       });
       return await res.json();
-    } catch (e) {
+    } catch {
       return { success: false };
     }
   },
@@ -212,7 +232,7 @@ export const ApiService = {
     try {
       const res = await fetch(`${API_BASE}/ticker`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getAuthHeaders(true),
         body: JSON.stringify(tickerData)
       });
       return await res.json();
@@ -236,7 +256,7 @@ export const ApiService = {
     try {
       const res = await fetch(`${API_BASE}/settings`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getAuthHeaders(true),
         body: JSON.stringify(settingsData)
       });
       return await res.json();
@@ -253,11 +273,8 @@ export const ApiService = {
         body: JSON.stringify({ password })
       });
       return await res.json();
-    } catch (e) {
-      if (password === 'admin' || password === 'shed2026') {
-        return { success: true, token: 'demo_token_2026', user: { name: 'ShED Admin' } };
-      }
-      return { success: false, message: 'Invalid credentials' };
+    } catch {
+      return { success: false, message: 'Unable to reach authentication server.' };
     }
   }
 };

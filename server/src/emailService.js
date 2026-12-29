@@ -25,14 +25,36 @@ function getTransporter() {
   });
 }
 
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 /**
  * Send Helpdesk / Contact submission email notification
  */
 export async function sendHelpdeskNotification(submission) {
-  const recipient = process.env.NOTIFICATION_EMAIL || 'mohammadaves2026@gmail.com';
+  const recipient = process.env.NOTIFICATION_EMAIL || process.env.SMTP_USER;
+  if (!recipient) {
+    return {
+      sent: false,
+      reason: 'NOTIFICATION_EMAIL not configured in server/.env.'
+    };
+  }
   const { name, email, phone, university, message, type, createdAt } = submission;
 
-  const cleanPhone = phone ? phone.replace(/[^\d+]/g, '') : '';
+  const safeName = escapeHtml(name);
+  const safeEmail = escapeHtml(email);
+  const safePhone = escapeHtml(phone);
+  const safeUniversity = escapeHtml(university || 'General');
+  const safeType = escapeHtml(type || 'General Support');
+  const safeMessage = escapeHtml(message).replace(/\n/g, '<br/>');
+
+  const cleanPhone = phone ? String(phone).replace(/[^\d+]/g, '') : '';
   const waLink = cleanPhone ? `https://wa.me/${cleanPhone.replace('+', '')}` : null;
 
   const htmlContent = `
@@ -71,13 +93,13 @@ export async function sendHelpdeskNotification(submission) {
           
           <div class="field-group">
             <div class="label">Student Full Name</div>
-            <div class="value">${name}</div>
+            <div class="value">${safeName}</div>
           </div>
 
           <div class="field-group">
             <div class="label">Phone / WhatsApp</div>
             <div class="value">
-              <a href="tel:${phone}" style="color: #0052B4; text-decoration: none;">${phone || 'Not provided'}</a>
+              <a href="tel:${cleanPhone}" style="color: #0050A0; text-decoration: none;">${safePhone || 'Not provided'}</a>
               ${waLink ? ` &nbsp;•&nbsp; <a href="${waLink}" style="color: #25D366; font-size: 12px; font-weight: 700;">Open WhatsApp Chat</a>` : ''}
             </div>
           </div>
@@ -85,24 +107,24 @@ export async function sendHelpdeskNotification(submission) {
           <div class="field-group">
             <div class="label">Email Address</div>
             <div class="value">
-              ${email ? `<a href="mailto:${email}" style="color: #0052B4; text-decoration: none;">${email}</a>` : 'Not provided'}
+              ${email ? `<a href="mailto:${safeEmail}" style="color: #0050A0; text-decoration: none;">${safeEmail}</a>` : 'Not provided'}
             </div>
           </div>
 
           <div class="field-group">
             <div class="label">Target University</div>
-            <div class="value" style="color: #009A44;">${university || 'General'}</div>
+            <div class="value" style="color: #008830;">${safeUniversity}</div>
           </div>
 
           <div class="field-group">
             <div class="label">Assistance Type</div>
-            <div class="value">${type || 'General Support'}</div>
+            <div class="value">${safeType}</div>
           </div>
 
           <div class="field-group">
             <div class="label">Student Query / Notes</div>
             <div class="message-box">
-              ${message ? message.replace(/\n/g, '<br/>') : '<em>No additional query entered.</em>'}
+              ${safeMessage || '<em>No additional query entered.</em>'}
             </div>
           </div>
 

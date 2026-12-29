@@ -1,40 +1,53 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
 
 export interface HeroSlideItem {
   id: string;
   image: string;
   alt: string;
-  link?: string;
+  headline: string;
+  deck: string;
+  ctaLabel: string;
+  ctaHref: string;
 }
 
-/**
- * CLIENT HERO IMAGES CONFIGURATION:
- * Images are located in '/images/hero/' (client/public/images/hero/).
- * The client will supply Canva / graphic template banner images where all typography
- * and branding are built into the design. No hard-coded text is overlaid.
- * To replace or add slides, simply drop image files into the folder and update the list below.
- */
 export const HERO_SLIDES: HeroSlideItem[] = [
   {
-    id: "hero-slide-1",
-    image: "/images/hero/hero-1.jpg",
-    alt: "The ShED Forum - Grassroots Community Education and Learning"
+    id: 'hero-slide-1',
+    image: '/images/hero/hero-1.jpg',
+    alt: 'The ShED Forum grassroots education and student gathering',
+    headline: 'Every student from Seemanchal deserves a seat at India’s finest universities.',
+    deck: 'Since 2018, The ShED Forum has bridged rural classrooms and central universities through free CUET coaching, outreach, and mentorship.',
+    ctaLabel: 'Explore Our Work',
+    ctaHref: '/about'
   },
   {
-    id: "hero-slide-2",
-    image: "/images/hero/hero-2.jpg",
-    alt: "The ShED Forum - Rural Youth Coaching and Classroom Empowerment"
+    id: 'hero-slide-2',
+    image: '/images/hero/hero-2.jpg',
+    alt: 'Free CUET coaching and mentoring session at The ShED Forum',
+    headline: '100% free CUET preparation, mock tests, and printed study modules.',
+    deck: 'At the Shershahbadi Guidance & Coaching Centre (SGC), mentors prepare first-generation scholars with zero tuition barriers.',
+    ctaLabel: 'About SGC Coaching',
+    ctaHref: '/sgc-centre'
   },
   {
-    id: "hero-slide-3",
-    image: "/images/hero/hero-3.jpg",
-    alt: "The ShED Forum - Higher Education Access and Academic Mentorship"
+    id: 'hero-slide-3',
+    image: '/images/hero/hero-3.jpg',
+    alt: 'ShED Forum university campus units across India',
+    headline: 'Seven university campus units guiding newcomers from gate to graduation.',
+    deck: 'Active student chapters at MANUU, JMI, AMU, JNU, DU, HCU, and Patna University provide reception, forms, and hostel guidance.',
+    ctaLabel: 'View 7 Campus Units',
+    ctaHref: '/units'
   },
   {
-    id: "hero-slide-4",
-    image: "/images/hero/hero-4.jpg",
-    alt: "The ShED Forum - First-Generation Scholars University Community"
+    id: 'hero-slide-4',
+    image: '/images/hero/hero-4.jpg',
+    alt: 'Women and young scholars participating in ShED Forum programs',
+    headline: 'Widening higher education access with 38% women enrolled.',
+    deck: 'Founded on International Women’s Day, our family dialogue drives encourage daughters across 12+ districts to pursue higher education.',
+    ctaLabel: 'Read Scholar Stories',
+    ctaHref: '/student-stories'
   }
 ];
 
@@ -42,14 +55,10 @@ interface HeroSliderProps {
   onOpenHelpdesk?: () => void;
 }
 
-export const HeroSlider: React.FC<HeroSliderProps> = () => {
+export const HeroSlider: React.FC<HeroSliderProps> = ({ onOpenHelpdesk }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
-  const timerRef = useRef<any>(null);
   const touchStartX = useRef<number | null>(null);
-  const touchEndX = useRef<number | null>(null);
-
-  const SLIDE_DURATION = 4000; // 4 seconds autoplay
 
   const nextSlide = useCallback(() => {
     setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
@@ -59,122 +68,122 @@ export const HeroSlider: React.FC<HeroSliderProps> = () => {
     setCurrentSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
   }, []);
 
-  const goToSlide = (idx: number) => {
-    setCurrentSlide(idx);
-  };
-
-  // Autoplay timer: auto-slides every 4 seconds
   useEffect(() => {
     if (isHovered) return;
+    const timer = setInterval(nextSlide, 5500);
+    return () => clearInterval(timer);
+  }, [isHovered, nextSlide]);
 
-    timerRef.current = setInterval(() => {
-      nextSlide();
-    }, SLIDE_DURATION);
-
-    return () => {
-      if (timerRef.current) clearInterval(timerRef.current);
-    };
-  }, [nextSlide, isHovered, currentSlide]);
-
-  // Touch Swipe Handlers for mobile
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.targetTouches[0].clientX;
   };
 
-  const handleTouchMove = (e: React.TouchEvent) => {
-    touchEndX.current = e.targetTouches[0].clientX;
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const delta = touchStartX.current - e.changedTouches[0].clientX;
+    if (delta > 50) nextSlide();
+    if (delta < -50) prevSlide();
+    touchStartX.current = null;
   };
 
-  const handleTouchEnd = () => {
-    if (!touchStartX.current || !touchEndX.current) return;
-    const distance = touchStartX.current - touchEndX.current;
-    if (distance > 50) {
-      nextSlide();
-    } else if (distance < -50) {
-      prevSlide();
-    }
-    touchStartX.current = null;
-    touchEndX.current = null;
-  };
+  const active = HERO_SLIDES[currentSlide];
 
   return (
-    <section 
-      className="relative w-full overflow-hidden bg-slate-950 group select-none"
+    <section
+      className="relative w-full overflow-hidden bg-[#121820] group select-none"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onTouchStart={handleTouchStart}
-      onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
-      aria-label="Main Hero Banner Slider"
+      aria-label="Featured photographs and mission highlights"
     >
-      {/* Aspect Ratio Container for High-Resolution Full-Bleed Banners */}
-      <div className="relative w-full h-[260px] xs:h-[320px] sm:h-[440px] md:h-[540px] lg:h-[640px] xl:h-[720px] 2xl:h-[780px]">
-        
-        {HERO_SLIDES.map((slide, idx) => {
-          const isActive = idx === currentSlide;
+      <div className="relative w-full min-h-[460px] h-[72svh] sm:h-[540px] lg:h-[620px] xl:h-[660px] max-h-[700px]">
+        {HERO_SLIDES.map((slide, idx) => (
+          <img
+            key={slide.id}
+            src={slide.image}
+            alt={slide.alt}
+            loading={idx === 0 ? 'eager' : 'lazy'}
+            className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ease-out ${
+              idx === currentSlide ? 'opacity-100 z-0' : 'opacity-0 z-0 pointer-events-none'
+            }`}
+          />
+        ))}
 
-          return (
-            <div
-              key={slide.id}
-              className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-                isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
-              }`}
-            >
-              {/* Full-bleed banner graphic (No hard-coded text overlay, client graphics take full stage) */}
-              <img
-                src={slide.image}
-                alt={slide.alt}
-                loading={idx === 0 ? "eager" : "lazy"}
-                className="w-full h-full object-cover object-center filter brightness-[0.98] contrast-[1.02]"
-              />
+        {/* Clean dark gradient scrim for crisp readable typography */}
+        <div
+          className="absolute inset-0 z-10 pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(to top, rgba(12, 18, 28, 0.88) 0%, rgba(12, 18, 28, 0.42) 48%, rgba(12, 18, 28, 0.14) 100%)'
+          }}
+        />
 
-              {/* Subtle bottom vignette to blend seamlessly into slider pagination and page */}
-              <div className="absolute inset-x-0 bottom-0 h-20 sm:h-24 bg-gradient-to-t from-black/60 via-black/15 to-transparent pointer-events-none" />
+        {/* Foreground Mission Copy aligned to 1280px grid */}
+        <div className="absolute inset-x-0 bottom-0 z-20 pb-12 sm:pb-16 lg:pb-20">
+          <div className="editorial-shell">
+            <div className="max-w-2xl space-y-4 sm:space-y-5">
+              <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.4rem] leading-[1.1] text-white">
+                {active.headline}
+              </h1>
+              <p className="font-reading text-[15px] sm:text-[18px] leading-[1.6] text-[#E6EBF2] max-w-[58ch]">
+                {active.deck}
+              </p>
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <Link
+                  to={active.ctaHref}
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#0050A0] hover:bg-[#003B78] text-white text-[12px] font-bold uppercase tracking-[0.06em] rounded-[3px] transition-colors"
+                >
+                  {active.ctaLabel} <ArrowRight className="w-4 h-4" />
+                </Link>
+                {onOpenHelpdesk && (
+                  <button
+                    type="button"
+                    onClick={onOpenHelpdesk}
+                    className="inline-flex items-center px-6 py-3 border border-white/75 text-white hover:bg-white hover:text-[#121820] text-[12px] font-bold uppercase tracking-[0.06em] rounded-[3px] transition-colors cursor-pointer"
+                  >
+                    Free Admission Helpdesk
+                  </button>
+                )}
+              </div>
             </div>
-          );
-        })}
-
-        {/* ========================================================================= */}
-        {/* SLIDER CONTROLS: FLOATING ARROWS (Subtly visible on mobile for touch, hover on desktop) */}
-        {/* ========================================================================= */}
-        <button
-          onClick={prevSlide}
-          aria-label="Previous Slide"
-          className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-12 sm:h-12 rounded-full bg-black/40 hover:bg-black/75 text-white backdrop-blur-xs flex items-center justify-center transition-all opacity-70 sm:opacity-0 sm:group-hover:opacity-100 shadow-lg cursor-pointer hover:scale-105 active:scale-95"
-        >
-          <ChevronLeft className="w-4 h-4 sm:w-6 sm:h-6 stroke-[2.5]" />
-        </button>
-
-        <button
-          onClick={nextSlide}
-          aria-label="Next Slide"
-          className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-12 sm:h-12 rounded-full bg-black/40 hover:bg-black/75 text-white backdrop-blur-xs flex items-center justify-center transition-all opacity-70 sm:opacity-0 sm:group-hover:opacity-100 shadow-lg cursor-pointer hover:scale-105 active:scale-95"
-        >
-          <ChevronRight className="w-4 h-4 sm:w-6 sm:h-6 stroke-[2.5]" />
-        </button>
-
-        {/* ========================================================================= */}
-        {/* PAGINATION DOTS (Matching Pratham screenshot: active yellow dot, white dots)*/}
-        {/* ========================================================================= */}
-        <div className="absolute bottom-3.5 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 sm:gap-2.5">
-          {HERO_SLIDES.map((_, idx) => {
-            const isActive = idx === currentSlide;
-
-            return (
-              <button
-                key={idx}
-                onClick={() => goToSlide(idx)}
-                aria-label={`Go to slide ${idx + 1}`}
-                className={`transition-all duration-300 rounded-full cursor-pointer ${
-                  isActive
-                    ? 'w-2.5 h-2.5 sm:w-3 sm:h-3 bg-[#ffbe00] shadow-[0_0_10px_rgba(255,190,0,0.8)] scale-110'
-                    : 'w-2 h-2 sm:w-2.5 sm:h-2.5 bg-white/70 hover:bg-white shadow-xs'
-                }`}
-              />
-            );
-          })}
+          </div>
         </div>
 
+        {/* Arrow Controls */}
+        <button
+          type="button"
+          onClick={prevSlide}
+          aria-label="Previous slide"
+          className="hidden sm:flex absolute left-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-[#121820]/45 hover:bg-[#121820]/80 text-white items-center justify-center transition-opacity opacity-0 group-hover:opacity-100 cursor-pointer"
+        >
+          <ChevronLeft className="w-5 h-5" />
+        </button>
+        <button
+          type="button"
+          onClick={nextSlide}
+          aria-label="Next slide"
+          className="hidden sm:flex absolute right-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-[#121820]/45 hover:bg-[#121820]/80 text-white items-center justify-center transition-opacity opacity-0 group-hover:opacity-100 cursor-pointer"
+        >
+          <ChevronRight className="w-5 h-5" />
+        </button>
+
+        {/* Bottom-Right Pagination Controls */}
+        <div className="absolute bottom-5 sm:bottom-8 right-6 z-20 flex items-center gap-2">
+          {HERO_SLIDES.map((s, idx) => (
+            <button
+              key={s.id}
+              type="button"
+              onClick={() => setCurrentSlide(idx)}
+              aria-label={`Go to slide ${idx + 1}`}
+              className={`h-2 rounded-full transition-all cursor-pointer ${
+                idx === currentSlide
+                  ? 'w-7 bg-white'
+                  : 'w-2 bg-white/50 hover:bg-white/80'
+              }`}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );

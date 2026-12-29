@@ -48,10 +48,10 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onOpenHelpdesk }) =>
       targetAudience: "Class 12th & Undergraduate Aspirants across Seemanchal",
       icon: GraduationCap,
       colorScheme: {
-        accent: "text-[#0052B4]",
-        badgeBg: "bg-blue-50 text-[#0052B4] border-blue-200",
+        accent: "text-[#0050A0]",
+        badgeBg: "bg-blue-50 text-[#0050A0] border-blue-200",
         border: "border-blue-200/80",
-        iconBg: "bg-blue-50 text-[#0052B4]"
+        iconBg: "bg-blue-50 text-[#0050A0]"
       },
       impactHighlights: [
         "100% free coaching & study materials for rural students",
@@ -72,10 +72,10 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onOpenHelpdesk }) =>
       targetAudience: "Rural Students, Parents & High School Leavers",
       icon: Megaphone,
       colorScheme: {
-        accent: "text-[#009A44]",
-        badgeBg: "bg-emerald-50 text-[#009A44] border-emerald-200",
+        accent: "text-[#008830]",
+        badgeBg: "bg-emerald-50 text-[#008830] border-emerald-200",
         border: "border-emerald-200/80",
-        iconBg: "bg-emerald-50 text-[#009A44]"
+        iconBg: "bg-emerald-50 text-[#008830]"
       },
       impactHighlights: [
         "Direct outreach across 12+ districts in Bihar, Bengal & Jharkhand",
@@ -96,10 +96,10 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onOpenHelpdesk }) =>
       targetAudience: "Prospective University Applicants",
       icon: HelpCircle,
       colorScheme: {
-        accent: "text-amber-600",
-        badgeBg: "bg-amber-50 text-amber-700 border-amber-200",
-        border: "border-amber-200/80",
-        iconBg: "bg-amber-50 text-amber-600"
+        accent: "text-[#0050A0]",
+        badgeBg: "bg-[#EBF2FA] text-[#0050A0] border-[#BFD4EC]",
+        border: "border-[#BFD4EC]/80",
+        iconBg: "bg-[#EBF2FA] text-[#0050A0]"
       },
       impactHighlights: [
         "Active help-desks at 7 premier Central Universities",
@@ -120,10 +120,10 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onOpenHelpdesk }) =>
       targetAudience: "1st & 2nd Year Enrolled University Scholars",
       icon: Users,
       colorScheme: {
-        accent: "text-indigo-600",
-        badgeBg: "bg-indigo-50 text-indigo-700 border-indigo-200",
-        border: "border-indigo-200/80",
-        iconBg: "bg-indigo-50 text-indigo-600"
+        accent: "text-[#0050A0]",
+        badgeBg: "bg-[#EBF2FA] text-[#0050A0] border-[#BFD4EC]",
+        border: "border-[#BFD4EC]/80",
+        iconBg: "bg-[#EBF2FA] text-[#0050A0]"
       },
       impactHighlights: [
         "Principle of 'Every admitted student mentors a junior scholar'",
@@ -168,10 +168,10 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onOpenHelpdesk }) =>
       targetAudience: "Final Year Degree & Master’s Candidates",
       icon: Briefcase,
       colorScheme: {
-        accent: "text-purple-600",
-        badgeBg: "bg-purple-50 text-purple-700 border-purple-200",
-        border: "border-purple-200/80",
-        iconBg: "bg-purple-50 text-purple-600"
+        accent: "text-[#0050A0]",
+        badgeBg: "bg-[#EBF2FA] text-[#0050A0] border-[#BFD4EC]",
+        border: "border-[#BFD4EC]/80",
+        iconBg: "bg-[#EBF2FA] text-[#0050A0]"
       },
       impactHighlights: [
         "Annual 'Career Pathways for Graduates' seminar and workshops",
@@ -256,8 +256,8 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onOpenHelpdesk }) =>
         
         {/* Editorial Heading & Quick CTAs */}
         <div className="space-y-4 max-w-4xl">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#0052B4] bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-200">
-            <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#0050A0] bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-200">
+            <Sparkles className="w-3.5 h-3.5 text-[#0050A0]" />
             <span>Structured Educational Architecture • 8 Flagship Initiatives</span>
           </div>
 
@@ -272,9 +272,9 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onOpenHelpdesk }) =>
           <div className="pt-2 flex flex-wrap items-center gap-3 sm:gap-4">
             <button
               onClick={onOpenHelpdesk}
-              className="bg-[#0052B4] hover:bg-[#003D87] text-white font-bold px-6 py-3 rounded-xl shadow-md transition-all text-xs sm:text-sm flex items-center gap-2 active:scale-98 cursor-pointer"
+              className="bg-[#0050A0] hover:bg-[#003B78] text-white font-bold px-6 py-3 rounded-xl shadow-md transition-all text-xs sm:text-sm flex items-center gap-2 active:scale-98 cursor-pointer"
             >
-              <Sparkles className="w-4 h-4 text-amber-300" />
+              <Sparkles className="w-4 h-4 text-[#DCE9F7]" />
               <span>Inquire / Join as Student</span>
             </button>
             <a
@@ -282,26 +282,26 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onOpenHelpdesk }) =>
               className="bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold px-5 py-3 rounded-xl border border-slate-300 transition-all text-xs sm:text-sm flex items-center gap-2"
             >
               <span>Explore 6-Step Journey</span>
-              <ArrowRight className="w-4 h-4 text-[#0052B4]" />
+              <ArrowRight className="w-4 h-4 text-[#0050A0]" />
             </a>
           </div>
 
           {/* Quick Stat Counters */}
           <div className="pt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 border-t border-slate-200 mt-6">
             <div className="p-3 sm:p-0 bg-slate-50/70 sm:bg-transparent rounded-xl border sm:border-0 border-slate-200/60">
-              <div className="text-xl sm:text-2xl lg:text-3xl font-bold font-serif-heading text-[#0052B4]">8 Programs</div>
+              <div className="text-xl sm:text-2xl lg:text-3xl font-bold font-serif-heading text-[#0050A0]">8 Programs</div>
               <div className="text-[11px] sm:text-xs text-slate-500 font-medium">Complete Lifecycle</div>
             </div>
             <div className="p-3 sm:p-0 bg-slate-50/70 sm:bg-transparent rounded-xl border sm:border-0 border-slate-200/60">
-              <div className="text-xl sm:text-2xl lg:text-3xl font-bold font-serif-heading text-[#009A44]">100% Free</div>
+              <div className="text-xl sm:text-2xl lg:text-3xl font-bold font-serif-heading text-[#008830]">100% Free</div>
               <div className="text-[11px] sm:text-xs text-slate-500 font-medium">Zero Guidance Charges</div>
             </div>
             <div className="p-3 sm:p-0 bg-slate-50/70 sm:bg-transparent rounded-xl border sm:border-0 border-slate-200/60">
-              <div className="text-xl sm:text-2xl lg:text-3xl font-bold font-serif-heading text-amber-600">₹7.5 Lakh+</div>
+              <div className="text-xl sm:text-2xl lg:text-3xl font-bold font-serif-heading text-[#0050A0]">₹7.5 Lakh+</div>
               <div className="text-[11px] sm:text-xs text-slate-500 font-medium">Annual Impact Pool</div>
             </div>
             <div className="p-3 sm:p-0 bg-slate-50/70 sm:bg-transparent rounded-xl border sm:border-0 border-slate-200/60">
-              <div className="text-xl sm:text-2xl lg:text-3xl font-bold font-serif-heading text-indigo-600">1,000+</div>
+              <div className="text-xl sm:text-2xl lg:text-3xl font-bold font-serif-heading text-[#0050A0]">1,000+</div>
               <div className="text-[11px] sm:text-xs text-slate-500 font-medium">Scholars Reached</div>
             </div>
           </div>
@@ -318,7 +318,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onOpenHelpdesk }) =>
         {/* Header & Filter Tabs */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-slate-200 pb-6">
           <div className="space-y-2">
-            <span className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider bg-[#ffbe00] text-black px-4 py-1.5 rounded-sm shadow-xs">
+            <span className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider bg-[#0050A0] text-white px-4 py-1.5 rounded-sm shadow-xs">
               Programs Architecture
             </span>
             <h2 className="text-3xl sm:text-5xl font-serif-heading font-semibold text-slate-900 tracking-tight">
@@ -339,7 +339,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onOpenHelpdesk }) =>
                   onClick={() => setSelectedFilter(tab.key)}
                   className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 min-h-[42px] cursor-pointer ${
                     isSelected
-                      ? 'bg-[#ffbe00] text-black shadow-md font-extrabold scale-102'
+                      ? 'bg-[#0050A0] text-white shadow-md font-extrabold scale-102'
                       : 'bg-white text-slate-700 hover:text-slate-950 border border-slate-200/90 hover:border-slate-400 shadow-2xs'
                   }`}
                 >
@@ -361,7 +361,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onOpenHelpdesk }) =>
             return (
               <div 
                 key={item.id}
-                className="group bg-white rounded-3xl border border-slate-200/90 hover:border-slate-300 overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col justify-between"
+                className="group bg-white rounded-[6px] border border-slate-200/90 hover:border-slate-300 overflow-hidden shadow-sm hover:shadow-sm transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
                   
@@ -375,13 +375,13 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onOpenHelpdesk }) =>
                     <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></div>
 
                     {/* Pratham Signature Yellow Badge anchored bottom-left */}
-                    <div className="absolute bottom-0 left-0 bg-[#ffbe00] text-black text-[11px] font-black uppercase tracking-wider px-4 py-1.5 shadow-md">
+                    <div className="absolute bottom-0 left-0 bg-[#0050A0] text-white text-[11px] font-black uppercase tracking-wider px-4 py-1.5 shadow-md">
                       {item.category}
                     </div>
 
                     {/* Timeline Badge top-right */}
-                    <div className="absolute top-3.5 right-3.5 bg-black/60 backdrop-blur-md text-amber-300 text-xs font-bold px-3.5 py-1 rounded-full border border-amber-300/30 flex items-center gap-1.5">
-                      <Calendar className="w-3.5 h-3.5 text-amber-400" />
+                    <div className="absolute top-3.5 right-3.5 bg-black/60 backdrop-blur-md text-[#DCE9F7] text-xs font-bold px-3.5 py-1 rounded-full border border-[#BFD4EC]/30 flex items-center gap-1.5">
+                      <Calendar className="w-3.5 h-3.5 text-[#0050A0]" />
                       <span>{item.timeline}</span>
                     </div>
                   </div>
@@ -390,10 +390,10 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onOpenHelpdesk }) =>
                   <div className="p-6 sm:p-8 space-y-5">
                     
                     <div>
-                      <span className="text-[11px] font-bold text-[#0052B4] uppercase tracking-wider block">
+                      <span className="text-[11px] font-bold text-[#0050A0] uppercase tracking-wider block">
                         {item.subtitle}
                       </span>
-                      <h3 className="text-2xl sm:text-3xl font-serif-heading font-semibold text-slate-900 group-hover:text-[#0052B4] transition-colors leading-tight mt-1">
+                      <h3 className="text-2xl sm:text-3xl font-serif-heading font-semibold text-slate-900 group-hover:text-[#0050A0] transition-colors leading-tight mt-1">
                         {item.title}
                       </h3>
                     </div>
@@ -405,8 +405,8 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onOpenHelpdesk }) =>
 
                     {/* Warm Dual Metric Boxes (Budget & Beneficiaries) */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                      <div className="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-4 space-y-0.5">
-                        <span className="text-[10.5px] font-bold uppercase tracking-wider text-amber-800 block">
+                      <div className="bg-[#EBF2FA]/70 border border-[#BFD4EC]/80 rounded-[4px] p-4 space-y-0.5">
+                        <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#0050A0] block">
                           Estimated Budget
                         </span>
                         <span className="text-sm font-bold text-slate-900 font-mono block">
@@ -414,8 +414,8 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onOpenHelpdesk }) =>
                         </span>
                       </div>
 
-                      <div className="bg-blue-50/70 border border-blue-200/80 rounded-2xl p-4 space-y-0.5">
-                        <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#0052B4] block">
+                      <div className="bg-blue-50/70 border border-blue-200/80 rounded-[4px] p-4 space-y-0.5">
+                        <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#0050A0] block">
                           Primary Beneficiaries
                         </span>
                         <span className="text-xs font-semibold text-slate-800 line-clamp-1 block mt-0.5">
@@ -446,13 +446,13 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onOpenHelpdesk }) =>
                 {/* Card Footer Actions */}
                 <div className="p-6 sm:p-8 pt-0 border-t border-slate-100 mt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
                   <div className="text-[11px] text-slate-500 font-bold flex items-center gap-1.5 uppercase tracking-wider">
-                    <ShieldCheck className="w-4 h-4 text-[#009A44]" />
+                    <ShieldCheck className="w-4 h-4 text-[#008830]" />
                     <span>100% Volunteer Supported • Non-Profit</span>
                   </div>
 
                   <button
                     onClick={onOpenHelpdesk}
-                    className="w-full sm:w-auto bg-[#ffbe00] hover:bg-[#e6ab00] text-black px-6 py-3 rounded-xl font-extrabold text-xs uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-2 group-hover:scale-102 active:scale-95 cursor-pointer"
+                    className="w-full sm:w-auto bg-[#0050A0] hover:bg-[#003B78] text-white px-6 py-3 rounded-xl font-extrabold text-xs uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-2 group-hover:scale-102 active:scale-95 cursor-pointer"
                   >
                     <span>Inquire / Participate</span>
                     <ArrowRight className="w-4 h-4 text-black" />
@@ -467,12 +467,12 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onOpenHelpdesk }) =>
       </div>
 
       {/* --- SECTION: ANNUAL BUDGET ALLOCATION & FINANCIAL TRANSPARENCY (REIMAGINED) --- */}
-      <div className="bg-white rounded-3xl p-6 sm:p-12 border border-slate-200 shadow-sm space-y-8">
+      <div className="bg-white rounded-[6px] p-6 sm:p-12 border border-slate-200 shadow-sm space-y-8">
         
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-b border-slate-100 pb-6">
           <div className="space-y-2 max-w-3xl">
-            <span className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider bg-blue-50 text-[#0052B4] px-4 py-1.5 rounded-sm border border-blue-200">
+            <span className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider bg-blue-50 text-[#0050A0] px-4 py-1.5 rounded-sm border border-blue-200">
               Institutional Governance &amp; Transparency
             </span>
             <h3 className="text-2xl sm:text-4xl font-serif-heading font-semibold text-slate-900 tracking-tight">
@@ -485,7 +485,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onOpenHelpdesk }) =>
 
           <button
             onClick={onOpenHelpdesk}
-            className="bg-[#009A44] hover:bg-emerald-700 text-white px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition-all shadow-md flex items-center gap-2 shrink-0 active:scale-95 cursor-pointer"
+            className="bg-[#008830] hover:bg-emerald-700 text-white px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition-all shadow-md flex items-center gap-2 shrink-0 active:scale-95 cursor-pointer"
           >
             <Heart className="w-4 h-4 text-white fill-white" />
             <span>Support an Initiative</span>
@@ -494,28 +494,28 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onOpenHelpdesk }) =>
 
         {/* 3 Quick Metric Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-1">
+          <div className="bg-slate-50 border border-slate-200/80 rounded-[4px] p-5 space-y-1">
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">Total Estimated Annual Budget</span>
-            <span className="text-xl sm:text-2xl font-bold font-mono text-[#0052B4] block">₹7,50,000 – ₹9,50,000</span>
+            <span className="text-xl sm:text-2xl font-bold font-mono text-[#0050A0] block">₹7,50,000 – ₹9,50,000</span>
             <span className="text-[11px] text-slate-500 block">Covering 8 flagship initiatives</span>
           </div>
 
-          <div className="bg-emerald-50/60 border border-emerald-200/80 rounded-2xl p-5 space-y-1">
+          <div className="bg-emerald-50/60 border border-emerald-200/80 rounded-[4px] p-5 space-y-1">
             <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-800 block">Administrative Overhead</span>
-            <span className="text-xl sm:text-2xl font-bold font-mono text-[#009A44] block">0% Deductions</span>
+            <span className="text-xl sm:text-2xl font-bold font-mono text-[#008830] block">0% Deductions</span>
             <span className="text-[11px] text-emerald-700 block">100% directly empowers students</span>
           </div>
 
-          <div className="bg-amber-50/60 border border-amber-200/80 rounded-2xl p-5 space-y-1">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800 block">Primary Funding Model</span>
+          <div className="bg-[#EBF2FA]/60 border border-[#BFD4EC]/80 rounded-[4px] p-5 space-y-1">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#0050A0] block">Primary Funding Model</span>
             <span className="text-xl sm:text-2xl font-bold text-slate-900 block font-serif-heading">Community Patrons</span>
-            <span className="text-[11px] text-amber-700 block">Voluntary alumni &amp; well-wishers</span>
+            <span className="text-[11px] text-[#0050A0] block">Voluntary alumni &amp; well-wishers</span>
           </div>
         </div>
 
         {/* Redesigned Budget Table with Mobile Scroll Support */}
         <div className="space-y-2">
-          <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-2xs">
+          <div className="overflow-x-auto rounded-[4px] border border-slate-200 bg-white shadow-2xs">
             <table className="w-full min-w-[640px] text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-slate-100 text-slate-800 uppercase tracking-wider font-extrabold text-[11px] border-b border-slate-200">
@@ -529,14 +529,14 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onOpenHelpdesk }) =>
             <tbody className="divide-y divide-slate-100 font-medium text-slate-700">
               <tr className="hover:bg-blue-50/40 transition-colors">
                 <td className="py-4 px-5 font-bold text-slate-900">SCG CUET Coaching Program</td>
-                <td className="py-4 px-5"><span className="bg-blue-50 text-[#0052B4] font-bold px-2.5 py-0.5 rounded-full text-[10.5px]">Academic Coaching</span></td>
+                <td className="py-4 px-5"><span className="bg-blue-50 text-[#0050A0] font-bold px-2.5 py-0.5 rounded-full text-[10.5px]">Academic Coaching</span></td>
                 <td className="py-4 px-5 font-mono font-bold text-slate-900 text-xs sm:text-sm">₹3,00,000 – ₹3,50,000</td>
                 <td className="py-4 px-5">Community Patrons &amp; Alumni</td>
                 <td className="py-4 px-5 font-semibold text-slate-600">November to June</td>
               </tr>
               <tr className="hover:bg-blue-50/40 transition-colors">
                 <td className="py-4 px-5 font-bold text-slate-900">Grassroots Ground Outreach</td>
-                <td className="py-4 px-5"><span className="bg-emerald-50 text-[#009A44] font-bold px-2.5 py-0.5 rounded-full text-[10.5px]">Mobilization</span></td>
+                <td className="py-4 px-5"><span className="bg-emerald-50 text-[#008830] font-bold px-2.5 py-0.5 rounded-full text-[10.5px]">Mobilization</span></td>
                 <td className="py-4 px-5 font-mono font-bold text-slate-900 text-xs sm:text-sm">₹2,50,000 – ₹3,00,000</td>
                 <td className="py-4 px-5">Community Contributions</td>
                 <td className="py-4 px-5 font-semibold text-slate-600">Summer / Winter Vacations</td>
@@ -550,7 +550,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onOpenHelpdesk }) =>
               </tr>
               <tr className="hover:bg-blue-50/40 transition-colors">
                 <td className="py-4 px-5 font-bold text-slate-900">University Admission Helpdesk</td>
-                <td className="py-4 px-5"><span className="bg-amber-50 text-amber-800 font-bold px-2.5 py-0.5 rounded-full text-[10.5px]">Student Welfare</span></td>
+                <td className="py-4 px-5"><span className="bg-[#EBF2FA] text-[#0050A0] font-bold px-2.5 py-0.5 rounded-full text-[10.5px]">Student Welfare</span></td>
                 <td className="py-4 px-5 font-mono font-bold text-slate-900 text-xs sm:text-sm">₹25,000 – ₹30,000</td>
                 <td className="py-4 px-5">Campus Unit Funds</td>
                 <td className="py-4 px-5 font-semibold text-slate-600">January to June</td>
@@ -564,7 +564,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onOpenHelpdesk }) =>
               </tr>
               <tr className="hover:bg-blue-50/40 transition-colors">
                 <td className="py-4 px-5 font-bold text-slate-900">Central Placement Cell</td>
-                <td className="py-4 px-5"><span className="bg-purple-50 text-purple-800 font-bold px-2.5 py-0.5 rounded-full text-[10.5px]">Career &amp; Placement</span></td>
+                <td className="py-4 px-5"><span className="bg-[#EBF2FA] text-[#0050A0] font-bold px-2.5 py-0.5 rounded-full text-[10.5px]">Career &amp; Placement</span></td>
                 <td className="py-4 px-5 font-mono font-bold text-emerald-700 text-xs sm:text-sm">Self-Sustaining</td>
                 <td className="py-4 px-5">Alumni Mentorship Network</td>
                 <td className="py-4 px-5 font-semibold text-slate-600">Feb to March</td>
@@ -573,24 +573,24 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onOpenHelpdesk }) =>
           </table>
         </div>
         <p className="text-[11px] text-slate-500 sm:hidden flex items-center gap-1 pt-0.5 px-1">
-          <span className="font-bold text-[#0052B4]">Tip:</span> Swipe table horizontally to view all columns →
+          <span className="font-bold text-[#0050A0]">Tip:</span> Swipe table horizontally to view all columns →
         </p>
       </div>
       </div>
 
       {/* --- BOTTOM CTA: PRATHAM-INSPIRED FULL-BLEED DOCUMENTARY CALLOUT --- */}
-      <div className="relative rounded-3xl overflow-hidden bg-slate-950 p-8 sm:p-14 text-white shadow-2xl border border-slate-800">
+      <div className="relative rounded-[6px] overflow-hidden bg-slate-950 p-8 sm:p-14 text-white shadow-sm border border-slate-800">
         {/* Documentary Photo Background */}
         <img
           src="/images/hero/hero-2.jpg"
           alt="The ShED Forum Initiatives in Action"
           className="absolute inset-0 w-full h-full object-cover opacity-25 filter brightness-[0.7] contrast-[1.1]"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/90 to-[#0052B4]/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/90 to-[#0050A0]/40" />
 
         <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
           <div className="space-y-4 max-w-2xl">
-            <span className="inline-block bg-[#ffbe00] text-black text-xs font-black uppercase tracking-wider px-4 py-1.5 rounded-sm shadow-md">
+            <span className="inline-block bg-[#0050A0] text-white text-xs font-black uppercase tracking-wider px-4 py-1.5 rounded-sm shadow-md">
               Make a Meaningful Difference
             </span>
             <h3 className="text-2xl sm:text-4xl font-serif-heading font-semibold text-white leading-tight">
@@ -604,7 +604,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onOpenHelpdesk }) =>
           <div className="flex flex-col sm:flex-row gap-4 shrink-0 w-full lg:w-auto">
             <button
               onClick={onOpenHelpdesk}
-              className="bg-[#ffbe00] hover:bg-[#e6ab00] text-black font-extrabold px-8 py-4 rounded-xl shadow-xl transition-all text-center text-xs sm:text-sm uppercase tracking-wider active:scale-95 cursor-pointer"
+              className="bg-[#0050A0] hover:bg-[#003B78] text-white font-extrabold px-8 py-4 rounded-xl shadow-sm transition-all text-center text-xs sm:text-sm uppercase tracking-wider active:scale-95 cursor-pointer"
             >
               Connect On Helpdesk
             </button>

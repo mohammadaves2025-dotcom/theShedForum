@@ -3,6 +3,14 @@ import { Calendar, MapPin } from 'lucide-react';
 import { ApiService } from '../services/api';
 import { PageHeroBanner } from './PageHeroBanner';
 
+const FALLBACK_PHOTOS = [
+  '/images/hero/hero-1.jpg',
+  '/images/hero/hero-2.jpg',
+  '/images/hero/hero-3.jpg',
+  '/images/hero/hero-4.jpg',
+  '/gallery/manuu-unit/manuu-group-night-01.jpg'
+];
+
 export const NewsEventsPage: React.FC = () => {
   const [events, setEvents] = useState<any[]>([]);
 
@@ -12,56 +20,71 @@ export const NewsEventsPage: React.FC = () => {
 
   return (
     <div className="bg-white min-h-screen">
-      
-      {/* --- PRATHAM-STYLE TOP HERO BANNER --- */}
       <PageHeroBanner
-        image="/gallery/jmi-unit/jmi-career-pathways-event-01.jpg"
-        badgeText="NEWS & EVENTS"
+        image="/gallery/manuu-unit/manuu-group-night-01.jpg"
+        badgeText="News & Events"
+        subtitle="Entrance drives, workshops, campus receptions, and community dialogues across India."
         alt="ShED Forum Events and Gatherings"
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
-        
-        {/* Editorial Heading */}
-        <div className="space-y-3 max-w-3xl">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#0052B4] bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200">
-            Events & Academic Schedule
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-serif-heading font-semibold text-slate-900 tracking-tight leading-tight">
-            News, Events & Workshops
-          </h1>
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-normal">
-            Stay updated with upcoming entrance drives, helpdesks, orientation ceremonies, and cultural meetups across central universities.
-          </p>
-        </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {events.map((event) => (
-          <div key={event.id} className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs hover:shadow-xl transition-all space-y-4 flex flex-col justify-between">
-            <div className="space-y-3">
-              <div className="flex justify-between items-start">
-                <span className="text-xs font-semibold text-[#0052B4] bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
-                  {event.category}
-                </span>
-                <span className="text-xs font-semibold text-slate-500 flex items-center gap-1">
-                  <Calendar className="w-3.5 h-3.5 text-[#0052B4]" />
-                  {event.date}
-                </span>
-              </div>
-              <h2 className="text-xl font-serif-heading font-semibold text-slate-900">{event.title}</h2>
-              <p className="text-xs text-slate-500 font-medium flex items-center gap-1">
-                <MapPin className="w-3.5 h-3.5 text-[#009A44]" />
-                <span>{event.location}</span>
-              </p>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">{event.summary}</p>
-              <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-700 italic font-serif">
-                "{event.details}"
-              </div>
-            </div>
+      <section className="py-14 sm:py-20">
+        <div className="editorial-shell space-y-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-[#D6DCE3]">
+            <h2 className="font-display text-3xl sm:text-4xl text-[#121820]">
+              Recent Announcements &amp; Gatherings
+            </h2>
+            <span className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#4E5A68] tabular-nums">
+              {events.length} {events.length === 1 ? 'Entry' : 'Entries'}
+            </span>
           </div>
-        ))}
-      </div>
+
+          {events.length === 0 ? (
+            <p className="font-reading text-[16px] text-[#4E5A68] py-8">
+              No announcements are published yet. Check back soon for upcoming drives and sessions.
+            </p>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+              {events.map((event, idx) => (
+                <article key={event.id || event._id || idx} className="flex flex-col gap-4 group">
+                  <div className="overflow-hidden rounded-[6px] bg-[#E8ECF0] aspect-[16/10]">
+                    <img
+                      src={event.image || FALLBACK_PHOTOS[idx % FALLBACK_PHOTOS.length]}
+                      alt={event.title}
+                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-bold uppercase tracking-[0.08em]">
+                      <span className="text-[#0050A0]">{event.category || 'Event'}</span>
+                      {event.date && (
+                        <span className="text-[#4E5A68] inline-flex items-center gap-1 tabular-nums">
+                          <Calendar className="w-3 h-3" /> {event.date}
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="font-display text-2xl text-[#121820] leading-snug">
+                      {event.title}
+                    </h3>
+                    {event.location && (
+                      <div className="text-[12.5px] font-medium text-[#008830] inline-flex items-center gap-1">
+                        <MapPin className="w-3.5 h-3.5" /> {event.location}
+                      </div>
+                    )}
+                    <p className="font-reading text-[15px] leading-[1.65] text-[#4E5A68]">
+                      {event.summary}
+                    </p>
+                    {event.details && (
+                      <p className="font-reading italic text-[13.5px] text-[#3B4654] pt-2 border-t border-[#E8ECF0]">
+                        {event.details}
+                      </p>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
     </div>
-  </div>
-);
+  );
 };

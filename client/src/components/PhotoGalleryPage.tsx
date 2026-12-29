@@ -86,7 +86,7 @@ export const PhotoGalleryPage: React.FC = () => {
         
         {/* Editorial Heading */}
         <div className="space-y-3 max-w-3xl">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#0052B4] bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#0050A0] bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200">
             Visual Chronicle • Campus Archive
           </span>
           <h1 className="text-3xl sm:text-5xl font-serif-heading font-semibold text-slate-900 tracking-tight leading-tight">
@@ -96,7 +96,7 @@ export const PhotoGalleryPage: React.FC = () => {
             A visual chronicle of ShED Forum's journey across campuses — from grassroots meetups and orientation programmes to career guidance events and community gatherings.
           </p>
           <div className="flex items-center gap-2 text-xs font-bold text-slate-500 pt-1">
-            <Images className="w-4 h-4 text-[#009A44]" />
+            <Images className="w-4 h-4 text-[#008830]" />
             <span>{photos.length} photos · 3 campuses · MANUU, JMI &amp; AMU</span>
           </div>
         </div>
@@ -110,8 +110,8 @@ export const PhotoGalleryPage: React.FC = () => {
               onClick={() => { setSelectedUnit(tab.key); setLightboxIndex(null); }}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all duration-200 ${
                 selectedUnit === tab.key
-                  ? 'bg-[#0052B4] text-white shadow-lg shadow-blue-500/20 scale-105'
-                  : 'bg-white text-slate-700 border border-slate-200 hover:border-[#0052B4] hover:text-[#0052B4]'
+                  ? 'bg-[#0050A0] text-white shadow-lg shadow-blue-500/20 scale-105'
+                  : 'bg-white text-slate-700 border border-slate-200 hover:border-[#0050A0] hover:text-[#0050A0]'
               }`}
             >
               {tab.label}
@@ -153,7 +153,7 @@ export const PhotoGalleryPage: React.FC = () => {
             return (
               <div
                 key={item.id}
-                className="break-inside-avoid mb-3.5 group relative overflow-hidden rounded-2xl cursor-pointer border border-slate-200 hover:border-transparent hover:shadow-2xl transition-all duration-300"
+                className="break-inside-avoid mb-3.5 group relative overflow-hidden rounded-[4px] cursor-pointer border border-slate-200 hover:border-transparent hover:shadow-sm transition-all duration-300"
                 style={{ height: h }}
                 onClick={() => openAt(idx)}
               >
@@ -165,7 +165,7 @@ export const PhotoGalleryPage: React.FC = () => {
                 />
                 {/* Touch-friendly overlay with permanent subtle visibility on mobile, hover on desktop */}
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent opacity-85 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3 sm:p-3.5">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#ffbe00] mb-0.5">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#0050A0] mb-0.5">
                     {item.category}
                   </span>
                   <p className="text-white text-xs font-semibold leading-tight line-clamp-2">

@@ -14,21 +14,20 @@ export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
   className = ''
 }) => {
   return (
-    <div className={`relative w-full h-[260px] sm:h-[380px] lg:h-[460px] overflow-hidden bg-slate-900 ${className}`}>
-      {/* Full-bleed edge-to-edge photographic banner */}
+    <div className={`relative w-full h-[240px] sm:h-[340px] lg:h-[400px] overflow-hidden bg-[#121820] border-b border-[#CFC9BE] ${className}`}>
       <img
         src={image}
         alt={alt || badgeText}
-        className="w-full h-full object-cover object-center filter brightness-95 contrast-105"
+        className="w-full h-full object-cover object-center opacity-85"
       />
-
-      {/* Atmospheric darkening gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/30 pointer-events-none" />
-
-      {/* Signature Pratham Yellow Block Badge anchored at bottom-left */}
-      <div className="absolute bottom-4 sm:bottom-8 lg:bottom-10 left-3 sm:left-8 lg:left-16 z-10 max-w-[calc(100vw-1.5rem)]">
-        <div className="bg-[#ffbe00] text-black font-extrabold text-base sm:text-2xl md:text-3xl lg:text-4xl px-4 sm:px-7 py-2 sm:py-3 uppercase tracking-wider shadow-xl inline-block border-2 border-white/20 select-none leading-tight break-words">
-          {badgeText}
+      <div className="absolute inset-0 bg-[#121820]/45 pointer-events-none" />
+      <div className="absolute inset-x-0 bottom-0 pb-6 sm:pb-10">
+        <div className="editorial-shell">
+          <div className="inline-block bg-white px-5 sm:px-7 py-2.5 sm:py-3.5 border-t-[3px] border-[#0050A0]">
+            <h1 className="font-display text-xl sm:text-3xl lg:text-4xl text-[#121820] leading-tight">
+              {badgeText}
+            </h1>
+          </div>
         </div>
       </div>
     </div>

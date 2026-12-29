@@ -46,7 +46,7 @@ export const MediaCornerPage: React.FC = () => {
         
         {/* Editorial Heading */}
         <div className="space-y-3 max-w-3xl">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#0052B4] bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#0050A0] bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200">
             Media & Public Relations
           </span>
           <h1 className="text-3xl sm:text-5xl font-serif-heading font-semibold text-slate-900 tracking-tight leading-tight">
@@ -58,38 +58,38 @@ export const MediaCornerPage: React.FC = () => {
         </div>
 
       {/* Brand Assets Download Card */}
-      <div className="bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200 space-y-6 shadow-xs">
+      <div className="bg-slate-50 rounded-[6px] p-6 sm:p-8 border border-slate-200 space-y-6 shadow-xs">
         <h2 className="text-xl font-serif-heading font-semibold text-slate-900">Official Media Assets & Booklet</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-white p-5 rounded-2xl border border-slate-200 space-y-3 shadow-xs flex flex-col justify-between">
+          <div className="bg-white p-5 rounded-[4px] border border-slate-200 space-y-3 shadow-xs flex flex-col justify-between">
             <div className="space-y-2">
-              <FileText className="w-8 h-8 text-[#0052B4]" />
+              <FileText className="w-8 h-8 text-[#0050A0]" />
               <h3 className="font-serif-heading font-semibold text-slate-900 text-sm">ShED Forum Official Booklet PDF</h3>
               <p className="text-xs text-slate-600 font-normal">Complete 9-page comprehensive organizational profile booklet.</p>
             </div>
-            <Link to="/publications" className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052B4] hover:underline pt-2">
+            <Link to="/publications" className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0050A0] hover:underline pt-2">
               <Download className="w-4 h-4" /> Download PDF
             </Link>
           </div>
 
-          <div className="bg-white p-5 rounded-2xl border border-slate-200 space-y-3 shadow-xs flex flex-col justify-between">
+          <div className="bg-white p-5 rounded-[4px] border border-slate-200 space-y-3 shadow-xs flex flex-col justify-between">
             <div className="space-y-2">
-              <Share2 className="w-8 h-8 text-[#009A44]" />
+              <Share2 className="w-8 h-8 text-[#008830]" />
               <h3 className="font-serif-heading font-semibold text-slate-900 text-sm">Official High-Res Logos</h3>
               <p className="text-xs text-slate-600 font-normal">Official emblem & typography logo files.</p>
             </div>
-            <a href="/logo.png" download className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052B4] hover:underline pt-2">
+            <a href="/logo.png" download className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0050A0] hover:underline pt-2">
               <Download className="w-4 h-4" /> Download Logo PNG
             </a>
           </div>
 
-          <div className="bg-white p-5 rounded-2xl border border-slate-200 space-y-3 shadow-xs flex flex-col justify-between">
+          <div className="bg-white p-5 rounded-[4px] border border-slate-200 space-y-3 shadow-xs flex flex-col justify-between">
             <div className="space-y-2">
-              <Globe className="w-8 h-8 text-[#D91B24]" />
+              <Globe className="w-8 h-8 text-[#D90416]" />
               <h3 className="font-serif-heading font-semibold text-slate-900 text-sm">Press Contact & Media Desk</h3>
               <p className="text-xs text-slate-600 font-normal">Direct media queries to our Central Media Desk.</p>
             </div>
-            <span className="text-xs font-mono font-semibold text-[#0052B4] pt-2">theshedforum@gmail.com</span>
+            <span className="text-xs font-mono font-semibold text-[#0050A0] pt-2">theshedforum@gmail.com</span>
           </div>
         </div>
       </div>
@@ -98,22 +98,22 @@ export const MediaCornerPage: React.FC = () => {
       <div className="space-y-6">
         <div className="flex justify-between items-center">
           <h2 className="text-2xl font-serif-heading font-semibold text-slate-900">Recent Press Releases</h2>
-          <Link to="/press-release" className="text-xs font-semibold text-[#0052B4] hover:underline">
+          <Link to="/press-release" className="text-xs font-semibold text-[#0050A0] hover:underline">
             View All Press Statements →
           </Link>
         </div>
         <div className="space-y-4">
           {pressReleasesList.map((pr, idx) => (
-            <div key={idx} className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 hover:shadow-md transition-shadow">
+            <div key={idx} className="bg-white rounded-[4px] p-6 border border-slate-200 shadow-xs flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 hover:shadow-md transition-shadow">
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-semibold text-[#0052B4] bg-blue-50 px-2.5 py-0.5 rounded border border-blue-100">{pr.tag}</span>
+                  <span className="text-[11px] font-semibold text-[#0050A0] bg-blue-50 px-2.5 py-0.5 rounded border border-blue-100">{pr.tag}</span>
                   <span className="text-xs font-semibold text-slate-500">{pr.date}</span>
                 </div>
                 <h3 className="text-base sm:text-lg font-serif-heading font-semibold text-slate-900">{pr.title}</h3>
                 <p className="text-xs text-slate-600 font-normal">{pr.summary}</p>
               </div>
-              <Link to={pr.link} className="bg-[#0052B4] hover:bg-[#003D87] text-white text-xs font-semibold px-5 py-2.5 rounded-xl transition-colors shrink-0">
+              <Link to={pr.link} className="bg-[#0050A0] hover:bg-[#003B78] text-white text-xs font-semibold px-5 py-2.5 rounded-xl transition-colors shrink-0">
                 Read Release
               </Link>
             </div>
@@ -141,7 +141,7 @@ export const PressReleasePage: React.FC = () => {
         
         {/* Editorial Heading */}
         <div className="space-y-3 max-w-3xl">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#0052B4] bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#0050A0] bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200">
             Official Dispatches
           </span>
           <h1 className="text-3xl sm:text-5xl font-serif-heading font-semibold text-slate-900 tracking-tight leading-tight">
@@ -155,9 +155,9 @@ export const PressReleasePage: React.FC = () => {
       {/* Press Releases Detailed Cards */}
       <div className="space-y-6">
         {pressReleasesList.map((pr, idx) => (
-          <div key={idx} className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-4 hover:shadow-lg transition-shadow">
+          <div key={idx} className="bg-white rounded-[6px] p-6 sm:p-8 border border-slate-200 shadow-xs space-y-4 hover:shadow-lg transition-shadow">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-              <span className="text-xs font-bold text-[#0052B4] bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+              <span className="text-xs font-bold text-[#0050A0] bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
                 {pr.tag}
               </span>
               <span className="text-xs font-medium text-slate-500 flex items-center gap-1">
@@ -177,7 +177,7 @@ export const PressReleasePage: React.FC = () => {
               <span className="text-slate-500 font-medium">Issued by: Central Media &amp; Communication Cell, ShED Forum</span>
               <Link 
                 to={pr.link} 
-                className="bg-[#0052B4] hover:bg-[#003D87] text-white px-5 py-2.5 rounded-xl font-semibold transition-colors"
+                className="bg-[#0050A0] hover:bg-[#003B78] text-white px-5 py-2.5 rounded-xl font-semibold transition-colors"
               >
                 Learn More
               </Link>
@@ -187,7 +187,7 @@ export const PressReleasePage: React.FC = () => {
       </div>
 
       {/* Media Inquiries Card */}
-      <div className="bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200 text-center space-y-3">
+      <div className="bg-slate-50 rounded-[6px] p-6 sm:p-8 border border-slate-200 text-center space-y-3">
         <h3 className="text-lg font-serif-heading font-bold text-slate-900">Journalist &amp; Media Inquiries</h3>
         <p className="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">
           For interviews, press access, and high-resolution photography, contact our Central Media Relations Desk at <strong className="text-slate-900">theshedforum@gmail.com</strong>.

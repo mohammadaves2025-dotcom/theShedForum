@@ -90,7 +90,7 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
         {/* Left: Category badge & Title */}
         <div className="flex-1 min-w-0 pr-4 flex items-center gap-2.5">
           {item.category && (
-            <span className="text-[10px] sm:text-xs font-bold tracking-wider uppercase text-amber-300 bg-amber-400/15 border border-amber-400/30 px-2.5 py-0.5 rounded-full shrink-0">
+            <span className="text-[10px] sm:text-xs font-bold tracking-wider uppercase text-[#DCE9F7] bg-[#0050A0]/15 border border-[#BFD4EC]/30 px-2.5 py-0.5 rounded-full shrink-0">
               {item.category}
             </span>
           )}
@@ -112,7 +112,7 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
             className="p-2 rounded-full text-white/80 hover:text-white hover:bg-white/15 transition-all cursor-pointer"
             title={isZoomed ? "Zoom Out (Z)" : "Zoom In (Z)"}
           >
-            {isZoomed ? <ZoomOut className="w-5 h-5 text-amber-300" /> : <ZoomIn className="w-5 h-5" />}
+            {isZoomed ? <ZoomOut className="w-5 h-5 text-[#DCE9F7]" /> : <ZoomIn className="w-5 h-5" />}
           </button>
 
           <button
@@ -132,7 +132,7 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
         {total > 1 && (
           <button
             onClick={e => { e.stopPropagation(); onPrev(); }}
-            className="absolute left-2 sm:left-6 md:left-8 z-30 w-11 h-11 sm:w-13 sm:h-13 rounded-full text-white/90 hover:text-white transition-all shadow-2xl hover:scale-105 active:scale-95 cursor-pointer border border-white/20 flex items-center justify-center"
+            className="absolute left-2 sm:left-6 md:left-8 z-30 w-11 h-11 sm:w-13 sm:h-13 rounded-full text-white/90 hover:text-white transition-all shadow-sm hover:scale-105 active:scale-95 cursor-pointer border border-white/20 flex items-center justify-center"
             style={{ 
               background: 'rgba(0, 0, 0, 0.50)', 
               backdropFilter: 'blur(16px)',
@@ -156,7 +156,7 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
             src={item.src}
             alt={item.title || `Photo ${currentIndex + 1}`}
             onClick={() => setIsZoomed(!isZoomed)}
-            className={`rounded-lg sm:rounded-xl shadow-2xl object-contain transition-all duration-200 select-none ${
+            className={`rounded-lg sm:rounded-xl shadow-sm object-contain transition-all duration-200 select-none ${
               isZoomed ? 'scale-125 cursor-zoom-out' : 'cursor-zoom-in hover:opacity-98'
             }`}
             style={{
@@ -177,7 +177,7 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
         {total > 1 && (
           <button
             onClick={e => { e.stopPropagation(); onNext(); }}
-            className="absolute right-2 sm:right-6 md:right-8 z-30 w-11 h-11 sm:w-13 sm:h-13 rounded-full text-white/90 hover:text-white transition-all shadow-2xl hover:scale-105 active:scale-95 cursor-pointer border border-white/20 flex items-center justify-center"
+            className="absolute right-2 sm:right-6 md:right-8 z-30 w-11 h-11 sm:w-13 sm:h-13 rounded-full text-white/90 hover:text-white transition-all shadow-sm hover:scale-105 active:scale-95 cursor-pointer border border-white/20 flex items-center justify-center"
             style={{ 
               background: 'rgba(0, 0, 0, 0.50)', 
               backdropFilter: 'blur(16px)',

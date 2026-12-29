@@ -14,7 +14,7 @@ export const DonatePage: React.FC = () => {
   const CopyBtn = ({ value, label }: { value: string; label: string }) => (
     <button
       onClick={() => copy(value, label)}
-      className="ml-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-blue-50 hover:bg-blue-100 text-[#0052B4] text-[11px] font-semibold transition-all border border-blue-200/70"
+      className="ml-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-blue-50 hover:bg-blue-100 text-[#0050A0] text-[11px] font-semibold transition-all border border-blue-200/70"
       title="Copy"
     >
       {copiedField === label ? (
@@ -39,7 +39,7 @@ export const DonatePage: React.FC = () => {
 
         {/* Editorial Heading */}
         <div className="space-y-3 max-w-3xl">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#0052B4] bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200 inline-flex items-center gap-1.5">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#0050A0] bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200 inline-flex items-center gap-1.5">
             <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500" />
             Support The ShED Forum NGO
           </span>
@@ -58,8 +58,8 @@ export const DonatePage: React.FC = () => {
             { icon: Building2, val: '7', label: 'Campus Units' },
             { icon: Star, val: '100%', label: 'Free Coaching' },
           ].map(({ icon: Icon, val, label }) => (
-            <div key={label} className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 text-center">
-              <Icon className="w-5 h-5 mx-auto mb-1 text-[#0052B4]" />
+            <div key={label} className="bg-slate-50 border border-slate-200/80 rounded-[4px] p-4 text-center">
+              <Icon className="w-5 h-5 mx-auto mb-1 text-[#0050A0]" />
               <div className="text-xl font-serif-heading font-bold text-slate-900">{val}</div>
               <div className="text-[11px] text-slate-500 font-medium">{label}</div>
             </div>
@@ -70,10 +70,10 @@ export const DonatePage: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
 
           {/* Bank Transfer Card */}
-          <div className="md:col-span-2 bg-white rounded-3xl shadow-lg border border-slate-200/80 p-6">
+          <div className="md:col-span-2 bg-white rounded-[6px] shadow-lg border border-slate-200/80 p-6">
             <div className="flex items-center gap-3 mb-5">
-              <div className="w-10 h-10 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center">
-                <Building2 className="w-5 h-5 text-[#0052B4]" />
+              <div className="w-10 h-10 rounded-[4px] bg-blue-50 border border-blue-100 flex items-center justify-center">
+                <Building2 className="w-5 h-5 text-[#0050A0]" />
               </div>
               <div>
                 <h2 className="text-base font-bold text-slate-900">Bank Transfer (NEFT / IMPS / RTGS)</h2>
@@ -100,18 +100,18 @@ export const DonatePage: React.FC = () => {
               ))}
             </div>
 
-            <div className="mt-4 p-3 bg-amber-50 border border-amber-200/70 rounded-xl flex items-start gap-2">
-              <Shield className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-              <p className="text-[11px] text-amber-800 font-medium leading-relaxed">
-                After transferring, please email your transaction receipt / screenshot to <strong className="text-amber-950 font-bold">theshedforum@gmail.com</strong> for acknowledgment and official receipt.
+            <div className="mt-4 p-3 bg-[#EBF2FA] border border-[#BFD4EC]/70 rounded-xl flex items-start gap-2">
+              <Shield className="w-4 h-4 text-[#0050A0] shrink-0 mt-0.5" />
+              <p className="text-[11px] text-[#0050A0] font-medium leading-relaxed">
+                After transferring, please email your transaction receipt / screenshot to <strong className="text-[#0050A0] font-bold">theshedforum@gmail.com</strong> for acknowledgment and official receipt.
               </p>
             </div>
           </div>
 
           {/* UPI Card */}
-          <div className="bg-white rounded-3xl shadow-lg border border-slate-200/80 p-6 flex flex-col">
+          <div className="bg-white rounded-[6px] shadow-lg border border-slate-200/80 p-6 flex flex-col">
             <div className="flex items-center gap-3 mb-5">
-              <div className="w-10 h-10 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-[4px] bg-emerald-50 border border-emerald-100 flex items-center justify-center">
                 <Smartphone className="w-5 h-5 text-emerald-600" />
               </div>
               <div>
@@ -146,10 +146,10 @@ export const DonatePage: React.FC = () => {
         </div>
 
         {/* QR Code Section */}
-        <div className="mt-5 bg-white rounded-3xl shadow-lg border border-slate-200/80 p-6">
+        <div className="mt-5 bg-white rounded-[6px] shadow-lg border border-slate-200/80 p-6">
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 rounded-2xl bg-purple-50 border border-purple-100 flex items-center justify-center">
-              <QrCode className="w-5 h-5 text-purple-600" />
+            <div className="w-10 h-10 rounded-[4px] bg-[#EBF2FA] border border-[#BFD4EC] flex items-center justify-center">
+              <QrCode className="w-5 h-5 text-[#0050A0]" />
             </div>
             <div>
               <h2 className="text-base font-bold text-slate-900">Scan &amp; Pay via QR Code</h2>
@@ -159,9 +159,9 @@ export const DonatePage: React.FC = () => {
 
           <div className="flex flex-col sm:flex-row items-center gap-8">
             {/* QR Placeholder */}
-            <div className="shrink-0 w-44 h-44 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 flex flex-col items-center justify-center gap-2 relative overflow-hidden">
+            <div className="shrink-0 w-44 h-44 rounded-[4px] border-2 border-dashed border-slate-300 bg-slate-50 flex flex-col items-center justify-center gap-2 relative overflow-hidden">
               <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-50">
-                <QrCode className="w-16 h-16 text-[#0052B4] mb-2 opacity-30" />
+                <QrCode className="w-16 h-16 text-[#0050A0] mb-2 opacity-30" />
                 <span className="text-[10px] font-bold text-slate-500 text-center px-2">Official QR<br />Coming Soon</span>
               </div>
             </div>
@@ -177,7 +177,7 @@ export const DonatePage: React.FC = () => {
                     'Add a note: "Donation – The ShED Forum" and confirm payment',
                   ].map((step, i) => (
                     <li key={i} className="flex items-start gap-2.5 text-xs text-slate-600">
-                      <span className="w-5 h-5 rounded-full bg-[#0052B4] text-white flex items-center justify-center shrink-0 text-[10px] font-bold mt-0.5">{i + 1}</span>
+                      <span className="w-5 h-5 rounded-full bg-[#0050A0] text-white flex items-center justify-center shrink-0 text-[10px] font-bold mt-0.5">{i + 1}</span>
                       {step}
                     </li>
                   ))}
@@ -194,7 +194,7 @@ export const DonatePage: React.FC = () => {
         </div>
 
         {/* Bottom CTA */}
-        <div className="mt-5 bg-gradient-to-r from-[#0052B4] to-[#003D87] rounded-3xl p-6 text-white text-center">
+        <div className="mt-5 bg-gradient-to-r from-[#0050A0] to-[#003B78] rounded-[6px] p-6 text-white text-center">
           <Heart className="w-8 h-8 mx-auto mb-3 text-red-300 animate-pulse" />
           <h3 className="text-lg font-bold mb-2">Every Rupee Makes a Difference</h3>
           <p className="text-blue-100 text-sm max-w-lg mx-auto">

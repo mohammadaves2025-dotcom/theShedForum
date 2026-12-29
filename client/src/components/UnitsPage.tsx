@@ -25,7 +25,7 @@ export const UnitsPage: React.FC = () => {
         
         {/* Editorial Heading */}
         <div className="space-y-3 max-w-3xl">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#0052B4] bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#0050A0] bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200">
             Pan-India Student Chapters
           </span>
           <h1 className="text-3xl sm:text-5xl font-serif-heading font-semibold text-slate-900 tracking-tight leading-tight">
@@ -40,18 +40,18 @@ export const UnitsPage: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {units.map((unit, idx) => {
           const badgeColors = [
-            "bg-[#0052B4] text-white",
-            "bg-[#009A44] text-white",
-            "bg-[#D91B24] text-white",
-            "bg-[#00A3E0] text-white",
-            "bg-amber-600 text-white",
-            "bg-purple-600 text-white",
-            "bg-indigo-600 text-white"
+            "bg-[#0050A0] text-white",
+            "bg-[#008830] text-white",
+            "bg-[#D90416] text-white",
+            "bg-[#00B0F8] text-white",
+            "bg-[#0050A0] text-white",
+            "bg-[#0050A0] text-white",
+            "bg-[#0050A0] text-white"
           ];
           return (
             <div 
               key={unit.id} 
-              className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
+              className="bg-white rounded-[6px] border border-slate-200 overflow-hidden shadow-xs hover:shadow-sm transition-all duration-300 flex flex-col justify-between group"
             >
               <div>
                 <div className="relative h-52 overflow-hidden bg-slate-900">
@@ -62,7 +62,7 @@ export const UnitsPage: React.FC = () => {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                   
-                  <div className="absolute top-3 right-3 bg-slate-900/90 backdrop-blur-md text-amber-300 text-xs font-black px-3 py-1 rounded-full border border-amber-300/30">
+                  <div className="absolute top-3 right-3 bg-slate-900/90 backdrop-blur-md text-[#DCE9F7] text-xs font-black px-3 py-1 rounded-full border border-[#BFD4EC]/30">
                     Est. {unit.established}
                   </div>
                   <div className={`absolute bottom-3 left-3 ${badgeColors[idx % badgeColors.length]} text-xs font-black px-3.5 py-1 rounded-lg shadow-md uppercase tracking-wider`}>
@@ -70,7 +70,7 @@ export const UnitsPage: React.FC = () => {
                   </div>
 
                   {/* Floating Official Crest Seal */}
-                  <div className="absolute -bottom-5 right-5 w-14 h-14 bg-white rounded-2xl shadow-xl border border-slate-200/90 p-2 flex items-center justify-center z-10 group-hover:scale-110 group-hover:shadow-2xl transition-all">
+                  <div className="absolute -bottom-5 right-5 w-14 h-14 bg-white rounded-[4px] shadow-sm border border-slate-200/90 p-2 flex items-center justify-center z-10 group-hover:scale-110 group-hover:shadow-sm transition-all">
                     <img
                       src={unit.logo || `/logos/universities/${unit.code.toLowerCase().replace(/[^a-z]/g, '')}.png`}
                       alt={`${unit.name} Logo`}
@@ -85,11 +85,11 @@ export const UnitsPage: React.FC = () => {
 
                 <div className="p-6 space-y-3">
                   <div className="flex items-center gap-1.5 text-xs text-slate-500 font-bold">
-                    <MapPin className="w-3.5 h-3.5 text-[#0052B4]" />
+                    <MapPin className="w-3.5 h-3.5 text-[#0050A0]" />
                     <span>{unit.location}</span>
                   </div>
 
-                  <h3 className="text-xl font-black text-slate-900 group-hover:text-[#0052B4] transition-colors">
+                  <h3 className="text-xl font-black text-slate-900 group-hover:text-[#0050A0] transition-colors">
                     {unit.name}
                   </h3>
 
@@ -102,7 +102,7 @@ export const UnitsPage: React.FC = () => {
                     <ul className="space-y-1 text-xs text-slate-600 font-medium">
                       {unit.highlights?.slice(0, 2).map((h: string, i: number) => (
                         <li key={i} className="flex items-start gap-1.5">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#009A44] shrink-0 mt-0.5" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#008830] shrink-0 mt-0.5" />
                           <span className="truncate">{h}</span>
                         </li>
                       ))}
@@ -112,15 +112,15 @@ export const UnitsPage: React.FC = () => {
               </div>
 
               <div className="p-6 pt-0 border-t border-slate-100 mt-4 flex justify-between items-center">
-                <span className="text-xs font-black text-[#0052B4] bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200">
+                <span className="text-xs font-black text-[#0050A0] bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200">
                   {unit.studentsCount}+ Active Students
                 </span>
                 <Link
                   to={`/${unit.id}`}
-                  className="text-xs font-black text-slate-800 hover:text-[#0052B4] flex items-center gap-1 group-hover:translate-x-1 transition-transform"
+                  className="text-xs font-black text-slate-800 hover:text-[#0050A0] flex items-center gap-1 group-hover:translate-x-1 transition-transform"
                 >
                   <span>Full Unit Page</span>
-                  <ChevronRight className="w-4 h-4 text-[#0052B4]" />
+                  <ChevronRight className="w-4 h-4 text-[#0050A0]" />
                 </Link>
               </div>
             </div>

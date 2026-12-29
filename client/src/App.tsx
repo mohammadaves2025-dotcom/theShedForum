@@ -64,7 +64,7 @@ export const App: React.FC = () => {
   const [helpdeskOpen, setHelpdeskOpen] = useState(false);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-slate-800 antialiased font-sans">
+    <div className="min-h-screen flex flex-col bg-[#F9F8F5] text-[#121820] antialiased font-sans">
       <ScrollToTop />
       <Navbar onOpenHelpdesk={() => setHelpdeskOpen(true)} />
 

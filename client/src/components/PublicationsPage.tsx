@@ -44,7 +44,7 @@ export const PublicationsPage: React.FC = () => {
         
         {/* Editorial Heading */}
         <div className="space-y-3 max-w-3xl">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#0052B4] bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#0050A0] bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200">
             Resources & Downloads
           </span>
           <h1 className="text-3xl sm:text-5xl font-serif-heading font-semibold text-slate-900 tracking-tight leading-tight">
@@ -58,18 +58,18 @@ export const PublicationsPage: React.FC = () => {
       {/* Publications Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
         {publications.map((pub, idx) => (
-          <div key={idx} className="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs hover:shadow-xl transition-all duration-300 space-y-4 flex flex-col justify-between group">
+          <div key={idx} className="bg-white rounded-[6px] p-6 border border-slate-200 shadow-xs hover:shadow-sm transition-all duration-300 space-y-4 flex flex-col justify-between group">
             <div className="space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#0052B4] flex items-center justify-center border border-blue-100 group-hover:bg-[#0052B4] group-hover:text-white transition-colors">
+              <div className="w-12 h-12 rounded-[4px] bg-blue-50 text-[#0050A0] flex items-center justify-center border border-blue-100 group-hover:bg-[#0050A0] group-hover:text-white transition-colors">
                 <FileText className="w-6 h-6" />
               </div>
               
               <div className="flex items-center justify-between text-xs text-slate-500 font-bold">
                 <span className="bg-slate-100 px-2.5 py-0.5 rounded-full border border-slate-200">{pub.pages}</span>
-                <span className="text-[#009A44] font-mono">{pub.size}</span>
+                <span className="text-[#008830] font-mono">{pub.size}</span>
               </div>
               
-              <h3 className="text-lg font-serif-heading font-semibold text-slate-900 group-hover:text-[#0052B4] transition-colors">
+              <h3 className="text-lg font-serif-heading font-semibold text-slate-900 group-hover:text-[#0050A0] transition-colors">
                 {pub.title}
               </h3>
               
@@ -83,9 +83,9 @@ export const PublicationsPage: React.FC = () => {
               download={pub.fileName}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full bg-[#0052B4] hover:bg-[#003D87] text-white font-semibold py-3.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all shadow-xs active:scale-98 min-h-[44px]"
+              className="w-full bg-[#0050A0] hover:bg-[#003B78] text-white font-semibold py-3.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all shadow-xs active:scale-98 min-h-[44px]"
             >
-              <Download className="w-4 h-4 text-amber-300" />
+              <Download className="w-4 h-4 text-[#DCE9F7]" />
               <span>Download PDF Document</span>
             </a>
           </div>

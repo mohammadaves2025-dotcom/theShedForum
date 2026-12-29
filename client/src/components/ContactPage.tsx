@@ -54,7 +54,7 @@ export const ContactPage: React.FC = () => {
           <div className="lg:col-span-5 space-y-8">
             
             {/* Pratham-Style Yellow Banner Bar */}
-            <div className="bg-[#ffbe00] text-black font-bold uppercase tracking-wider text-base sm:text-lg px-5 py-3 flex items-center gap-2 shadow-sm rounded-t-lg sm:rounded-none">
+            <div className="bg-[#0050A0] text-white font-bold uppercase tracking-wider text-base sm:text-lg px-5 py-3 flex items-center gap-2 shadow-sm rounded-t-lg sm:rounded-none">
               <ChevronRight className="w-5 h-5 stroke-[3] text-black" />
               <span>LOCATE US NEAR YOU</span>
             </div>
@@ -63,8 +63,8 @@ export const ContactPage: React.FC = () => {
               
               {/* Central Offices */}
               <div className="space-y-4">
-                <h3 className="text-xs font-bold uppercase tracking-widest text-[#0052B4] border-b border-slate-200 pb-2 flex items-center gap-2">
-                  <Building2 className="w-4 h-4 text-[#0052B4]" />
+                <h3 className="text-xs font-bold uppercase tracking-widest text-[#0050A0] border-b border-slate-200 pb-2 flex items-center gap-2">
+                  <Building2 className="w-4 h-4 text-[#0050A0]" />
                   <span>CENTRAL COORDINATION OFFICES</span>
                 </h3>
 
@@ -76,11 +76,11 @@ export const ContactPage: React.FC = () => {
                   </p>
                   <div className="pt-2 space-y-1.5 text-xs text-slate-700">
                     <p className="flex items-center gap-2">
-                      <Mail className="w-3.5 h-3.5 text-[#0052B4] shrink-0" />
-                      <span>Email: <a href="mailto:theshedforum@gmail.com" className="font-semibold text-[#0052B4] hover:underline">theshedforum@gmail.com</a></span>
+                      <Mail className="w-3.5 h-3.5 text-[#0050A0] shrink-0" />
+                      <span>Email: <a href="mailto:theshedforum@gmail.com" className="font-semibold text-[#0050A0] hover:underline">theshedforum@gmail.com</a></span>
                     </p>
                     <p className="flex items-center gap-2">
-                      <Phone className="w-3.5 h-3.5 text-[#009A44] shrink-0" />
+                      <Phone className="w-3.5 h-3.5 text-[#008830] shrink-0" />
                       <span>WhatsApp Desk: <span className="font-mono font-semibold text-slate-800">+91 98710 00000</span></span>
                     </p>
                     <p className="flex items-center gap-2 text-slate-500">
@@ -98,11 +98,11 @@ export const ContactPage: React.FC = () => {
                   </p>
                   <div className="pt-2 space-y-1.5 text-xs text-slate-700">
                     <p className="flex items-center gap-2">
-                      <Mail className="w-3.5 h-3.5 text-[#0052B4] shrink-0" />
-                      <span>Email: <a href="mailto:seemanchal@theshedforum.org" className="font-semibold text-[#0052B4] hover:underline">seemanchal@theshedforum.org</a></span>
+                      <Mail className="w-3.5 h-3.5 text-[#0050A0] shrink-0" />
+                      <span>Email: <a href="mailto:seemanchal@theshedforum.org" className="font-semibold text-[#0050A0] hover:underline">seemanchal@theshedforum.org</a></span>
                     </p>
                     <p className="flex items-center gap-2">
-                      <MapPin className="w-3.5 h-3.5 text-[#D91B24] shrink-0" />
+                      <MapPin className="w-3.5 h-3.5 text-[#D90416] shrink-0" />
                       <span>Serving: Katihar, Purnea, Araria, Kishanganj, Malda, Murshidabad</span>
                     </p>
                   </div>
@@ -112,8 +112,8 @@ export const ContactPage: React.FC = () => {
 
               {/* Campus Units & University Desks */}
               <div className="space-y-4">
-                <h3 className="text-xs font-bold uppercase tracking-widest text-[#0052B4] border-b border-slate-200 pb-2 flex items-center gap-2">
-                  <GraduationCap className="w-4 h-4 text-[#0052B4]" />
+                <h3 className="text-xs font-bold uppercase tracking-widest text-[#0050A0] border-b border-slate-200 pb-2 flex items-center gap-2">
+                  <GraduationCap className="w-4 h-4 text-[#0050A0]" />
                   <span>ACTIVE UNIVERSITY CHAPTERS</span>
                 </h3>
 
@@ -122,25 +122,25 @@ export const ContactPage: React.FC = () => {
                   <div className="bg-white p-3.5 rounded-lg border border-slate-200 shadow-2xs space-y-1">
                     <span className="font-bold text-slate-900 block">MANUU Hyderabad</span>
                     <span className="text-slate-500 block">Maulana Azad National Urdu Univ</span>
-                    <span className="text-[#009A44] font-semibold text-[11px]">Est. 2018 • 200+ Scholars</span>
+                    <span className="text-[#008830] font-semibold text-[11px]">Est. 2018 • 200+ Scholars</span>
                   </div>
 
                   <div className="bg-white p-3.5 rounded-lg border border-slate-200 shadow-2xs space-y-1">
                     <span className="font-bold text-slate-900 block">JMI New Delhi</span>
                     <span className="text-slate-500 block">Jamia Millia Islamia Campus</span>
-                    <span className="text-[#0052B4] font-semibold text-[11px]">Est. 2021 • 170+ Scholars</span>
+                    <span className="text-[#0050A0] font-semibold text-[11px]">Est. 2021 • 170+ Scholars</span>
                   </div>
 
                   <div className="bg-white p-3.5 rounded-lg border border-slate-200 shadow-2xs space-y-1">
                     <span className="font-bold text-slate-900 block">AMU Aligarh</span>
                     <span className="text-slate-500 block">Aligarh Muslim University</span>
-                    <span className="text-[#ffbe00] text-amber-700 font-semibold text-[11px]">Est. 2022 • 220+ Scholars</span>
+                    <span className="text-[#0050A0] text-[#0050A0] font-semibold text-[11px]">Est. 2022 • 220+ Scholars</span>
                   </div>
 
                   <div className="bg-white p-3.5 rounded-lg border border-slate-200 shadow-2xs space-y-1">
                     <span className="font-bold text-slate-900 block">JNU & DU Delhi</span>
                     <span className="text-slate-500 block">JNU, Delhi University & HCU</span>
-                    <span className="text-indigo-600 font-semibold text-[11px]">Active Admission Desks</span>
+                    <span className="text-[#0050A0] font-semibold text-[11px]">Active Admission Desks</span>
                   </div>
 
                 </div>
@@ -149,7 +149,7 @@ export const ContactPage: React.FC = () => {
               {/* Portal & Social Presence */}
               <div className="bg-slate-100 p-4 rounded-xl border border-slate-200 text-xs text-slate-600 space-y-2">
                 <div className="flex items-center gap-2">
-                  <Globe className="w-4 h-4 text-[#0052B4]" />
+                  <Globe className="w-4 h-4 text-[#0050A0]" />
                   <span className="font-semibold text-slate-800">Official Portal:</span>
                   <span>www.theshedforum.org</span>
                 </div>
@@ -168,7 +168,7 @@ export const ContactPage: React.FC = () => {
           <div className="lg:col-span-7 space-y-6">
             
             {/* Pratham-Style Yellow Banner Bar */}
-            <div className="bg-[#ffbe00] text-black font-bold uppercase tracking-wider text-base sm:text-lg px-5 py-3 flex items-center gap-2 shadow-sm rounded-t-lg sm:rounded-none">
+            <div className="bg-[#0050A0] text-white font-bold uppercase tracking-wider text-base sm:text-lg px-5 py-3 flex items-center gap-2 shadow-sm rounded-t-lg sm:rounded-none">
               <ChevronRight className="w-5 h-5 stroke-[3] text-black" />
               <span>SEND US A MESSAGE</span>
             </div>
@@ -176,16 +176,16 @@ export const ContactPage: React.FC = () => {
             {/* Introductory Instruction (Matching Pratham exact wording) */}
             <p className="text-sm text-slate-700 leading-relaxed font-normal">
               Please feel free to drop all your queries at{' '}
-              <a href="mailto:theshedforum@gmail.com" className="font-bold text-[#0052B4] hover:underline">
+              <a href="mailto:theshedforum@gmail.com" className="font-bold text-[#0050A0] hover:underline">
                 theshedforum@gmail.com
               </a>{' '}
               or fill out the direct inquiry form below.
             </p>
 
-            <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+            <div className="bg-white rounded-[4px] p-6 sm:p-8 border border-slate-200 shadow-sm">
               {submitted ? (
                 <div className="text-center py-12 space-y-5 animate-in fade-in duration-300">
-                  <div className="w-16 h-16 rounded-full bg-emerald-50 text-[#009A44] flex items-center justify-center mx-auto border-2 border-emerald-200">
+                  <div className="w-16 h-16 rounded-full bg-emerald-50 text-[#008830] flex items-center justify-center mx-auto border-2 border-emerald-200">
                     <CheckCircle2 className="w-10 h-10" />
                   </div>
                   <div className="space-y-2">
@@ -207,7 +207,7 @@ export const ContactPage: React.FC = () => {
                         message: ''
                       });
                     }}
-                    className="inline-flex items-center gap-2 bg-[#0052B4] hover:bg-[#003D87] text-white text-xs font-bold px-6 py-2.5 rounded-lg transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 bg-[#0050A0] hover:bg-[#003B78] text-white text-xs font-bold px-6 py-2.5 rounded-lg transition-colors cursor-pointer"
                   >
                     Send Another Message
                   </button>
@@ -226,7 +226,7 @@ export const ContactPage: React.FC = () => {
                       placeholder="e.g. Md Tariq Anwer"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-[#ffbe00] focus:border-[#ffbe00] outline-none transition-all placeholder:text-slate-400"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-[#0050A0] focus:border-[#0050A0] outline-none transition-all placeholder:text-slate-400"
                     />
                   </div>
 
@@ -242,7 +242,7 @@ export const ContactPage: React.FC = () => {
                         placeholder="+91 98765 43210"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-[#ffbe00] focus:border-[#ffbe00] outline-none transition-all placeholder:text-slate-400"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-[#0050A0] focus:border-[#0050A0] outline-none transition-all placeholder:text-slate-400"
                       />
                     </div>
 
@@ -256,7 +256,7 @@ export const ContactPage: React.FC = () => {
                         placeholder="yourname@gmail.com"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-[#ffbe00] focus:border-[#ffbe00] outline-none transition-all placeholder:text-slate-400"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-[#0050A0] focus:border-[#0050A0] outline-none transition-all placeholder:text-slate-400"
                       />
                     </div>
                   </div>
@@ -269,7 +269,7 @@ export const ContactPage: React.FC = () => {
                     <select
                       value={formData.university}
                       onChange={(e) => setFormData({ ...formData, university: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-[#ffbe00] focus:border-[#ffbe00] outline-none transition-all bg-white text-slate-800"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-[#0050A0] focus:border-[#0050A0] outline-none transition-all bg-white text-slate-800"
                     >
                       <option value="General Inquiry">General Community Inquiry</option>
                       <option value="CUET & SCG Coaching">Free CUET Entrance Coaching & Guidance</option>
@@ -292,7 +292,7 @@ export const ContactPage: React.FC = () => {
                       placeholder="Please describe your query regarding university admissions, coaching batches, or campus helpdesk..."
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-[#ffbe00] focus:border-[#ffbe00] outline-none transition-all placeholder:text-slate-400 resize-none"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-[#0050A0] focus:border-[#0050A0] outline-none transition-all placeholder:text-slate-400 resize-none"
                     />
                   </div>
 
@@ -301,7 +301,7 @@ export const ContactPage: React.FC = () => {
                     <button
                       type="submit"
                       disabled={loading}
-                      className="w-full sm:w-auto bg-[#ffbe00] hover:bg-[#e6ab00] text-black font-extrabold px-9 py-3.5 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2 text-sm uppercase tracking-wider active:scale-98 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
+                      className="w-full sm:w-auto bg-[#0050A0] hover:bg-[#003B78] text-white font-extrabold px-9 py-3.5 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2 text-sm uppercase tracking-wider active:scale-98 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
                     >
                       <Send className="w-4 h-4 text-black" />
                       <span>{loading ? 'Submitting Inquiry...' : 'Submit Message'}</span>

@@ -28,25 +28,25 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
       title: "Central Dialogue & Policy Hub",
       desc: "Nerve center for academic research, higher education policy dialogues, and student advocacy across central universities.",
       icon: Compass,
-      color: "border-blue-200 bg-blue-50/50 text-[#0052B4]"
+      color: "border-blue-200 bg-blue-50/50 text-[#0050A0]"
     },
     {
       title: "Grassroots Field Mobilization",
       desc: "Direct village-to-village outreach across Seemanchal, Bengal & Jharkhand eliminating educational hesitation and counseling parents.",
       icon: Megaphone,
-      color: "border-emerald-200 bg-emerald-50/50 text-[#009A44]"
+      color: "border-emerald-200 bg-emerald-50/50 text-[#008830]"
     },
     {
       title: "Central Placement & Career Cell",
       desc: "Structured guidance for civil services (UPSC/BPSC), academic NET-JRF fellowships, corporate placements, and internship drives.",
       icon: Briefcase,
-      color: "border-amber-200 bg-amber-50/50 text-amber-700"
+      color: "border-[#BFD4EC] bg-[#EBF2FA]/50 text-[#0050A0]"
     },
     {
       title: "Scholar Peer Adoption Model",
       desc: "Foundational ethos: every scholar who enters a premier university adopts and mentors incoming juniors, leaving zero loneliness.",
       icon: Users,
-      color: "border-purple-200 bg-purple-50/50 text-purple-700"
+      color: "border-[#BFD4EC] bg-[#EBF2FA]/50 text-[#0050A0]"
     }
   ];
 
@@ -110,7 +110,7 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
                   }}
                   className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 sm:gap-2.5 whitespace-nowrap cursor-pointer min-h-[42px] select-none ${
                     isActive
-                      ? 'bg-[#ffbe00] text-black font-extrabold shadow-md scale-[1.02] border border-amber-400/80 ring-2 ring-black/5'
+                      ? 'bg-[#0050A0] text-white font-extrabold shadow-md scale-[1.02] border border-[#BFD4EC]/80 ring-2 ring-black/5'
                       : 'bg-white text-slate-700 hover:text-slate-950 hover:bg-slate-50 font-semibold border border-slate-200/90 hover:border-slate-300 shadow-2xs'
                   }`}
                 >
@@ -134,8 +134,8 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
         
         {/* --- EDITORIAL HEADING & QUICK CTAS --- */}
         <div className="space-y-4 max-w-4xl">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#0052B4] bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-200">
-            <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#0050A0] bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-200">
+            <Sparkles className="w-3.5 h-3.5 text-[#0050A0]" />
             <span>Central Community Command • Educational Empowerment</span>
           </div>
 
@@ -150,16 +150,16 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
           <div className="pt-2 flex flex-wrap items-center gap-3 sm:gap-4">
             <button
               onClick={onOpenHelpdesk}
-              className="bg-[#0052B4] hover:bg-[#003D87] text-white font-bold px-6 py-3.5 rounded-xl shadow-md transition-all text-xs sm:text-sm flex items-center gap-2 active:scale-98 cursor-pointer"
+              className="bg-[#0050A0] hover:bg-[#003B78] text-white font-bold px-6 py-3.5 rounded-xl shadow-md transition-all text-xs sm:text-sm flex items-center gap-2 active:scale-98 cursor-pointer"
             >
-              <Sparkles className="w-4 h-4 text-amber-300" />
+              <Sparkles className="w-4 h-4 text-[#DCE9F7]" />
               <span>Connect with ShED Centre Team</span>
             </button>
             <Link
               to="/sgc-centre"
-              className="bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold px-5 py-3.5 rounded-xl border border-amber-300 transition-all text-xs sm:text-sm flex items-center gap-2"
+              className="bg-[#EBF2FA] hover:bg-[#EBF2FA] text-[#0050A0] font-bold px-5 py-3.5 rounded-xl border border-[#BFD4EC] transition-all text-xs sm:text-sm flex items-center gap-2"
             >
-              <GraduationCap className="w-4 h-4 text-amber-700" />
+              <GraduationCap className="w-4 h-4 text-[#0050A0]" />
               <span>Go to SGC Coaching Centre →</span>
             </Link>
           </div>
@@ -167,19 +167,19 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
           {/* Quick Stat Counters */}
           <div className="pt-6 grid grid-cols-2 sm:grid-cols-4 gap-4 border-t border-slate-200 mt-6">
             <div>
-              <div className="text-2xl sm:text-3xl font-bold font-serif-heading text-[#0052B4]">1,000+</div>
+              <div className="text-2xl sm:text-3xl font-bold font-serif-heading text-[#0050A0]">1,000+</div>
               <div className="text-xs text-slate-500 font-medium">Graduates Connected</div>
             </div>
             <div>
-              <div className="text-2xl sm:text-3xl font-bold font-serif-heading text-[#009A44]">7 Campuses</div>
+              <div className="text-2xl sm:text-3xl font-bold font-serif-heading text-[#008830]">7 Campuses</div>
               <div className="text-xs text-slate-500 font-medium">Central University Chapters</div>
             </div>
             <div>
-              <div className="text-2xl sm:text-3xl font-bold font-serif-heading text-amber-600">12+ Districts</div>
+              <div className="text-2xl sm:text-3xl font-bold font-serif-heading text-[#0050A0]">12+ Districts</div>
               <div className="text-xs text-slate-500 font-medium">Rural Field Reach</div>
             </div>
             <div>
-              <div className="text-2xl sm:text-3xl font-bold font-serif-heading text-purple-600">38%+</div>
+              <div className="text-2xl sm:text-3xl font-bold font-serif-heading text-[#0050A0]">38%+</div>
               <div className="text-xs text-slate-500 font-medium">Female Representation</div>
             </div>
           </div>
@@ -192,9 +192,9 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
             return (
               <div 
                 key={idx}
-                className="bg-white rounded-3xl p-6 border border-slate-200 hover:border-slate-300 shadow-2xs hover:shadow-lg transition-all space-y-4"
+                className="bg-white rounded-[6px] p-6 border border-slate-200 hover:border-slate-300 shadow-2xs hover:shadow-lg transition-all space-y-4"
               >
-                <div className={`w-12 h-12 rounded-2xl flex items-center justify-center border ${p.color}`}>
+                <div className={`w-12 h-12 rounded-[4px] flex items-center justify-center border ${p.color}`}>
                   <Icon className="w-6 h-6" />
                 </div>
                 <h3 className="font-serif-heading font-bold text-slate-900 text-lg leading-snug">
@@ -213,9 +213,9 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
         {/* ========================================================================= */}
         {activeTab === 'hub' && (
           <div className="space-y-8 animate-in fade-in duration-300">
-            <div className="bg-slate-50/80 rounded-3xl p-6 sm:p-10 border border-slate-200 space-y-6">
+            <div className="bg-slate-50/80 rounded-[6px] p-6 sm:p-10 border border-slate-200 space-y-6">
               <div className="max-w-3xl space-y-2">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#0052B4] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#0050A0] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
                   Apex Knowledge Command
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-serif-heading font-bold text-slate-900">
@@ -227,8 +227,8 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
-                <div className="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-2xs space-y-3">
-                  <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#0052B4] flex items-center justify-center font-bold">
+                <div className="bg-white p-6 rounded-[4px] border border-slate-200/90 shadow-2xs space-y-3">
+                  <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#0050A0] flex items-center justify-center font-bold">
                     <BookOpen className="w-5 h-5" />
                   </div>
                   <h4 className="font-bold text-slate-900 text-base">Higher Education Repository</h4>
@@ -237,8 +237,8 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
                   </p>
                 </div>
 
-                <div className="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-2xs space-y-3">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-50 text-[#009A44] flex items-center justify-center font-bold">
+                <div className="bg-white p-6 rounded-[4px] border border-slate-200/90 shadow-2xs space-y-3">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-50 text-[#008830] flex items-center justify-center font-bold">
                     <ShieldCheck className="w-5 h-5" />
                   </div>
                   <h4 className="font-bold text-slate-900 text-base">Policy & Dialogue Roundtables</h4>
@@ -247,8 +247,8 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
                   </p>
                 </div>
 
-                <div className="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-2xs space-y-3">
-                  <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center font-bold">
+                <div className="bg-white p-6 rounded-[4px] border border-slate-200/90 shadow-2xs space-y-3">
+                  <div className="w-10 h-10 rounded-xl bg-[#EBF2FA] text-[#0050A0] flex items-center justify-center font-bold">
                     <FileText className="w-5 h-5" />
                   </div>
                   <h4 className="font-bold text-slate-900 text-base">Community Documentation</h4>
@@ -260,9 +260,9 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
             </div>
 
             {/* Guiding Principles Banner */}
-            <div className="bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-transparent border border-amber-200 rounded-3xl p-6 sm:p-8 space-y-4">
+            <div className="bg-[#EBF2FA] border border-[#BFD4EC] rounded-[6px] p-6 sm:p-8 space-y-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#ffbe00] text-black flex items-center justify-center font-bold">
+                <div className="w-10 h-10 rounded-xl bg-[#0050A0] text-white flex items-center justify-center font-bold">
                   <Award className="w-5 h-5" />
                 </div>
                 <div>
@@ -274,9 +274,9 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                <div className="bg-white p-4 rounded-xl border border-amber-200/70 space-y-1">
+                <div className="bg-white p-4 rounded-xl border border-[#BFD4EC]/70 space-y-1">
                   <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                    <Check className="w-4 h-4 text-[#009A44]" />
+                    <Check className="w-4 h-4 text-[#008830]" />
                     <span>The Chain of Scholar Mentorship</span>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed pl-5">
@@ -284,9 +284,9 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
                   </p>
                 </div>
 
-                <div className="bg-white p-4 rounded-xl border border-amber-200/70 space-y-1">
+                <div className="bg-white p-4 rounded-xl border border-[#BFD4EC]/70 space-y-1">
                   <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                    <Check className="w-4 h-4 text-[#009A44]" />
+                    <Check className="w-4 h-4 text-[#008830]" />
                     <span>Unbreakable Commitment to Women’s Education</span>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed pl-5">
@@ -304,7 +304,7 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
         {activeTab === 'campaigns' && (
           <div className="space-y-8 animate-in fade-in duration-300">
             <div className="space-y-3 max-w-3xl">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#009A44] bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#008830] bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
                 Ground Campaigns Command
               </span>
               <h2 className="text-2xl sm:text-3xl font-serif-heading font-bold text-slate-900">
@@ -319,11 +319,11 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
               {grassrootsDistricts.map((d, idx) => (
                 <div 
                   key={idx}
-                  className="bg-white rounded-3xl p-6 border border-slate-200 hover:border-slate-300 shadow-2xs hover:shadow-lg transition-all space-y-3"
+                  className="bg-white rounded-[6px] p-6 border border-slate-200 hover:border-slate-300 shadow-2xs hover:shadow-lg transition-all space-y-3"
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <MapPin className="w-4 h-4 text-[#0052B4]" />
+                      <MapPin className="w-4 h-4 text-[#0050A0]" />
                       <h4 className="font-bold text-slate-900 text-base">{d.name}</h4>
                     </div>
                     <span className="text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-md">
@@ -337,7 +337,7 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
               ))}
             </div>
 
-            <div className="bg-emerald-50/70 border border-emerald-200 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="bg-emerald-50/70 border border-emerald-200 rounded-[6px] p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div className="space-y-1 max-w-xl">
                 <h4 className="font-serif-heading font-bold text-slate-900 text-lg">
                   Parent Counseling & Dispelling Hostels Misconceptions
@@ -348,7 +348,7 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
               </div>
               <button
                 onClick={onOpenHelpdesk}
-                className="bg-[#009A44] hover:bg-[#007A34] text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-md transition-all flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
+                className="bg-[#008830] hover:bg-[#007A34] text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-md transition-all flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <span>Request Village Session</span>
                 <ArrowRight className="w-4 h-4" />
@@ -363,7 +363,7 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
         {activeTab === 'placement' && (
           <div className="space-y-8 animate-in fade-in duration-300">
             <div className="space-y-3 max-w-3xl">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#0050A0] bg-[#EBF2FA] px-2.5 py-0.5 rounded-full border border-[#BFD4EC]">
                 Livelihood & Professional Launchpad
               </span>
               <h2 className="text-2xl sm:text-3xl font-serif-heading font-bold text-slate-900">
@@ -378,13 +378,13 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
               {careerTracks.map((tr, idx) => (
                 <div 
                   key={idx}
-                  className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 hover:border-slate-300 shadow-2xs hover:shadow-lg transition-all space-y-4"
+                  className="bg-white rounded-[6px] p-6 sm:p-7 border border-slate-200 hover:border-slate-300 shadow-2xs hover:shadow-lg transition-all space-y-4"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <h3 className="font-serif-heading font-bold text-slate-900 text-lg">
                       {tr.track}
                     </h3>
-                    <div className="w-8 h-8 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-xl bg-[#EBF2FA] text-[#0050A0] flex items-center justify-center shrink-0">
                       <Briefcase className="w-4 h-4" />
                     </div>
                   </div>
@@ -400,7 +400,7 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
                     <ul className="space-y-1.5 text-xs text-slate-700">
                       {tr.deliverables.map((item, dIdx) => (
                         <li key={dIdx} className="flex items-center gap-2">
-                          <Check className="w-3.5 h-3.5 text-[#009A44] shrink-0" />
+                          <Check className="w-3.5 h-3.5 text-[#008830] shrink-0" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -411,9 +411,9 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
             </div>
 
             {/* Alumni Mentors Callout */}
-            <div className="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div className="bg-slate-900 text-white rounded-[6px] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
               <div className="space-y-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#ffbe00] bg-black/40 px-2.5 py-0.5 rounded-full border border-amber-400/30">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#0050A0] bg-black/40 px-2.5 py-0.5 rounded-full border border-[#BFD4EC]/30">
                   Alumni Mentorship Network
                 </span>
                 <h4 className="text-xl font-serif-heading font-bold text-white">
@@ -425,7 +425,7 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
               </div>
               <button
                 onClick={onOpenHelpdesk}
-                className="bg-[#ffbe00] hover:bg-[#e5ab00] text-black font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-lg transition-all whitespace-nowrap cursor-pointer shrink-0"
+                className="bg-[#0050A0] hover:bg-[#003B78] text-white font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-lg transition-all whitespace-nowrap cursor-pointer shrink-0"
               >
                 Connect with Career Cell
               </button>
@@ -439,7 +439,7 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
         {activeTab === 'skills' && (
           <div className="space-y-8 animate-in fade-in duration-300">
             <div className="space-y-3 max-w-3xl">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#0052B4] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#0050A0] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
                 Language Empowerment Bootcamp
               </span>
               <h2 className="text-2xl sm:text-3xl font-serif-heading font-bold text-slate-900">
@@ -451,8 +451,8 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-2xs space-y-3">
-                <span className="text-xs font-bold text-[#0052B4] bg-blue-50 px-2.5 py-1 rounded-md border border-blue-200 block w-fit">
+              <div className="bg-white rounded-[6px] p-6 border border-slate-200/90 shadow-2xs space-y-3">
+                <span className="text-xs font-bold text-[#0050A0] bg-blue-50 px-2.5 py-1 rounded-md border border-blue-200 block w-fit">
                   Phase 1: Foundation
                 </span>
                 <h4 className="font-bold text-slate-900 text-base">Overcoming Insecurity & Phobia</h4>
@@ -461,8 +461,8 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
                 </p>
               </div>
 
-              <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-2xs space-y-3">
-                <span className="text-xs font-bold text-[#009A44] bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200 block w-fit">
+              <div className="bg-white rounded-[6px] p-6 border border-slate-200/90 shadow-2xs space-y-3">
+                <span className="text-xs font-bold text-[#008830] bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200 block w-fit">
                   Phase 2: Academic Fluency
                 </span>
                 <h4 className="font-bold text-slate-900 text-base">Presentations & Group Discussions</h4>
@@ -471,8 +471,8 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
                 </p>
               </div>
 
-              <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-2xs space-y-3">
-                <span className="text-xs font-bold text-purple-700 bg-purple-50 px-2.5 py-1 rounded-md border border-purple-200 block w-fit">
+              <div className="bg-white rounded-[6px] p-6 border border-slate-200/90 shadow-2xs space-y-3">
+                <span className="text-xs font-bold text-[#0050A0] bg-[#EBF2FA] px-2.5 py-1 rounded-md border border-[#BFD4EC] block w-fit">
                   Phase 3: Professional Polish
                 </span>
                 <h4 className="font-bold text-slate-900 text-base">Email Writing & Interview Skills</h4>
@@ -482,7 +482,7 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
               </div>
             </div>
 
-            <div className="bg-blue-50/70 border border-blue-200 rounded-3xl p-6 sm:p-8 flex items-center justify-between gap-6">
+            <div className="bg-blue-50/70 border border-blue-200 rounded-[6px] p-6 sm:p-8 flex items-center justify-between gap-6">
               <div className="space-y-1">
                 <h4 className="font-serif-heading font-bold text-slate-900 text-base">
                   100% Free for All Enrolled ShED Scholars
@@ -493,7 +493,7 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
               </div>
               <button
                 onClick={onOpenHelpdesk}
-                className="bg-[#0052B4] hover:bg-[#003D87] text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-md transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                className="bg-[#0050A0] hover:bg-[#003B78] text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-md transition-all whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Inquire for Next Cohort
               </button>
@@ -507,7 +507,7 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
         {activeTab === 'welfare' && (
           <div className="space-y-8 animate-in fade-in duration-300">
             <div className="space-y-3 max-w-3xl">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-purple-700 bg-purple-50 px-2.5 py-0.5 rounded-full border border-purple-200">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#0050A0] bg-[#EBF2FA] px-2.5 py-0.5 rounded-full border border-[#BFD4EC]">
                 Welfare & Financial Aid
               </span>
               <h2 className="text-2xl sm:text-3xl font-serif-heading font-bold text-slate-900">
@@ -519,8 +519,8 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-2xs space-y-3">
-                <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center font-bold">
+              <div className="bg-white rounded-[6px] p-6 border border-slate-200/90 shadow-2xs space-y-3">
+                <div className="w-10 h-10 rounded-xl bg-[#EBF2FA] text-[#0050A0] flex items-center justify-center font-bold">
                   <Users className="w-5 h-5" />
                 </div>
                 <h4 className="font-bold text-slate-900 text-base">Unit-Wise Scholar Adoption</h4>
@@ -529,8 +529,8 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
                 </p>
               </div>
 
-              <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-2xs space-y-3">
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 text-[#009A44] flex items-center justify-center font-bold">
+              <div className="bg-white rounded-[6px] p-6 border border-slate-200/90 shadow-2xs space-y-3">
+                <div className="w-10 h-10 rounded-xl bg-emerald-50 text-[#008830] flex items-center justify-center font-bold">
                   <HeartHandshake className="w-5 h-5" />
                 </div>
                 <h4 className="font-bold text-slate-900 text-base">Emergency Student Micro-Grants</h4>
@@ -539,8 +539,8 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
                 </p>
               </div>
 
-              <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-2xs space-y-3">
-                <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center font-bold">
+              <div className="bg-white rounded-[6px] p-6 border border-slate-200/90 shadow-2xs space-y-3">
+                <div className="w-10 h-10 rounded-xl bg-[#EBF2FA] text-[#0050A0] flex items-center justify-center font-bold">
                   <BookOpen className="w-5 h-5" />
                 </div>
                 <h4 className="font-bold text-slate-900 text-base">Campus Book Banks</h4>
@@ -550,7 +550,7 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
               </div>
             </div>
 
-            <div className="bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div className="bg-slate-50 border border-slate-200 rounded-[6px] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
               <div className="space-y-1 max-w-xl">
                 <h4 className="font-serif-heading font-bold text-slate-900 text-base">
                   National Scholarship Assistance Desk (NSP / Post-Matric)
@@ -561,7 +561,7 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
               </div>
               <button
                 onClick={onOpenHelpdesk}
-                className="bg-[#0052B4] hover:bg-[#003D87] text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-md transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                className="bg-[#0050A0] hover:bg-[#003B78] text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-md transition-all whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Apply for Student Aid
               </button>
@@ -573,9 +573,9 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
 
       {/* --- BOTTOM CALLOUT BANNER --- */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        <div className="bg-gradient-to-br from-slate-900 to-[#0052B4] rounded-3xl p-8 sm:p-12 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+        <div className="bg-gradient-to-br from-slate-900 to-[#0050A0] rounded-[6px] p-8 sm:p-12 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
           <div className="space-y-3 max-w-xl text-center md:text-left">
-            <div className="inline-flex items-center gap-2 bg-amber-500/20 text-[#ffbe00] text-xs font-bold px-3 py-1 rounded-full border border-amber-400/30">
+            <div className="inline-flex items-center gap-2 bg-[#0050A0]/20 text-[#0050A0] text-xs font-bold px-3 py-1 rounded-full border border-[#BFD4EC]/30">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Connect with Central Hub</span>
             </div>
@@ -590,7 +590,7 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
           <div className="flex flex-col sm:flex-row gap-3 shrink-0 w-full sm:w-auto">
             <button
               onClick={onOpenHelpdesk}
-              className="bg-[#ffbe00] hover:bg-[#e5ab00] text-black font-extrabold px-6 py-3.5 rounded-xl text-xs sm:text-sm transition-all shadow-md active:scale-95 text-center cursor-pointer"
+              className="bg-[#0050A0] hover:bg-[#003B78] text-white font-extrabold px-6 py-3.5 rounded-xl text-xs sm:text-sm transition-all shadow-md active:scale-95 text-center cursor-pointer"
             >
               Contact ShED Centre Desk
             </button>

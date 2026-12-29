@@ -50,7 +50,7 @@ export const HelpdeskModal: React.FC<HelpdeskModalProps> = ({ isOpen, onClose })
       <div className="bg-white rounded-[28px] sm:rounded-[32px] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.3)] border border-slate-100 max-w-lg w-full overflow-hidden relative animate-in zoom-in-95 duration-200 flex flex-col max-h-[92vh]">
         
         {/* Modern Editorial Header */}
-        <div className="bg-gradient-to-br from-[#0c162c] via-[#003D87] to-[#0052B4] p-6 sm:p-7 text-white relative shrink-0">
+        <div className="bg-gradient-to-br from-[#0c162c] via-[#003B78] to-[#0050A0] p-6 sm:p-7 text-white relative shrink-0">
           
           {/* Subtle Ambient Glow */}
           <div className="absolute top-0 right-0 w-56 h-56 bg-blue-400/10 rounded-full blur-3xl pointer-events-none" />
@@ -65,8 +65,8 @@ export const HelpdeskModal: React.FC<HelpdeskModalProps> = ({ isOpen, onClose })
           </button>
           
           <div className="space-y-1.5 relative z-10 pr-8">
-            <div className="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-md px-3 py-1 rounded-full text-[10.5px] font-black uppercase tracking-wider text-amber-300 border border-white/20">
-              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+            <div className="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-md px-3 py-1 rounded-full text-[10.5px] font-black uppercase tracking-wider text-[#DCE9F7] border border-white/20">
+              <Sparkles className="w-3.5 h-3.5 text-[#DCE9F7]" />
               <span>100% Free Public Student Service</span>
             </div>
             
@@ -84,7 +84,7 @@ export const HelpdeskModal: React.FC<HelpdeskModalProps> = ({ isOpen, onClose })
         <div className="p-5 sm:p-7 overflow-y-auto flex-1">
           {submitted ? (
             <div className="text-center py-8 space-y-5">
-              <div className="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-3xl border border-emerald-200 flex items-center justify-center mx-auto shadow-inner">
+              <div className="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-[6px] border border-emerald-200 flex items-center justify-center mx-auto shadow-inner">
                 <CheckCircle2 className="w-9 h-9" />
               </div>
 
@@ -96,7 +96,7 @@ export const HelpdeskModal: React.FC<HelpdeskModalProps> = ({ isOpen, onClose })
                   Helpdesk Request Dispatched!
                 </h4>
                 <p className="text-xs sm:text-sm text-slate-600 max-w-sm mx-auto leading-relaxed">
-                  Thank you, <strong className="text-slate-900 font-bold">{formData.name}</strong>. A volunteer from the <strong className="text-[#0052B4] font-bold">{formData.university} Chapter</strong> will connect with you on <strong className="text-slate-900 font-mono font-bold">{formData.phone || formData.email}</strong> shortly.
+                  Thank you, <strong className="text-slate-900 font-bold">{formData.name}</strong>. A volunteer from the <strong className="text-[#0050A0] font-bold">{formData.university} Chapter</strong> will connect with you on <strong className="text-slate-900 font-mono font-bold">{formData.phone || formData.email}</strong> shortly.
                 </p>
               </div>
 
@@ -106,7 +106,7 @@ export const HelpdeskModal: React.FC<HelpdeskModalProps> = ({ isOpen, onClose })
                     setSubmitted(false);
                     onClose();
                   }}
-                  className="bg-[#0052B4] hover:bg-[#003D87] text-white px-7 py-3 rounded-xl font-bold text-xs shadow-md hover:shadow-lg transition-all active:scale-95 cursor-pointer"
+                  className="bg-[#0050A0] hover:bg-[#003B78] text-white px-7 py-3 rounded-xl font-bold text-xs shadow-md hover:shadow-lg transition-all active:scale-95 cursor-pointer"
                 >
                   Return to Campus Unit
                 </button>
@@ -115,7 +115,7 @@ export const HelpdeskModal: React.FC<HelpdeskModalProps> = ({ isOpen, onClose })
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               {error && (
-                <div className="bg-red-50 text-red-700 text-xs p-3.5 rounded-2xl border border-red-200 flex items-center gap-2">
+                <div className="bg-red-50 text-red-700 text-xs p-3.5 rounded-[4px] border border-red-200 flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-red-600 shrink-0"></span>
                   <span>{error}</span>
                 </div>
@@ -124,7 +124,7 @@ export const HelpdeskModal: React.FC<HelpdeskModalProps> = ({ isOpen, onClose })
               {/* Full Name */}
               <div className="space-y-1.5">
                 <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700">
-                  <User className="w-3.5 h-3.5 text-[#0052B4]" />
+                  <User className="w-3.5 h-3.5 text-[#0050A0]" />
                   <span>Full Name</span>
                   <span className="text-red-500 font-bold">*</span>
                 </label>
@@ -135,7 +135,7 @@ export const HelpdeskModal: React.FC<HelpdeskModalProps> = ({ isOpen, onClose })
                     placeholder="e.g. Md Tariq Anwer"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-slate-900 text-xs sm:text-sm placeholder:text-slate-400 focus:bg-white focus:border-[#0052B4] focus:ring-4 focus:ring-blue-100 outline-none transition-all font-medium"
+                    className="w-full px-4 py-3 rounded-[4px] bg-slate-50 border border-slate-200 text-slate-900 text-xs sm:text-sm placeholder:text-slate-400 focus:bg-white focus:border-[#0050A0] focus:ring-4 focus:ring-blue-100 outline-none transition-all font-medium"
                   />
                 </div>
               </div>
@@ -144,7 +144,7 @@ export const HelpdeskModal: React.FC<HelpdeskModalProps> = ({ isOpen, onClose })
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div className="space-y-1.5">
                   <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700">
-                    <Phone className="w-3.5 h-3.5 text-[#0052B4]" />
+                    <Phone className="w-3.5 h-3.5 text-[#0050A0]" />
                     <span>Phone / WhatsApp</span>
                     <span className="text-red-500 font-bold">*</span>
                   </label>
@@ -154,13 +154,13 @@ export const HelpdeskModal: React.FC<HelpdeskModalProps> = ({ isOpen, onClose })
                     placeholder="+91 9876543210"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-slate-900 text-xs sm:text-sm placeholder:text-slate-400 focus:bg-white focus:border-[#0052B4] focus:ring-4 focus:ring-blue-100 outline-none transition-all font-medium"
+                    className="w-full px-4 py-3 rounded-[4px] bg-slate-50 border border-slate-200 text-slate-900 text-xs sm:text-sm placeholder:text-slate-400 focus:bg-white focus:border-[#0050A0] focus:ring-4 focus:ring-blue-100 outline-none transition-all font-medium"
                   />
                 </div>
 
                 <div className="space-y-1.5">
                   <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700">
-                    <Mail className="w-3.5 h-3.5 text-[#0052B4]" />
+                    <Mail className="w-3.5 h-3.5 text-[#0050A0]" />
                     <span>Email Address</span>
                   </label>
                   <input
@@ -168,7 +168,7 @@ export const HelpdeskModal: React.FC<HelpdeskModalProps> = ({ isOpen, onClose })
                     placeholder="student@example.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-slate-900 text-xs sm:text-sm placeholder:text-slate-400 focus:bg-white focus:border-[#0052B4] focus:ring-4 focus:ring-blue-100 outline-none transition-all font-medium"
+                    className="w-full px-4 py-3 rounded-[4px] bg-slate-50 border border-slate-200 text-slate-900 text-xs sm:text-sm placeholder:text-slate-400 focus:bg-white focus:border-[#0050A0] focus:ring-4 focus:ring-blue-100 outline-none transition-all font-medium"
                   />
                 </div>
               </div>
@@ -177,14 +177,14 @@ export const HelpdeskModal: React.FC<HelpdeskModalProps> = ({ isOpen, onClose })
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div className="space-y-1.5">
                   <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700">
-                    <GraduationCap className="w-3.5 h-3.5 text-[#0052B4]" />
+                    <GraduationCap className="w-3.5 h-3.5 text-[#0050A0]" />
                     <span>Target University</span>
                   </label>
                   <div className="relative">
                     <select
                       value={formData.university}
                       onChange={(e) => setFormData({ ...formData, university: e.target.value })}
-                      className="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-slate-900 text-xs sm:text-sm focus:bg-white focus:border-[#0052B4] focus:ring-4 focus:ring-blue-100 outline-none transition-all font-semibold cursor-pointer appearance-none pr-8"
+                      className="w-full px-4 py-3 rounded-[4px] bg-slate-50 border border-slate-200 text-slate-900 text-xs sm:text-sm focus:bg-white focus:border-[#0050A0] focus:ring-4 focus:ring-blue-100 outline-none transition-all font-semibold cursor-pointer appearance-none pr-8"
                     >
                       <option value="MANUU">MANUU (Hyderabad)</option>
                       <option value="JMI">Jamia Millia Islamia (New Delhi)</option>
@@ -203,14 +203,14 @@ export const HelpdeskModal: React.FC<HelpdeskModalProps> = ({ isOpen, onClose })
 
                 <div className="space-y-1.5">
                   <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700">
-                    <HelpCircle className="w-3.5 h-3.5 text-[#0052B4]" />
+                    <HelpCircle className="w-3.5 h-3.5 text-[#0050A0]" />
                     <span>Assistance Type</span>
                   </label>
                   <div className="relative">
                     <select
                       value={formData.type}
                       onChange={(e) => setFormData({ ...formData, type: e.target.value })}
-                      className="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-slate-900 text-xs sm:text-sm focus:bg-white focus:border-[#0052B4] focus:ring-4 focus:ring-blue-100 outline-none transition-all font-semibold cursor-pointer appearance-none pr-8"
+                      className="w-full px-4 py-3 rounded-[4px] bg-slate-50 border border-slate-200 text-slate-900 text-xs sm:text-sm focus:bg-white focus:border-[#0050A0] focus:ring-4 focus:ring-blue-100 outline-none transition-all font-semibold cursor-pointer appearance-none pr-8"
                     >
                       <option value="CUET Coaching / Entrance Support">CUET Coaching Support</option>
                       <option value="Admission Form Help">Admission Form Help</option>
@@ -228,7 +228,7 @@ export const HelpdeskModal: React.FC<HelpdeskModalProps> = ({ isOpen, onClose })
               {/* Specific Query / Notes */}
               <div className="space-y-1.5">
                 <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700">
-                  <MessageSquare className="w-3.5 h-3.5 text-[#0052B4]" />
+                  <MessageSquare className="w-3.5 h-3.5 text-[#0050A0]" />
                   <span>Specific Query / Course Stream</span>
                 </label>
                 <textarea
@@ -236,7 +236,7 @@ export const HelpdeskModal: React.FC<HelpdeskModalProps> = ({ isOpen, onClose })
                   placeholder="Mention your preferred course, subjects, or questions for our mentors..."
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-slate-900 text-xs sm:text-sm placeholder:text-slate-400 focus:bg-white focus:border-[#0052B4] focus:ring-4 focus:ring-blue-100 outline-none transition-all resize-none font-medium"
+                  className="w-full px-4 py-3 rounded-[4px] bg-slate-50 border border-slate-200 text-slate-900 text-xs sm:text-sm placeholder:text-slate-400 focus:bg-white focus:border-[#0050A0] focus:ring-4 focus:ring-blue-100 outline-none transition-all resize-none font-medium"
                 />
               </div>
 
@@ -245,7 +245,7 @@ export const HelpdeskModal: React.FC<HelpdeskModalProps> = ({ isOpen, onClose })
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full bg-gradient-to-r from-[#0052B4] via-[#00479E] to-[#003D87] hover:from-[#003D87] hover:to-[#00285a] text-white font-black py-3.5 px-5 rounded-2xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 active:scale-98 cursor-pointer disabled:opacity-70 text-xs sm:text-sm"
+                  className="w-full bg-gradient-to-r from-[#0050A0] via-[#00479E] to-[#003B78] hover:from-[#003B78] hover:to-[#00285a] text-white font-black py-3.5 px-5 rounded-[4px] shadow-lg hover:shadow-sm transition-all flex items-center justify-center gap-2 active:scale-98 cursor-pointer disabled:opacity-70 text-xs sm:text-sm"
                 >
                   {loading ? (
                     <span className="flex items-center gap-2">
@@ -254,7 +254,7 @@ export const HelpdeskModal: React.FC<HelpdeskModalProps> = ({ isOpen, onClose })
                     </span>
                   ) : (
                     <>
-                      <Send className="w-4 h-4 text-amber-300" />
+                      <Send className="w-4 h-4 text-[#DCE9F7]" />
                       <span>Submit Helpdesk Request</span>
                     </>
                   )}

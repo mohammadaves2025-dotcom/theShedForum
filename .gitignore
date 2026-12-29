@@ -33,6 +33,14 @@ yarn-error.log*
 .vscode
 .idea
 
+# Local AI agent & skill folders
+.agent/
+.agents/
+.claude/
+.codex/
+.cursor/
+.gemini/
+
 # PDFs, Booklets & source documents
 *.pdf
 *.PDF

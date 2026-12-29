@@ -676,7 +676,7 @@ export const ImpactWall: React.FC<{ onOpenHelpdesk?: () => void }> = ({ onOpenHe
 
         <button
           onClick={onOpenHelpdesk}
-          className="bg-[#0050A0] hover:bg-[#003B78] text-white font-bold px-8 py-4 rounded-xl shadow-lg transition-all text-xs shrink-0 flex items-center gap-2 active:scale-95"
+          className="bg-[#0050A0] hover:bg-[#003B78] text-white font-bold px-8 py-4 rounded-xl shadow-xs transition-all text-xs shrink-0 flex items-center gap-2 active:scale-95"
         >
           <Sparkles className="w-4 h-4 text-[#DCE9F7]" />
           <span>Join Mentor Network</span>

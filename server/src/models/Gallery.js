@@ -50,4 +50,8 @@ const gallerySchema = new mongoose.Schema({
   toObject: { virtuals: true }
 });
 
+gallerySchema.index({ createdAt: -1 });
+gallerySchema.index({ unit: 1, createdAt: -1 });
+gallerySchema.index({ isHero: 1 });
+
 export const GalleryItem = mongoose.models.GalleryItem || mongoose.model('GalleryItem', gallerySchema);

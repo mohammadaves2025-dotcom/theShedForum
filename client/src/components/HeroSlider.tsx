@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
 
@@ -6,53 +6,48 @@ export interface HeroSlideItem {
   id: string;
   image: string;
   alt: string;
-  category: string;
   headline: string;
   deck: string;
-  href: string;
-  linkLabel: string;
+  ctaLabel: string;
+  ctaHref: string;
 }
 
 export const HERO_SLIDES: HeroSlideItem[] = [
   {
     id: 'hero-slide-1',
     image: '/images/hero/hero-1.jpg',
-    alt: 'The ShED Forum - Grassroots Community Education and Learning',
-    category: 'Higher Education Access',
-    headline: 'Opening India’s Central Universities to Seemanchal’s First-Generation Scholars',
-    deck: 'Since 2018, The ShED Forum has paired free CUET coaching with village outreach and peer mentorship across seven university campus units.',
-    href: '/about',
-    linkLabel: 'Read our story'
+    alt: 'The ShED Forum grassroots education and student gathering',
+    headline: 'Every student from Seemanchal deserves a seat at India’s finest universities.',
+    deck: 'Since 2018, The ShED Forum has bridged rural classrooms and central universities through free CUET coaching, outreach, and mentorship.',
+    ctaLabel: 'Explore Our Work',
+    ctaHref: '/about'
   },
   {
     id: 'hero-slide-2',
     image: '/images/hero/hero-2.jpg',
-    alt: 'The ShED Forum - Rural Youth Coaching and Classroom Empowerment',
-    category: 'Free CUET Preparation',
-    headline: 'Structured Entrance Coaching Without Tuition Barriers',
-    deck: 'At the Shershahbadi Guidance & Coaching Centre (SGC), mentors teach daily sessions, distribute printed modules, and run NTA-pattern mock tests.',
-    href: '/sgc-centre',
-    linkLabel: 'Explore SGC Coaching'
+    alt: 'Free CUET coaching and mentoring session at The ShED Forum',
+    headline: '100% free CUET preparation, mock tests, and printed study modules.',
+    deck: 'At the Shershahbadi Guidance & Coaching Centre (SGC), mentors prepare first-generation scholars with zero tuition barriers.',
+    ctaLabel: 'About SGC Coaching',
+    ctaHref: '/sgc-centre'
   },
   {
     id: 'hero-slide-3',
     image: '/images/hero/hero-3.jpg',
-    alt: 'The ShED Forum - Higher Education Access and Academic Mentorship',
-    category: 'Campus Mentorship',
-    headline: 'From Railway Station Reception to Verified Hostel Support',
-    deck: 'Active student chapters at MANUU, JMI, AMU, JNU, DU, HCU, and Patna University walk newcomers through forms, affidavits, and campus life.',
-    href: '/units',
-    linkLabel: 'View all 7 units'
+    alt: 'ShED Forum university campus units across India',
+    headline: 'Seven university campus units guiding newcomers from gate to graduation.',
+    deck: 'Active student chapters at MANUU, JMI, AMU, JNU, DU, HCU, and Patna University provide reception, forms, and hostel guidance.',
+    ctaLabel: 'View 7 Campus Units',
+    ctaHref: '/units'
   },
   {
     id: 'hero-slide-4',
     image: '/images/hero/hero-4.jpg',
-    alt: 'The ShED Forum - First-Generation Scholars University Community',
-    category: 'Women in Education',
-    headline: 'Building a Community Where 38% of Enrolled Scholars Are Women',
-    deck: 'Founded on International Women’s Day, our dialogue circles work directly with families across 12+ districts to widen access for daughters.',
-    href: '/student-stories',
-    linkLabel: 'Read scholar stories'
+    alt: 'Women and young scholars participating in ShED Forum programs',
+    headline: 'Widening higher education access with 38% women enrolled.',
+    deck: 'Founded on International Women’s Day, our family dialogue drives encourage daughters across 12+ districts to pursue higher education.',
+    ctaLabel: 'Read Scholar Stories',
+    ctaHref: '/student-stories'
   }
 ];
 
@@ -63,6 +58,7 @@ interface HeroSliderProps {
 export const HeroSlider: React.FC<HeroSliderProps> = ({ onOpenHelpdesk }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
+  const touchStartX = useRef<number | null>(null);
 
   const nextSlide = useCallback(() => {
     setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
@@ -78,82 +74,117 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ onOpenHelpdesk }) => {
     return () => clearInterval(timer);
   }, [isHovered, nextSlide]);
 
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.targetTouches[0].clientX;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const delta = touchStartX.current - e.changedTouches[0].clientX;
+    if (delta > 50) nextSlide();
+    if (delta < -50) prevSlide();
+    touchStartX.current = null;
+  };
+
   const active = HERO_SLIDES[currentSlide];
 
   return (
-    <article
-      className="space-y-4"
+    <section
+      className="relative w-full overflow-hidden bg-[#121820] group select-none"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      aria-label="Featured Story"
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      aria-label="Featured photographs and mission highlights"
     >
-      {/* Editorial Photograph Frame */}
-      <div className="relative overflow-hidden rounded-[6px] bg-[#E4DFD6] aspect-[16/10]">
+      <div className="relative w-full min-h-[460px] h-[72svh] sm:h-[540px] lg:h-[620px] xl:h-[660px] max-h-[700px]">
         {HERO_SLIDES.map((slide, idx) => (
           <img
             key={slide.id}
             src={slide.image}
             alt={slide.alt}
             loading={idx === 0 ? 'eager' : 'lazy'}
-            className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ease-out ${
-              idx === currentSlide ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
+            className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ease-out ${
+              idx === currentSlide ? 'opacity-100 z-0' : 'opacity-0 z-0 pointer-events-none'
             }`}
           />
         ))}
-      </div>
 
-      {/* Caption & Slide Switcher Bar */}
-      <div className="flex items-center justify-between gap-4 text-[11px] uppercase tracking-[0.08em] text-[#525C68] border-b border-[#E4DFD6] pb-3">
-        <span className="font-bold text-[#0050A0]">{active.category}</span>
-        <div className="flex items-center gap-2">
-          <span className="tabular-nums font-semibold">
-            {currentSlide + 1} / {HERO_SLIDES.length}
-          </span>
-          <button
-            type="button"
-            onClick={prevSlide}
-            aria-label="Previous featured story"
-            className="p-1 border border-[#CFC9BE] rounded-[2px] hover:border-[#0050A0] hover:text-[#0050A0] transition-colors cursor-pointer"
-          >
-            <ChevronLeft className="w-3.5 h-3.5" />
-          </button>
-          <button
-            type="button"
-            onClick={nextSlide}
-            aria-label="Next featured story"
-            className="p-1 border border-[#CFC9BE] rounded-[2px] hover:border-[#0050A0] hover:text-[#0050A0] transition-colors cursor-pointer"
-          >
-            <ChevronRight className="w-3.5 h-3.5" />
-          </button>
+        {/* Clean dark gradient scrim for crisp readable typography */}
+        <div
+          className="absolute inset-0 z-10 pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(to top, rgba(12, 18, 28, 0.88) 0%, rgba(12, 18, 28, 0.42) 48%, rgba(12, 18, 28, 0.14) 100%)'
+          }}
+        />
+
+        {/* Foreground Mission Copy aligned to 1280px grid */}
+        <div className="absolute inset-x-0 bottom-0 z-20 pb-12 sm:pb-16 lg:pb-20">
+          <div className="editorial-shell">
+            <div className="max-w-2xl space-y-4 sm:space-y-5">
+              <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.4rem] leading-[1.1] text-white">
+                {active.headline}
+              </h1>
+              <p className="font-reading text-[15px] sm:text-[18px] leading-[1.6] text-[#E6EBF2] max-w-[58ch]">
+                {active.deck}
+              </p>
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <Link
+                  to={active.ctaHref}
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#0050A0] hover:bg-[#003B78] text-white text-[12px] font-bold uppercase tracking-[0.06em] rounded-[3px] transition-colors"
+                >
+                  {active.ctaLabel} <ArrowRight className="w-4 h-4" />
+                </Link>
+                {onOpenHelpdesk && (
+                  <button
+                    type="button"
+                    onClick={onOpenHelpdesk}
+                    className="inline-flex items-center px-6 py-3 border border-white/75 text-white hover:bg-white hover:text-[#121820] text-[12px] font-bold uppercase tracking-[0.06em] rounded-[3px] transition-colors cursor-pointer"
+                  >
+                    Free Admission Helpdesk
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
 
-      {/* Lead Headline & Deck (Under the Photo — Zero Overlaid Clutter) */}
-      <div className="space-y-3">
-        <h1 className="font-display text-3xl sm:text-[2.25rem] lg:text-[2.5rem] leading-[1.15] text-[#121820]">
-          {active.headline}
-        </h1>
-        <p className="font-reading text-[16px] leading-[1.65] text-[#525C68] max-w-[62ch]">
-          {active.deck}
-        </p>
-        <div className="flex flex-wrap items-center gap-4 pt-1">
-          <Link
-            to={active.href}
-            className="inline-flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0050A0] hover:underline editorial-link"
-          >
-            {active.linkLabel} <ArrowRight className="w-4 h-4" />
-          </Link>
-          {onOpenHelpdesk && (
+        {/* Arrow Controls */}
+        <button
+          type="button"
+          onClick={prevSlide}
+          aria-label="Previous slide"
+          className="hidden sm:flex absolute left-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-[#121820]/45 hover:bg-[#121820]/80 text-white items-center justify-center transition-opacity opacity-0 group-hover:opacity-100 cursor-pointer"
+        >
+          <ChevronLeft className="w-5 h-5" />
+        </button>
+        <button
+          type="button"
+          onClick={nextSlide}
+          aria-label="Next slide"
+          className="hidden sm:flex absolute right-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-[#121820]/45 hover:bg-[#121820]/80 text-white items-center justify-center transition-opacity opacity-0 group-hover:opacity-100 cursor-pointer"
+        >
+          <ChevronRight className="w-5 h-5" />
+        </button>
+
+        {/* Bottom-Right Pagination Controls */}
+        <div className="absolute bottom-5 sm:bottom-8 right-6 z-20 flex items-center gap-2">
+          {HERO_SLIDES.map((s, idx) => (
             <button
+              key={s.id}
               type="button"
-              onClick={onOpenHelpdesk}
-              className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#008830] hover:underline editorial-link cursor-pointer"
-            >
-              Talk to Admission Helpdesk
-            </button>
-          )}
+              onClick={() => setCurrentSlide(idx)}
+              aria-label={`Go to slide ${idx + 1}`}
+              className={`h-2 rounded-full transition-all cursor-pointer ${
+                idx === currentSlide
+                  ? 'w-7 bg-white'
+                  : 'w-2 bg-white/50 hover:bg-white/80'
+              }`}
+            />
+          ))}
         </div>
       </div>
-    </article>
+    </section>
   );
 };

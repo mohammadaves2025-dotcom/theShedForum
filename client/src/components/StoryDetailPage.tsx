@@ -379,7 +379,7 @@ export const StoryDetailPage: React.FC<StoryDetailPageProps> = ({ onOpenHelpdesk
               <Link
                 key={rel.id}
                 to={`/student-stories/${rel.id}`}
-                className="group bg-white rounded-[4px] border border-slate-200 overflow-hidden shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
+                className="group bg-white rounded-[4px] border border-slate-200 overflow-hidden shadow-xs hover:shadow-xs transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
                   <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">

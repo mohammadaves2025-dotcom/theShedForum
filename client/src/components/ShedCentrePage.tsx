@@ -87,8 +87,9 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
       
       {/* --- PRATHAM-STYLE TOP HERO BANNER --- */}
       <PageHeroBanner
-        image="/gallery/manuu-unit/manuu-outdoor-audience-day-01.jpg"
-        badgeText="SHED CENTRE"
+        image="/images/hero/hero-3.jpg"
+        badgeText="ShED Centre"
+        subtitle="Educational dialogue, policy advocacy, and mentorship across 7 universities."
         alt="ShED Centre - Shershahbadi Educational Dialogue Hub"
       />
 
@@ -192,7 +193,7 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
             return (
               <div 
                 key={idx}
-                className="bg-white rounded-[6px] p-6 border border-slate-200 hover:border-slate-300 shadow-2xs hover:shadow-lg transition-all space-y-4"
+                className="bg-white rounded-[6px] p-6 border border-slate-200 hover:border-slate-300 shadow-2xs hover:shadow-xs transition-all space-y-4"
               >
                 <div className={`w-12 h-12 rounded-[4px] flex items-center justify-center border ${p.color}`}>
                   <Icon className="w-6 h-6" />
@@ -319,7 +320,7 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
               {grassrootsDistricts.map((d, idx) => (
                 <div 
                   key={idx}
-                  className="bg-white rounded-[6px] p-6 border border-slate-200 hover:border-slate-300 shadow-2xs hover:shadow-lg transition-all space-y-3"
+                  className="bg-white rounded-[6px] p-6 border border-slate-200 hover:border-slate-300 shadow-2xs hover:shadow-xs transition-all space-y-3"
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
@@ -378,7 +379,7 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
               {careerTracks.map((tr, idx) => (
                 <div 
                   key={idx}
-                  className="bg-white rounded-[6px] p-6 sm:p-7 border border-slate-200 hover:border-slate-300 shadow-2xs hover:shadow-lg transition-all space-y-4"
+                  className="bg-white rounded-[6px] p-6 sm:p-7 border border-slate-200 hover:border-slate-300 shadow-2xs hover:shadow-xs transition-all space-y-4"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <h3 className="font-serif-heading font-bold text-slate-900 text-lg">
@@ -425,7 +426,7 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
               </div>
               <button
                 onClick={onOpenHelpdesk}
-                className="bg-[#0050A0] hover:bg-[#003B78] text-white font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-lg transition-all whitespace-nowrap cursor-pointer shrink-0"
+                className="bg-[#0050A0] hover:bg-[#003B78] text-white font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-xs transition-all whitespace-nowrap cursor-pointer shrink-0"
               >
                 Connect with Career Cell
               </button>

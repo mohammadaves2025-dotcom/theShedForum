@@ -37,4 +37,6 @@ const statsSchema = new mongoose.Schema({
   toObject: { virtuals: true }
 });
 
+statsSchema.index({ createdAt: -1 });
+
 export const Stats = mongoose.models.Stats || mongoose.model('Stats', statsSchema);

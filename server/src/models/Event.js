@@ -42,4 +42,7 @@ const eventSchema = new mongoose.Schema({
   toObject: { virtuals: true }
 });
 
+eventSchema.index({ createdAt: -1 });
+eventSchema.index({ category: 1, date: -1 });
+
 export const Event = mongoose.models.Event || mongoose.model('Event', eventSchema);

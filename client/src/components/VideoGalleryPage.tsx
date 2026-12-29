@@ -255,7 +255,7 @@ export const VideoGalleryPage: React.FC = () => {
                   
                   {/* Play Button */}
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-12 h-12 rounded-full bg-white/90 text-[#0050A0] flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:bg-[#D90416] group-hover:text-white transition-all">
+                    <div className="w-12 h-12 rounded-full bg-white/90 text-[#0050A0] flex items-center justify-center shadow-xs group-hover:scale-110 group-hover:bg-[#D90416] group-hover:text-white transition-all">
                       <Play className="w-5 h-5 fill-current ml-0.5" />
                     </div>
                   </div>

@@ -96,14 +96,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenHelpdesk }) => {
     }`;
 
   return (
-    <header className={`sticky top-0 z-50 transition-colors duration-200 ${isScrolled ? 'bg-[#F9F8F5]/97 backdrop-blur-xs border-b border-[#CFC9BE]' : 'bg-[#F9F8F5] border-b border-[#CFC9BE]'}`}>
-      {/* Thin Logo-Color Identity Stripe */}
-      <div className="h-[3px] w-full flex" aria-hidden="true">
-        <div className="w-1/4 bg-[#D90416]" />
-        <div className="w-2/4 bg-[#0050A0]" />
-        <div className="w-1/4 bg-[#008830]" />
-      </div>
-
+    <header className={`fixed top-0 inset-x-0 z-50 transition-shadow duration-200 bg-white border-b border-[#D6DCE3] ${isScrolled ? 'shadow-[0_2px_12px_rgba(18,24,32,0.06)]' : ''}`}>
       <nav className="editorial-shell">
         <div className="flex items-center justify-between gap-4 h-[68px] sm:h-[76px]">
           {/* Masthead Wordmark & Logo */}
@@ -111,15 +104,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenHelpdesk }) => {
             <img
               src="/logo.png"
               alt="The ShED Forum"
-              className="h-9 sm:h-11 w-auto object-contain"
+              className="h-12 sm:h-14 w-auto object-contain"
             />
-            <div className="hidden sm:flex flex-col border-l border-[#CFC9BE] pl-3">
-              <span className="font-display text-lg lg:text-xl leading-none tracking-tight text-[#121820]">
+            <div className="hidden sm:flex flex-col border-l border-[#D6DCE3] pl-3">
+              <span className="font-reading font-bold text-xl lg:text-[1.45rem] leading-none tracking-tight">
                 <span className="text-[#D90416]">The</span>{' '}
                 <span className="text-[#0050A0]">ShED</span>{' '}
                 <span className="text-[#008830]">Forum</span>
               </span>
-              <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#525C68] mt-1">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4E5A68] mt-1.5">
                 Igniting Minds — Inspiring Futures
               </span>
             </div>
@@ -276,8 +269,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenHelpdesk }) => {
           >
             <div className="px-5 py-4 border-b border-[#CFC9BE] flex items-center justify-between">
               <Link to="/" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2.5">
-                <img src="/logo.png" alt="The ShED Forum" className="h-8 w-auto" />
-                <span className="font-display text-base text-[#121820]">The ShED Forum</span>
+                <img src="/logo.png" alt="The ShED Forum" className="h-10 w-auto" />
+                <span className="font-reading font-bold text-base">
+                  <span className="text-[#D90416]">The</span>{' '}
+                  <span className="text-[#0050A0]">ShED</span>{' '}
+                  <span className="text-[#008830]">Forum</span>
+                </span>
               </Link>
               <button
                 type="button"

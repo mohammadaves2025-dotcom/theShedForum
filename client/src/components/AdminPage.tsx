@@ -220,7 +220,7 @@ export const AdminPage: React.FC = () => {
       loadDashboardData();
       showToast('Welcome to ShED Forum Admin Portal');
     } else {
-      setLoginError(res.message || 'Invalid Password. Enter "admin" or "shed2026"');
+      setLoginError(res.message || 'Invalid password.');
     }
   };
 
@@ -452,7 +452,7 @@ export const AdminPage: React.FC = () => {
             <label className="block text-xs font-bold text-slate-700 mb-1">Admin Master Password</label>
             <input
               type="password"
-              placeholder="Enter password (demo: admin or shed2026)"
+              placeholder="Enter admin password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-[#0050A0] outline-none"
@@ -468,8 +468,8 @@ export const AdminPage: React.FC = () => {
           </button>
         </form>
 
-        <div className="text-center text-[11px] text-slate-400 bg-slate-50 p-3 rounded-xl border border-slate-200">
-          Demo Passwords: <code className="bg-white px-1.5 py-0.5 rounded font-bold text-slate-800 border border-slate-200">admin</code> or <code className="bg-white px-1.5 py-0.5 rounded font-bold text-slate-800 border border-slate-200">shed2026</code>
+        <div className="text-center text-[11px] text-[#4E5A68] bg-[#F4F6F9] p-3 rounded-[3px] border border-[#D6DCE3]">
+          Protected with signed session tokens. Configure <code className="bg-white px-1.5 py-0.5 rounded font-semibold text-[#121820] border border-[#D6DCE3]">ADMIN_PASSWORD</code> in server environment.
         </div>
       </div>
     );

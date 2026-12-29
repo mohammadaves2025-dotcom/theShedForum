@@ -591,8 +591,9 @@ export const UnitDetailPage: React.FC<UnitDetailPageProps> = ({ unitIdProp, onOp
     <div className="bg-white min-h-screen">
       {/* --- PRATHAM-STYLE TOP HERO BANNER --- */}
       <PageHeroBanner
-        image={images[0] || "/gallery/jmi-unit/jmi-group-centenary-gate-01.jpg"}
-        badgeText={`${unit.code} UNIT`}
+        image={images[0] || "/images/hero/hero-1.jpg"}
+        badgeText={`${unit.code} Unit`}
+        subtitle={unit.name}
         alt={unit.name}
       />
 
@@ -828,7 +829,7 @@ export const UnitDetailPage: React.FC<UnitDetailPageProps> = ({ unitIdProp, onOp
                 return (
                   <div
                     key={idx}
-                    className={`bg-white rounded-[4px] p-5 border border-slate-200/90 hover:border-blue-300 hover:shadow-lg transition-all duration-300 flex items-center gap-4 relative group ${styling.accentBorder}`}
+                    className={`bg-white rounded-[4px] p-5 border border-slate-200/90 hover:border-blue-300 hover:shadow-xs transition-all duration-300 flex items-center gap-4 relative group ${styling.accentBorder}`}
                   >
                     {/* Modern Avatar with Initials & Role Mini-Icon */}
                     <div className={`w-14 h-14 rounded-[4px] flex items-center justify-center font-serif-heading font-bold text-lg shadow-sm shrink-0 relative ${styling.avatar}`}>
@@ -964,7 +965,7 @@ export const UnitDetailPage: React.FC<UnitDetailPageProps> = ({ unitIdProp, onOp
                 />
                 {/* Hover overlay */}
                 <div className="absolute inset-0 bg-[#0050A0]/0 group-hover:bg-[#0050A0]/20 transition-colors duration-200 flex items-center justify-center">
-                  <div className="w-9 h-9 bg-white rounded-full flex items-center justify-center shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 scale-75 group-hover:scale-100">
+                  <div className="w-9 h-9 bg-white rounded-full flex items-center justify-center shadow-xs opacity-0 group-hover:opacity-100 transition-opacity duration-200 scale-75 group-hover:scale-100">
                     <Camera className="w-4 h-4 text-[#0050A0]" />
                   </div>
                 </div>

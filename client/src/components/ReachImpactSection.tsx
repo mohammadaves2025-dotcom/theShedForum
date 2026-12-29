@@ -39,18 +39,18 @@ export const ReachImpactSection: React.FC<{ title?: string; subtitle?: string }>
   ];
 
   return (
-    <section className="bg-[#F2EFE9] border-y border-[#CFC9BE]">
-      <div className="editorial-shell py-12 sm:py-16">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-[#CFC9BE]">
-          <h2 className="font-display text-3xl sm:text-4xl text-[#121820] tracking-tight">
+    <section className="bg-[#EBF2FA] border-y border-[#D6DCE3]">
+      <div className="editorial-shell py-14 sm:py-20">
+        <div className="text-center max-w-2xl mx-auto space-y-2 pb-10">
+          <h2 className="font-display text-3xl sm:text-5xl text-[#121820] tracking-tight">
             {title}
           </h2>
-          <p className="font-reading text-[15px] text-[#525C68] max-w-[46ch]">
+          <p className="font-reading text-[15px] sm:text-[16px] text-[#4E5A68]">
             {subtitle}
           </p>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#CFC9BE]">
+        <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#C9D6E6]">
           {metrics.map((metric, idx) => (
             <div
               key={metric.labelTop}

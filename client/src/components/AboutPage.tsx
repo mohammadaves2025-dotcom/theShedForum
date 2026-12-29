@@ -542,7 +542,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
                 return (
                   <div 
                     key={idx} 
-                    className="bg-white p-6 sm:p-7 rounded-[6px] border border-slate-200/90 hover:border-slate-300 shadow-2xs hover:shadow-lg transition-all space-y-4"
+                    className="bg-white p-6 sm:p-7 rounded-[6px] border border-slate-200/90 hover:border-slate-300 shadow-2xs hover:shadow-xs transition-all space-y-4"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="space-y-1">
@@ -703,7 +703,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
             </div>
             <button
               onClick={() => onOpenHelpdesk ? onOpenHelpdesk() : window.location.href = '/contact'}
-              className="bg-[#0050A0] hover:bg-[#003B78] text-white font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-lg transition-all flex items-center gap-2 whitespace-nowrap active:scale-98 cursor-pointer shrink-0"
+              className="bg-[#0050A0] hover:bg-[#003B78] text-white font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-xs transition-all flex items-center gap-2 whitespace-nowrap active:scale-98 cursor-pointer shrink-0"
             >
               <Sparkles className="w-4 h-4 text-black" />
               <span>Connect with Helpdesk</span>
@@ -853,7 +853,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0 w-full sm:w-auto">
               <button
                 onClick={() => onOpenHelpdesk ? onOpenHelpdesk() : window.location.href = '/contact'}
-                className="bg-[#0050A0] hover:bg-[#003B78] text-white font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 active:scale-98 cursor-pointer"
+                className="bg-[#0050A0] hover:bg-[#003B78] text-white font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 active:scale-98 cursor-pointer"
               >
                 <Sparkles className="w-4 h-4 text-black" />
                 <span>Support an Initiative</span>

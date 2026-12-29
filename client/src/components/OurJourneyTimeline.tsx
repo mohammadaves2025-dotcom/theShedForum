@@ -110,7 +110,7 @@ interface OurJourneyTimelineProps {
 
 export const OurJourneyTimeline: React.FC<OurJourneyTimelineProps> = ({ showHeaderTitle = true }) => {
   return (
-    <section className="bg-[#F9F8F5] border-t border-[#CFC9BE]">
+    <section className="bg-white border-t border-[#D6DCE3]">
       <div className="editorial-shell py-14 sm:py-20 space-y-10">
         {showHeaderTitle && (
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b-2 border-[#121820]">

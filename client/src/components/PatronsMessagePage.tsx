@@ -272,8 +272,9 @@ export const PatronsMessagePage: React.FC = () => {
     <div className="bg-white min-h-screen">
       {/* --- PRATHAM-STYLE TOP HERO BANNER --- */}
       <PageHeroBanner
-        image="/gallery/jmi-unit/jmi-seminar-indoor-01.jpg"
-        badgeText="PATRON'S VISION"
+        image="/images/story-header.jpg"
+        badgeText="Patron’s Vision"
+        subtitle="Guidance from academicians, judicial officers, legislators, and community leaders."
         alt="The ShED Forum Patron's Vision"
       />
 

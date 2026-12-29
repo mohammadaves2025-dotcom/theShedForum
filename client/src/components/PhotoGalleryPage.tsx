@@ -110,7 +110,7 @@ export const PhotoGalleryPage: React.FC = () => {
               onClick={() => { setSelectedUnit(tab.key); setLightboxIndex(null); }}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all duration-200 ${
                 selectedUnit === tab.key
-                  ? 'bg-[#0050A0] text-white shadow-lg shadow-blue-500/20 scale-105'
+                  ? 'bg-[#0050A0] text-white shadow-xs shadow-blue-500/20 scale-105'
                   : 'bg-white text-slate-700 border border-slate-200 hover:border-[#0050A0] hover:text-[#0050A0]'
               }`}
             >

@@ -205,8 +205,9 @@ export const CentrePage: React.FC<CentrePageProps> = ({ onOpenHelpdesk }) => {
       
       {/* --- PRATHAM-STYLE TOP HERO BANNER --- */}
       <PageHeroBanner
-        image="/gallery/jmi-unit/jmi-scg-session-indoor-01.jpg"
-        badgeText="SGC CENTRE"
+        image="/images/hero/hero-2.jpg"
+        badgeText="SGC Centre"
+        subtitle="100% free CUET & central university entrance coaching for rural youth."
         alt="SGC Centre - Shershahbadi Guidance & Coaching"
       />
 
@@ -410,7 +411,7 @@ export const CentrePage: React.FC<CentrePageProps> = ({ onOpenHelpdesk }) => {
             {modules.map((mod, idx) => (
               <div 
                 key={idx}
-                className="bg-white rounded-[6px] p-6 sm:p-7 border border-slate-200 shadow-xs hover:shadow-lg transition-all space-y-4 flex flex-col justify-between"
+                className="bg-white rounded-[6px] p-6 sm:p-7 border border-slate-200 shadow-xs hover:shadow-xs transition-all space-y-4 flex flex-col justify-between"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
@@ -511,7 +512,7 @@ export const CentrePage: React.FC<CentrePageProps> = ({ onOpenHelpdesk }) => {
             {targetUniversities.map((uni, idx) => (
               <div 
                 key={idx}
-                className="bg-white rounded-[6px] p-6 border border-slate-200 shadow-xs hover:shadow-lg transition-all space-y-3 flex flex-col justify-between"
+                className="bg-white rounded-[6px] p-6 border border-slate-200 shadow-xs hover:shadow-xs transition-all space-y-3 flex flex-col justify-between"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">

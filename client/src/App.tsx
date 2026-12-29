@@ -3,6 +3,7 @@ import { Routes, Route, useLocation } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { HelpdeskModal } from './components/HelpdeskModal';
+import { ShedRagWidget } from './components/ShedRagWidget';
 import { HomePage } from './components/HomePage';
 import { AboutPage } from './components/AboutPage';
 import { ShedCentrePage } from './components/ShedCentrePage';
@@ -64,11 +65,11 @@ export const App: React.FC = () => {
   const [helpdeskOpen, setHelpdeskOpen] = useState(false);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F9F8F5] text-[#121820] antialiased font-sans">
+    <div className="min-h-screen flex flex-col bg-white text-[#121820] antialiased font-sans">
       <ScrollToTop />
       <Navbar onOpenHelpdesk={() => setHelpdeskOpen(true)} />
 
-      <main className="flex-grow">
+      <main className="flex-grow pt-[69px] sm:pt-[77px]">
         <Routes>
           <Route path="/" element={<HomePage onOpenHelpdesk={() => setHelpdeskOpen(true)} />} />
           <Route path="/about" element={<AboutPage onOpenHelpdesk={() => setHelpdeskOpen(true)} />} />
@@ -117,6 +118,7 @@ export const App: React.FC = () => {
       <Footer />
 
       <HelpdeskModal isOpen={helpdeskOpen} onClose={() => setHelpdeskOpen(false)} />
+      <ShedRagWidget onOpenHelpdesk={() => setHelpdeskOpen(true)} />
     </div>
   );
 };

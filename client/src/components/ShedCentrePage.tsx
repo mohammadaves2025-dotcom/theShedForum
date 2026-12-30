@@ -87,7 +87,7 @@ export const ShedCentrePage: React.FC<ShedCentrePageProps> = ({ onOpenHelpdesk }
       
       {/* --- PRATHAM-STYLE TOP HERO BANNER --- */}
       <PageHeroBanner
-        image="/images/hero/hero-3.jpg"
+        image="/images/hero/edu-veranda.jpg"
         badgeText="ShED Centre"
         subtitle="Educational dialogue, policy advocacy, and mentorship across 7 universities."
         alt="ShED Centre - Shershahbadi Educational Dialogue Hub"

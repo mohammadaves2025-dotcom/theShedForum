@@ -160,7 +160,7 @@ export const Footer: React.FC = () => {
             </div>
 
             <div>
-              <h4 className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#008830] mb-4">
+              <h4 className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#006B26] mb-4">
                 Campus Units
               </h4>
               <ul className="space-y-2.5 text-[13.5px] text-[#3B4654]">
@@ -178,7 +178,7 @@ export const Footer: React.FC = () => {
                     <Link
                       to={u.to}
                       className={`hover:text-[#008830] hover:underline editorial-link transition-colors ${
-                        u.strong ? 'font-semibold text-[#008830]' : ''
+                        u.strong ? 'font-semibold text-[#006B26]' : ''
                       }`}
                     >
                       {u.label}

@@ -14,7 +14,7 @@ export const UnitsPage: React.FC = () => {
   return (
     <div className="bg-white min-h-screen">
       <PageHeroBanner
-        image="/images/hero/hero-3.jpg"
+        image="/images/hero/slide-3-campus.jpg"
         badgeText="University Units"
         subtitle="Seven active campus chapters guiding first-generation scholars from gate to graduation."
         alt="ShED Forum Campus Units"

@@ -110,7 +110,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenHelpdesk }) => {
               <span className="font-reading font-bold text-xl lg:text-[1.45rem] leading-none tracking-tight">
                 <span className="text-[#D90416]">The</span>{' '}
                 <span className="text-[#0050A0]">ShED</span>{' '}
-                <span className="text-[#008830]">Forum</span>
+                <span className="text-[#006B26]">Forum</span>
               </span>
               <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4E5A68] mt-1.5">
                 Igniting Minds — Inspiring Futures
@@ -227,7 +227,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenHelpdesk }) => {
           </div>
 
           {/* Right Actions */}
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             <button
               type="button"
               onClick={onOpenHelpdesk}
@@ -238,9 +238,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenHelpdesk }) => {
 
             <Link
               to="/donate"
-              className="inline-flex items-center px-4 py-2 text-[12px] font-semibold uppercase tracking-[0.06em] bg-[#D90416] hover:bg-[#B20312] text-white rounded-[2px] transition-colors"
+              className="inline-flex items-center px-3 sm:px-4 py-2 text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.05em] sm:tracking-[0.06em] bg-[#D90416] hover:bg-[#B20312] text-white rounded-[2px] transition-colors whitespace-nowrap"
             >
-              Support Us
+              <span className="sm:hidden">Donate</span>
+              <span className="hidden sm:inline">Support Us</span>
             </Link>
 
             <button
@@ -273,7 +274,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenHelpdesk }) => {
                 <span className="font-reading font-bold text-base">
                   <span className="text-[#D90416]">The</span>{' '}
                   <span className="text-[#0050A0]">ShED</span>{' '}
-                  <span className="text-[#008830]">Forum</span>
+                  <span className="text-[#006B26]">Forum</span>
                 </span>
               </Link>
               <button

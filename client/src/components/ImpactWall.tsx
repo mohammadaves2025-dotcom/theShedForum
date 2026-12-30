@@ -1,11 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams, Link, useNavigate } from 'react-router-dom';
-import { 
-  Quote, MapPin, Sparkles, 
-  Search, ChevronRight, UserCheck, 
-  GraduationCap, ArrowRight, 
-  Users
-} from 'lucide-react';
+import { Search, ChevronRight, ArrowRight } from 'lucide-react';
 import { PageHeroBanner } from './PageHeroBanner';
 
 export interface StudentStory {
@@ -376,314 +371,227 @@ export const ImpactWall: React.FC<{ onOpenHelpdesk?: () => void }> = ({ onOpenHe
 
   return (
     <div className="bg-white min-h-screen">
-      {/* --- PRATHAM-STYLE TOP HERO BANNER --- */}
       <PageHeroBanner
-        image="/images/hero/hero-4.jpg"
-        badgeText="STORIES OF IMPACT"
-        alt="ShED Forum Impact Stories"
+        image="/images/hero/slide-4-girls.jpg"
+        badgeText="Stories of Change"
+        subtitle="First-generation scholars from Seemanchal who entered central universities and stayed to guide the next cohort."
+        alt="ShED Forum Stories of Change"
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-12 sm:space-y-16">
-        
-        {/* Editorial Heading */}
-        <div className="space-y-3 max-w-3xl">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#0050A0] bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200">
-            Stories of Change • Voices of Empowerment
-          </span>
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif-heading font-semibold text-slate-900 tracking-tight leading-[1.15]">
-            From Rural Seemanchal to National Universities
-          </h1>
-          <p className="text-slate-600 text-sm sm:text-base lg:text-lg leading-relaxed font-normal">
-            Real human journeys of first-generation scholars who overcame regional challenges, cleared competitive entrances through free coaching, and are now guiding the next generation.
-          </p>
+      {/* Clean Impact Strip */}
+      <section className="bg-[#EBF2FA] border-b border-[#D6DCE3]">
+        <div className="editorial-shell py-10 grid grid-cols-2 lg:grid-cols-4 border-t lg:border-t-0 border-[#C9D6E6]">
+          {[
+            { number: '1,000+', label: 'University Scholars', color: 'text-[#0050A0]' },
+            { number: '38%', label: 'Women Enrolled', color: 'text-[#006B26]' },
+            { number: '12+', label: 'Home Districts', color: 'text-[#D90416]' },
+            { number: '100%', label: 'Free Guidance', color: 'text-[#121820]' }
+          ].map((stat, idx) => (
+            <div
+              key={stat.label}
+              className={`py-4 lg:py-2 ${
+                idx < 2 ? 'border-b border-[#C9D6E6] lg:border-b-0' : ''
+              } ${
+                idx % 2 === 0 ? 'pr-4 border-r border-[#C9D6E6] lg:border-r-0' : 'pl-4'
+              } ${idx < 3 ? 'lg:border-r lg:border-[#C9D6E6]' : ''} lg:px-6`}
+            >
+              <div className={`font-display text-3xl sm:text-4xl lg:text-5xl tabular-nums leading-none ${stat.color}`}>
+                {stat.number}
+              </div>
+              <div className="text-[11.5px] font-bold uppercase tracking-[0.07em] text-[#4E5A68] mt-1.5">
+                {stat.label}
+              </div>
+            </div>
+          ))}
         </div>
+      </section>
 
-      {/* ── IMPACT METRICS RIBBON (PRATHAM STYLE) ─────────────────────────── */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
-        {[
-          { number: '1,000+', label: 'University Scholars', sub: 'Across 7 Central Universities', color: 'text-[#0050A0]', bg: 'bg-blue-50/60 border-blue-100' },
-          { number: '38%', label: 'Women Enrollment', sub: 'Breaking Regional Barriers', color: 'text-[#008830]', bg: 'bg-emerald-50/60 border-emerald-100' },
-          { number: '12+', label: 'Districts Covered', sub: 'Bihar, Bengal & Jharkhand', color: 'text-[#D90416]', bg: 'bg-red-50/60 border-red-100' },
-          { number: '100%', label: 'Free Coaching & Help', sub: 'Zero Cost at Any Stage', color: 'text-[#00B0F8]', bg: 'bg-cyan-50/60 border-cyan-100' },
-        ].map((stat, i) => (
-          <div key={i} className={`p-4 sm:p-6 rounded-[4px] sm:rounded-[6px] border ${stat.bg} shadow-xs space-y-1 text-center bg-white transition-all hover:shadow-md`}>
-            <div className={`text-2xl sm:text-4xl lg:text-5xl font-serif-heading font-bold ${stat.color} tracking-tight`}>
-              {stat.number}
-            </div>
-            <div className="text-xs sm:text-sm font-bold text-slate-800 pt-0.5">{stat.label}</div>
-            <p className="text-[10px] sm:text-[11px] text-slate-500 font-medium">{stat.sub}</p>
-          </div>
-        ))}
-      </div>
-
-      {/* ── FEATURED SPOTLIGHT STORY (PRATHAM-INSPIRED SPLIT SHOWCASE) ───── */}
+      {/* Featured Story Spotlight (Pratham 50/50 Split — Zero Overlaid Pills) */}
       {featuredStory && !searchQuery && selectedCategory === 'All' && selectedUniversity === 'All' && (
-        <div className="bg-gradient-to-br from-slate-900 via-slate-900 to-[#0F172A] rounded-[6px] overflow-hidden shadow-sm border border-slate-700 text-white grid grid-cols-1 lg:grid-cols-12 items-stretch group">
-          
-          {/* Big Visual Photo */}
-          <Link 
-            to={`/student-stories/${featuredStory.id}`} 
-            className="lg:col-span-7 relative min-h-[260px] sm:min-h-[380px] lg:min-h-[420px] bg-slate-950 overflow-hidden cursor-pointer block"
-          >
-            <img 
-              src={featuredStory.image} 
-              alt={featuredStory.name}
-              className="w-full h-full object-cover object-top opacity-90 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700"
-              onError={(e) => {
-                const target = e.target as HTMLImageElement;
-                target.src = 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=80';
-              }}
-            />
-            {/* Visual gradient overlays */}
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />
-            
-            {/* Badges on photo */}
-            <div className="absolute top-4 left-4 flex flex-wrap gap-2">
-              <span className="bg-white/95 backdrop-blur-md text-slate-800 text-xs font-bold px-3 py-1.5 rounded-full shadow-md flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-[#D90416]" />
-                {featuredStory.nativeDistrict}
-              </span>
-              <span className="bg-[#0050A0] text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-md">
-                {featuredStory.highlightMetric}
-              </span>
-            </div>
+        <section className="py-14 sm:py-20 bg-[#F4F6F9] border-b border-[#D6DCE3]">
+          <div className="editorial-shell grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+            <Link
+              to={`/student-stories/${featuredStory.id}`}
+              className="lg:col-span-6 block overflow-hidden rounded-[6px] bg-[#E8ECF0] aspect-[4/3] group"
+            >
+              <img
+                src={featuredStory.image}
+                alt={featuredStory.name}
+                className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700 ease-out"
+                onError={(e) => {
+                  (e.target as HTMLImageElement).src = '/images/hero/edu-reading.jpg';
+                }}
+              />
+            </Link>
 
-            {/* Bottom photo credit */}
-            <div className="absolute bottom-4 left-4 right-4">
-              <p className="text-white text-2xl font-serif-heading font-bold drop-shadow-md">{featuredStory.name}</p>
-              <p className="text-blue-200 text-sm font-semibold">{featuredStory.degree} • {featuredStory.university}</p>
-            </div>
-          </Link>
+            <div className="lg:col-span-6 space-y-5">
+              <h2 className="font-display text-3xl sm:text-4xl text-[#121820] leading-[1.15]">
+                {featuredStory.name}
+              </h2>
 
-          {/* Story Narrative Column */}
-          <div className="lg:col-span-5 p-6 sm:p-10 flex flex-col justify-between space-y-6 bg-slate-900/90">
-            <div className="space-y-4">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#DCE9F7] bg-[#0050A0]/10 px-3.5 py-1 rounded-full border border-[#BFD4EC]/20">
-                <Sparkles className="w-3.5 h-3.5 text-[#DCE9F7]" />
-                Featured Story of Change
+              <div className="text-[13px] font-semibold text-[#006B26]">
+                {featuredStory.degree} • {featuredStory.university} • {featuredStory.nativeDistrict}
               </div>
 
-              <blockquote className="text-base sm:text-lg font-serif italic text-slate-200 leading-relaxed border-l-3 border-[#0050A0] pl-4 py-1">
-                "{featuredStory.quote}"
+              <blockquote className="font-reading italic text-[17px] sm:text-[19px] leading-[1.6] text-[#121820]">
+                “{featuredStory.quote}”
               </blockquote>
 
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
+              <p className="font-reading text-[15px] leading-[1.7] text-[#4E5A68] max-w-[56ch]">
                 {featuredStory.editorialSubtitle}
               </p>
 
-              {/* Mentorship Tag */}
-              <div className="p-3.5 rounded-[4px] bg-white/5 border border-white/10 space-y-1">
-                <span className="text-xs font-bold text-[#DCE9F7] flex items-center gap-1.5">
-                  <UserCheck className="w-3.5 h-3.5 text-[#DCE9F7]" />
-                  Pay-It-Forward Impact:
-                </span>
-                <p className="text-xs text-slate-300 font-normal">
-                  {featuredStory.mentorContribution}
-                </p>
+              <div className="pt-2">
+                <Link
+                  to={`/student-stories/${featuredStory.id}`}
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#0050A0] hover:bg-[#003B78] text-white text-[12px] font-bold uppercase tracking-[0.06em] rounded-[3px] transition-colors"
+                >
+                  Read Full Story <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Filter Bar & Clean Photo Grid */}
+      <section className="py-14 sm:py-20">
+        <div className="editorial-shell space-y-10">
+          {/* Flat Hairline Filter Controls */}
+          <div className="space-y-4 pb-6 border-b border-[#D6DCE3]">
+            <div className="flex flex-col lg:flex-row gap-4 lg:items-center justify-between">
+              <div className="flex gap-5 overflow-x-auto no-scrollbar pb-1">
+                {categoryTabs.map((tab) => (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    onClick={() => setSelectedCategory(tab.key)}
+                    className={`relative pb-2 text-[12.5px] font-bold uppercase tracking-[0.06em] whitespace-nowrap transition-colors cursor-pointer ${
+                      selectedCategory === tab.key
+                        ? 'text-[#0050A0] after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-[#0050A0]'
+                        : 'text-[#4E5A68] hover:text-[#121820]'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-2.5">
+                <select
+                  value={selectedUniversity}
+                  onChange={(e) => setSelectedUniversity(e.target.value)}
+                  className="px-3.5 py-2 bg-white border border-[#C5CED8] rounded-[3px] text-[13px] text-[#121820] outline-none focus:border-[#0050A0]"
+                >
+                  {universities.map((u) => (
+                    <option key={u} value={u}>
+                      {u === 'All' ? 'All Universities (7)' : u}
+                    </option>
+                  ))}
+                </select>
+
+                <div className="relative w-full sm:w-60">
+                  <Search className="w-4 h-4 text-[#6B7785] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    placeholder="Search scholars or districts..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="w-full pl-9 pr-3 py-2 bg-white border border-[#C5CED8] rounded-[3px] text-[13px] text-[#121820] placeholder:text-[#5A6572] outline-none focus:border-[#0050A0]"
+                  />
+                </div>
               </div>
             </div>
 
-            <div className="pt-2 flex items-center justify-between border-t border-slate-800">
-              <span className="text-xs text-slate-400 font-medium">{featuredStory.batch} Alumni</span>
-              <Link
-                to={`/student-stories/${featuredStory.id}`}
-                className="bg-[#0050A0] hover:bg-[#003B78] text-white px-5 py-2.5 rounded-xl font-semibold text-xs transition-all flex items-center gap-2 shadow-sm active:scale-95"
-              >
-                <span>Read Full Journey</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+            <div className="flex items-center justify-between text-[12px] text-[#4E5A68]">
+              <span>
+                Showing <strong className="text-[#121820] tabular-nums">{filteredStories.length}</strong>{' '}
+                {filteredStories.length === 1 ? 'story' : 'stories'}
+              </span>
+              {(selectedCategory !== 'All' || selectedUniversity !== 'All' || searchQuery !== '') && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedCategory('All');
+                    setSelectedUniversity('All');
+                    setSearchQuery('');
+                  }}
+                  className="font-semibold text-[#0050A0] hover:underline cursor-pointer"
+                >
+                  Reset filters
+                </button>
+              )}
             </div>
           </div>
 
-        </div>
-      )}
-
-      {/* ── FILTER & SEARCH BAR ───────────────────────────────────────────── */}
-      <div className="bg-slate-50 rounded-[6px] p-6 border border-slate-200/90 space-y-4 shadow-xs">
-        <div className="flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between">
-          
-          {/* Category Tabs */}
-          <div className="flex flex-wrap gap-1.5">
-            {categoryTabs.map(tab => (
-              <button
-                key={tab.key}
-                onClick={() => setSelectedCategory(tab.key)}
-                className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
-                  selectedCategory === tab.key 
-                    ? 'bg-[#0050A0] text-white shadow-sm' 
-                    : 'bg-white text-slate-700 border border-slate-200 hover:border-[#0050A0] hover:text-[#0050A0]'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-
-          {/* Search Box & University Filter */}
-          <div className="flex flex-col sm:flex-row gap-2.5 items-center">
-            
-            <select 
-              value={selectedUniversity}
-              onChange={(e) => setSelectedUniversity(e.target.value)}
-              className="w-full sm:w-auto px-3.5 py-2 rounded-xl border border-slate-300 text-xs bg-white font-semibold outline-none text-slate-800 focus:ring-2 focus:ring-[#0050A0]"
-            >
-              {universities.map(u => (
-                <option key={u} value={u}>{u === 'All' ? 'All Universities (7 Units)' : u}</option>
-              ))}
-            </select>
-
-            <div className="relative w-full sm:w-64">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input 
-                type="text" 
-                placeholder="Search scholars, districts..." 
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-[#0050A0] outline-none font-medium text-slate-800"
-              />
+          {/* Photo-Forward 3-Column Grid (Zero Overlaid Text on Photos) */}
+          {filteredStories.length === 0 ? (
+            <div className="py-16 text-center space-y-2">
+              <h3 className="font-display text-2xl text-[#121820]">No matching stories found</h3>
+              <p className="font-reading text-[15px] text-[#4E5A68]">
+                Try changing the category, university filter, or search term.
+              </p>
             </div>
-
-          </div>
-
-        </div>
-
-        <div className="flex justify-between items-center text-xs text-slate-500 pt-1 border-t border-slate-200/70">
-          <span>Showing <strong>{filteredStories.length}</strong> inspiring scholar journeys</span>
-          {(selectedCategory !== 'All' || selectedUniversity !== 'All' || searchQuery !== '') && (
-            <button
-              onClick={() => {
-                setSelectedCategory('All');
-                setSelectedUniversity('All');
-                setSearchQuery('');
-              }}
-              className="text-[#0050A0] font-semibold hover:underline"
-            >
-              Reset All Filters
-            </button>
-          )}
-        </div>
-      </div>
-
-      {/* ── VISUAL STORIES GRID (PRATHAM LARGE-PHOTO FORMAT) ─────────────── */}
-      {filteredStories.length === 0 ? (
-        <div className="py-20 text-center space-y-3 bg-white rounded-[6px] border border-slate-200">
-          <GraduationCap className="w-12 h-12 text-slate-300 mx-auto" />
-          <h3 className="text-base font-semibold text-slate-700">No stories found matching your filter</h3>
-          <p className="text-xs text-slate-500">Try adjusting your category, university, or search keyword.</p>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {filteredStories.map((story) => (
-            <Link 
-              key={story.id}
-              to={`/student-stories/${story.id}`}
-              className="group bg-white rounded-[4px] border border-[#CFC9BE] hover:border-[#0050A0] transition-colors overflow-hidden flex flex-col justify-between cursor-pointer"
-            >
-              <div>
-                {/* ── Large Visual Photo Header ── */}
-                <div className="relative overflow-hidden aspect-[16/10] bg-slate-100">
-                  <img 
-                    src={story.image} 
-                    alt={story.name} 
-                    className="w-full h-full object-cover object-top group-hover:scale-106 transition-transform duration-700"
-                    onError={(e) => {
-                      const target = e.target as HTMLImageElement;
-                      target.src = 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80';
-                    }}
-                  />
-                  {/* Subtle dark gradient overlay */}
-                  <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent" />
-
-                  {/* Top-left: Location Pill */}
-                  <div className="absolute top-3 left-3 flex items-center gap-1 bg-white/95 backdrop-blur-sm text-slate-800 text-[10.5px] font-bold px-2.5 py-1 rounded-full shadow-sm">
-                    <MapPin className="w-3 h-3 text-[#D90416]" />
-                    <span>{story.nativeDistrict}</span>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+              {filteredStories.map((story) => (
+                <Link
+                  key={story.id}
+                  to={`/student-stories/${story.id}`}
+                  className="group flex flex-col gap-4"
+                >
+                  <div className="overflow-hidden rounded-[6px] bg-[#E8ECF0] aspect-[4/3]">
+                    <img
+                      src={story.image}
+                      alt={story.name}
+                      className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).src = '/images/hero/slide-3-campus.jpg';
+                      }}
+                    />
                   </div>
 
-                  {/* Top-right: Category Pill */}
-                  <div className="absolute top-3 right-3 text-[10px] font-bold text-white bg-slate-900/80 backdrop-blur-sm px-2.5 py-1 rounded-full border border-white/20">
-                    {story.category === 'Research' ? 'Ph.D. Scholar' : story.category}
-                  </div>
-
-                  {/* Bottom Text Over Photo */}
-                  <div className="absolute bottom-3 left-3 right-3">
-                    <span className="inline-block text-[9.5px] font-bold text-[#008830] bg-white/95 px-2.5 py-0.5 rounded-full border border-emerald-200 mb-1">
-                      {story.tag}
-                    </span>
-                    <h3 className="text-white font-serif-heading font-bold text-lg leading-tight drop-shadow-md group-hover:text-[#DCE9F7] transition-colors">
+                  <div className="space-y-2">
+                    <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#008830]">
+                      {story.nativeDistrict} • {story.university.split('(')[0].trim()}
+                    </div>
+                    <h3 className="font-display text-2xl text-[#121820] group-hover:text-[#0050A0] transition-colors leading-snug">
                       {story.name}
                     </h3>
-                    <p className="text-blue-100 text-[11px] font-semibold mt-0.5 truncate">
-                      {story.degree} • {story.university.split('(')[0]}
+                    <p className="font-reading text-[14.5px] leading-[1.6] text-[#4E5A68] line-clamp-3">
+                      “{story.quote}”
                     </p>
+                    <div className="pt-1 inline-flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0050A0] group-hover:underline">
+                      Read Story <ChevronRight className="w-3.5 h-3.5" />
+                    </div>
                   </div>
-                </div>
-
-                {/* ── Card Content Body ── */}
-                <div className="p-5 space-y-3.5">
-                  {/* Pratham-Style Story Headline & Excerpt */}
-                  <h4 className="text-sm font-bold text-slate-900 leading-snug group-hover:text-[#0050A0] transition-colors line-clamp-2">
-                    {story.editorialTitle}
-                  </h4>
-
-                  {/* Large Pull Quote */}
-                  <blockquote className="text-xs text-slate-700 italic leading-relaxed font-serif bg-slate-50 p-3.5 rounded-[4px] border border-slate-200/70 relative">
-                    <Quote className="w-4 h-4 text-slate-300 absolute top-2 right-2 pointer-events-none" />
-                    "{story.quote}"
-                  </blockquote>
-
-                  {/* Mentorship Impact Box */}
-                  <div className="text-[11px] text-slate-600 space-y-1 bg-[#EBF2FA]/60 p-3 rounded-xl border border-[#BFD4EC]/60">
-                    <span className="font-bold text-[#0050A0] flex items-center gap-1.5">
-                      <UserCheck className="w-3.5 h-3.5 text-[#0050A0]" />
-                      Pay-It-Forward Impact:
-                    </span>
-                    <p className="text-[11px] text-slate-700 leading-snug line-clamp-2">
-                      {story.mentorContribution}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* ── Card Footer ── */}
-              <div className="px-5 pb-5 pt-2 border-t border-slate-100 flex justify-between items-center text-xs">
-                <span className="text-[11px] font-semibold text-slate-400">{story.batch}</span>
-                <span className="font-bold text-[#0050A0] flex items-center gap-1 group-hover:translate-x-0.5 transition-transform group-hover:underline">
-                  <span>Read Full Journey</span>
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </span>
-              </div>
-
-            </Link>
-          ))}
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
-      )}
+      </section>
 
-      {/* ── BOTTOM CALLOUT: JOIN THE MENTOR NETWORK ──────────────────────── */}
-      <div className="bg-gradient-to-r from-slate-900 to-slate-800 rounded-[6px] p-8 sm:p-12 text-white border border-slate-700 flex flex-col md:flex-row items-center justify-between gap-8 shadow-sm">
-        <div className="space-y-2 max-w-xl text-center md:text-left">
-          <span className="text-xs font-bold uppercase tracking-wider text-emerald-300 bg-white/10 px-3 py-1 rounded-full border border-white/20 inline-flex items-center gap-1.5">
-            <Users className="w-3.5 h-3.5 text-emerald-300" />
-            Alumni &amp; Scholar Network
-          </span>
-          <h3 className="text-2xl sm:text-3xl font-serif-heading font-bold text-white">
-            Are You a ShED Alumnus or Current Scholar?
-          </h3>
-          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
-            Share your university journey to inspire future students from Seemanchal or volunteer as an entrance coaching mentor for CUET 2026.
-          </p>
+      {/* Closing Mentor CTA */}
+      <section className="bg-[#0050A0] text-white">
+        <div className="editorial-shell py-14 sm:py-16 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+          <div className="space-y-2 max-w-xl">
+            <h2 className="font-display text-3xl sm:text-4xl text-white">
+              Are you a ShED alumnus or scholar?
+            </h2>
+            <p className="font-reading text-[16px] text-[#DCE9F7] leading-relaxed">
+              Share your journey to inspire the next cohort from Seemanchal, or volunteer as a mentor for CUET preparation.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={onOpenHelpdesk}
+            className="px-6 py-3 bg-white text-[#0050A0] hover:bg-[#F4F6F9] text-[12px] font-bold uppercase tracking-[0.06em] rounded-[3px] transition-colors shrink-0 cursor-pointer"
+          >
+            Join Mentor Network
+          </button>
         </div>
-
-        <button
-          onClick={onOpenHelpdesk}
-          className="bg-[#0050A0] hover:bg-[#003B78] text-white font-bold px-8 py-4 rounded-xl shadow-xs transition-all text-xs shrink-0 flex items-center gap-2 active:scale-95"
-        >
-          <Sparkles className="w-4 h-4 text-[#DCE9F7]" />
-          <span>Join Mentor Network</span>
-        </button>
-      </div>
-
-      </div>
+      </section>
     </div>
   );
 };

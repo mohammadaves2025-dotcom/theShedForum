@@ -6,7 +6,8 @@ import { impactStoriesData } from './ImpactWall';
 import { ReachImpactSection } from './ReachImpactSection';
 import { HeroSlider } from './HeroSlider';
 import { AboutUsVideoSection } from './AboutUsVideoSection';
-import { OurJourneyTimeline } from './OurJourneyTimeline';
+import { MobileSnapStrip } from './MobileSnapStrip';
+import { IndiaReachMap } from './IndiaReachMap';
 
 interface HomePageProps {
   onOpenHelpdesk: () => void;
@@ -18,8 +19,8 @@ const PRATHAM_PROGRAMS = [
     subtitle: 'SGC Centre',
     description:
       'Structured classroom and online preparation for rural Class 12 graduates aspiring to enter India’s central universities. Daily mentoring, printed study modules, and NTA-pattern mock tests — 100% free.',
-    image: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1600&q=85',
-    fallback: '/images/hero/hero-2.jpg',
+    image: '/images/hero/edu-workshop.jpg',
+    fallback: '/images/hero/slide-1-classroom.jpg',
     href: '/sgc-centre',
     linkLabel: 'Explore SGC Coaching',
     accent: 'text-[#0050A0]'
@@ -29,7 +30,7 @@ const PRATHAM_PROGRAMS = [
     subtitle: 'Pan-India Network',
     description:
       'Active student chapters at MANUU, JMI, AMU, JNU, DU, HCU, and Patna University run seasonal admission helpdesks, verify hostel options, and pair every fresher with a senior mentor.',
-    image: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1600&q=85',
+    image: '/images/hero/slide-3-campus.jpg',
     fallback: '/gallery/jmi-unit/jmi-group-centenary-gate-01.jpg',
     href: '/units',
     linkLabel: 'Visit All 7 Units',
@@ -40,8 +41,8 @@ const PRATHAM_PROGRAMS = [
     subtitle: '12+ Districts',
     description:
       'Founded on International Women’s Day in 2018, our volunteers visit remote households across Seemanchal to counsel parents, share scholarship schedules, and champion higher education for daughters.',
-    image: 'https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=1600&q=85',
-    fallback: '/images/hero/hero-4.jpg',
+    image: '/images/hero/slide-4-girls.jpg',
+    fallback: '/images/hero/edu-reading.jpg',
     href: '/projects',
     linkLabel: 'See All 8 Initiatives',
     accent: 'text-[#D90416]'
@@ -51,7 +52,7 @@ const PRATHAM_PROGRAMS = [
     subtitle: '1,000+ Alumni',
     description:
       'From six-month spoken English bootcamps to emergency student micro-grants and civil services / corporate career guidance, alumni stay connected to lift every incoming batch.',
-    image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=85',
+    image: '/images/hero/edu-reading.jpg',
     fallback: '/gallery/jmi-unit/jmi-career-pathways-event-03.jpg',
     href: '/centre',
     linkLabel: 'Visit ShED Centre',
@@ -60,15 +61,13 @@ const PRATHAM_PROGRAMS = [
 ];
 
 export const HomePage: React.FC<HomePageProps> = ({ onOpenHelpdesk }) => {
-  const [units, setUnits] = useState<any[]>([]);
-  const [patrons, setPatrons] = useState<any[]>([]);
   const [events, setEvents] = useState<any[]>([]);
+  const [patrons, setPatrons] = useState<any[]>([]);
   const [ticker, setTicker] = useState<any>(null);
 
   useEffect(() => {
-    ApiService.getUnits().then(setUnits);
-    ApiService.getPatrons().then(setPatrons);
     ApiService.getEvents().then(setEvents);
+    ApiService.getPatrons().then(setPatrons);
     ApiService.getTicker().then((t) => {
       if (t) setTicker(t);
     });
@@ -156,7 +155,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenHelpdesk }) => {
             </p>
           </div>
 
-          <div className="space-y-16 sm:space-y-24">
+          {/* Desktop: Alternating 50/50 Photo Splits (Unchanged) */}
+          <div className="hidden md:block space-y-20 lg:space-y-24">
             {PRATHAM_PROGRAMS.map((program, idx) => {
               const imageFirst = idx % 2 === 0;
               return (
@@ -178,12 +178,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenHelpdesk }) => {
                   </div>
 
                   <div className={`lg:col-span-6 space-y-4 ${imageFirst ? 'lg:order-2' : 'lg:order-1'}`}>
-                    <div className={`text-[12px] font-bold uppercase tracking-[0.08em] ${program.accent}`}>
-                      {program.subtitle}
-                    </div>
                     <h3 className="font-display text-2xl sm:text-4xl text-[#121820] leading-[1.15]">
                       {program.title}
                     </h3>
+                    <p className={`text-[13.5px] font-semibold ${program.accent === 'text-[#008830]' ? 'text-[#006B26]' : program.accent}`}>
+                      {program.subtitle}
+                    </p>
                     <p className="font-reading text-[16px] leading-[1.7] text-[#4E5A68] max-w-[56ch]">
                       {program.description}
                     </p>
@@ -200,15 +200,58 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenHelpdesk }) => {
               );
             })}
           </div>
+
+          {/* Mobile: Pratham-Style Peeking Swipe Strip */}
+          <div className="md:hidden">
+            <MobileSnapStrip ariaLabel="Our Programs" itemClassName="w-[84vw] max-w-[330px]">
+              {PRATHAM_PROGRAMS.map((program) => (
+                <article key={program.title} className="space-y-3">
+                  <Link
+                    to={program.href}
+                    className="block overflow-hidden rounded-[6px] bg-[#E8ECF0] aspect-[16/10]"
+                  >
+                    <img
+                      src={program.image}
+                      alt={program.title}
+                      className="w-full h-full object-cover"
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).src = program.fallback;
+                      }}
+                    />
+                  </Link>
+                  <div className="space-y-1.5">
+                    <h3 className="font-display text-xl text-[#121820] leading-snug">
+                      {program.title}
+                    </h3>
+                    <p className={`text-[12.5px] font-semibold ${program.accent === 'text-[#008830]' ? 'text-[#006B26]' : program.accent}`}>
+                      {program.subtitle}
+                    </p>
+                    <p className="font-reading text-[14px] leading-[1.55] text-[#4E5A68] line-clamp-3">
+                      {program.description}
+                    </p>
+                    <Link
+                      to={program.href}
+                      className="inline-flex items-center gap-1.5 pt-1 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0050A0]"
+                    >
+                      {program.linkLabel} <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </MobileSnapStrip>
+          </div>
         </div>
       </section>
 
       {/* 6. REACH 2025–26 — Full-Width Numeric Band */}
       <ReachImpactSection title="Reach 2025–26" />
 
-      {/* 7. STORIES OF CHANGE — Photo-Forward Portrait Grid */}
-      <section className="py-16 sm:py-24 bg-white">
-        <div className="editorial-shell space-y-12">
+      {/* 7. INTERACTIVE INDIA REACH MAP (Seemanchal -> 7 Campuses) */}
+      <IndiaReachMap />
+
+      {/* 8. STORIES OF CHANGE — Top 3 Scholars */}
+      <section className="py-16 sm:py-22 bg-[#F4F6F9] border-t border-[#D6DCE3]">
+        <div className="editorial-shell space-y-10 sm:space-y-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
               <h2 className="font-display text-3xl sm:text-5xl text-[#121820]">
@@ -226,8 +269,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenHelpdesk }) => {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {impactStoriesData.slice(0, 6).map((story) => (
+          {/* Desktop: Clean 3-Column Portrait Grid */}
+          <div className="hidden md:grid grid-cols-3 gap-8">
+            {impactStoriesData.slice(0, 3).map((story) => (
               <Link
                 key={story.id}
                 to={`/student-stories/${story.id}`}
@@ -239,17 +283,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenHelpdesk }) => {
                     alt={story.name}
                     className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500 ease-out"
                     onError={(e) => {
-                      (e.target as HTMLImageElement).src = '/images/hero/hero-3.jpg';
+                      (e.target as HTMLImageElement).src = '/images/hero/slide-3-campus.jpg';
                     }}
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#008830]">
-                    {story.nativeDistrict} • {story.university}
-                  </div>
                   <h3 className="font-display text-2xl text-[#121820] group-hover:text-[#0050A0] transition-colors">
                     {story.name}
                   </h3>
+                  <div className="text-[12.5px] font-semibold text-[#006B26]">
+                    {story.nativeDistrict} • {story.university}
+                  </div>
                   <p className="font-reading text-[14px] leading-relaxed text-[#4E5A68] line-clamp-2">
                     {story.quote}
                   </p>
@@ -257,66 +301,44 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenHelpdesk }) => {
               </Link>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* 8. CAMPUS GALLERY STRIP — Photo Mosaic showcasing authentic photography */}
-      <section className="py-16 sm:py-20 bg-[#F4F6F9] border-y border-[#D6DCE3]">
-        <div className="editorial-shell space-y-10">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="space-y-2">
-              <h2 className="font-display text-3xl sm:text-4xl text-[#121820]">
-                From the Ground &amp; Campuses
-              </h2>
-              <p className="font-reading text-[15px] text-[#4E5A68]">
-                Moments from circle meetings, career workshops, and student receptions across India.
-              </p>
-            </div>
-            <Link
-              to="/photo-gallery"
-              className="shrink-0 inline-flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0050A0] hover:underline editorial-link"
-            >
-              Open Full Gallery <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
-            <Link
-              to="/photo-gallery"
-              className="md:col-span-6 overflow-hidden rounded-[6px] bg-[#E8ECF0] aspect-[16/10] group"
-            >
-              <img
-                src="/images/timeline-bg.jpg"
-                alt="ShED Forum campus gathering and classroom session"
-                className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-out"
-              />
-            </Link>
-            <div className="md:col-span-6 grid grid-cols-2 gap-4">
-              {[
-                { src: '/gallery/manuu-unit/manuu-group-night-01.jpg', alt: 'MANUU Hyderabad unit gathering' },
-                { src: '/images/hero/hero-3.jpg', alt: 'University campus education outreach' },
-                { src: '/images/hero/hero-2.jpg', alt: 'CUET coaching and study circle' },
-                { src: '/images/hero/hero-4.jpg', alt: 'Women and scholars community dialogue' }
-              ].map((photo) => (
+          {/* Mobile: Pratham-Style Peeking Stories Slider */}
+          <div className="md:hidden">
+            <MobileSnapStrip ariaLabel="Stories of Change" itemClassName="w-[80vw] max-w-[300px]">
+              {impactStoriesData.slice(0, 3).map((story) => (
                 <Link
-                  key={photo.src}
-                  to="/photo-gallery"
-                  className="overflow-hidden rounded-[6px] bg-[#E8ECF0] aspect-[4/3] group"
+                  key={story.id}
+                  to={`/student-stories/${story.id}`}
+                  className="block space-y-3"
                 >
-                  <img
-                    src={photo.src}
-                    alt={photo.alt}
-                    className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500 ease-out"
-                  />
+                  <div className="overflow-hidden rounded-[6px] bg-[#E8ECF0] aspect-[4/3]">
+                    <img
+                      src={story.image}
+                      alt={story.name}
+                      className="w-full h-full object-cover object-top"
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).src = '/images/hero/slide-3-campus.jpg';
+                      }}
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <h3 className="font-display text-xl text-[#121820]">{story.name}</h3>
+                    <div className="text-[12px] font-semibold text-[#006B26] truncate">
+                      {story.nativeDistrict} • {story.university}
+                    </div>
+                    <p className="font-reading text-[13.5px] leading-relaxed text-[#4E5A68] line-clamp-2">
+                      {story.quote}
+                    </p>
+                  </div>
                 </Link>
               ))}
-            </div>
+            </MobileSnapStrip>
           </div>
         </div>
       </section>
 
-      {/* 9. MEDIA & PUBLICATIONS — Photo-Backed News & Events */}
-      <section className="py-16 sm:py-24 bg-white">
+      {/* 9. MEDIA & PUBLICATIONS — 3 Featured Dispatches */}
+      <section className="py-16 sm:py-22 bg-white border-t border-[#D6DCE3]">
         <div className="editorial-shell space-y-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-2">
@@ -335,7 +357,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenHelpdesk }) => {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {/* Desktop: 3-Column Media Grid (Unchanged) */}
+          <div className="hidden md:grid grid-cols-3 gap-8">
             {(events.length > 0
               ? events.slice(0, 3)
               : [
@@ -390,73 +413,72 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenHelpdesk }) => {
               </Link>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* 10. OUR 7 UNIVERSITY UNITS (Compact Photo Grid) */}
-      {units.length > 0 && (
-        <section className="py-16 sm:py-20 bg-[#F4F6F9] border-t border-[#D6DCE3]">
-          <div className="editorial-shell space-y-10">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <div className="space-y-2">
-                <h2 className="font-display text-3xl sm:text-4xl text-[#121820]">
-                  Our 7 University Units
-                </h2>
-                <p className="font-reading text-[15px] text-[#4E5A68]">
-                  Active student chapters across Delhi, Aligarh, Hyderabad, and Patna.
-                </p>
-              </div>
-              <Link
-                to="/units"
-                className="shrink-0 inline-flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0050A0] hover:underline editorial-link"
-              >
-                Explore All Units <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {units.map((unit) => (
-                <Link
-                  key={unit.id}
-                  to={`/${unit.id}`}
-                  className="group bg-white rounded-[6px] border border-[#D6DCE3] overflow-hidden hover:border-[#0050A0] transition-colors"
-                >
-                  <div className="overflow-hidden aspect-[16/10] bg-[#E8ECF0]">
+          {/* Mobile: Peeking Media & Events Slider */}
+          <div className="md:hidden">
+            <MobileSnapStrip ariaLabel="Media and Publications" itemClassName="w-[82vw] max-w-[310px]">
+              {(events.length > 0
+                ? events.slice(0, 3)
+                : [
+                    {
+                      id: 'ev-1',
+                      category: 'Coaching',
+                      date: '2026',
+                      title: 'Free CUET UG/PG 2026 Preparation Batch Open',
+                      summary: 'Registrations open across all 7 central university units with daily mentoring and mock tests.'
+                    },
+                    {
+                      id: 'ev-2',
+                      category: 'Campus Helpdesk',
+                      date: '2026',
+                      title: 'Reception & Admission Desks at 7 Campuses',
+                      summary: 'On-ground guidance for forms, document verification, and safe hostel navigation.'
+                    },
+                    {
+                      id: 'ev-3',
+                      category: 'Publication',
+                      date: '2026',
+                      title: 'The ShED Forum Annual Booklet & Impact Report',
+                      summary: 'Download the complete overview of units, scholar outcomes, and upcoming initiatives.'
+                    }
+                  ]
+              ).map((ev: any, idx: number) => (
+                <Link key={ev.id || ev._id} to="/news-and-events" className="block space-y-3">
+                  <div className="overflow-hidden rounded-[6px] bg-[#E8ECF0] aspect-[16/10]">
                     <img
-                      src={unit.image}
-                      alt={unit.name}
-                      className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500 ease-out"
+                      src={ev.image || publicationPhotos[idx % publicationPhotos.length]}
+                      alt={ev.title}
+                      className="w-full h-full object-cover"
                     />
                   </div>
-                  <div className="p-4 space-y-1">
-                    <div className="text-[11px] font-bold uppercase tracking-[0.07em] text-[#008830]">
-                      Est. {unit.established} • {unit.studentsCount}+ scholars
+                  <div className="space-y-1">
+                    <div className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#0050A0]">
+                      {ev.category || 'Update'} {ev.date ? `• ${ev.date}` : ''}
                     </div>
-                    <h3 className="font-display text-lg text-[#121820] group-hover:text-[#0050A0] transition-colors leading-snug">
-                      {unit.name}
-                    </h3>
-                    <p className="text-[12px] text-[#4E5A68]">{unit.location}</p>
+                    <h3 className="font-display text-lg text-[#121820] leading-snug">{ev.title}</h3>
+                    {ev.summary && (
+                      <p className="font-reading text-[13.5px] text-[#4E5A68] line-clamp-2">
+                        {ev.summary}
+                      </p>
+                    )}
                   </div>
                 </Link>
               ))}
-            </div>
+            </MobileSnapStrip>
           </div>
-        </section>
-      )}
+        </div>
+      </section>
 
-      {/* 11. OUR JOURNEY */}
-      <OurJourneyTimeline />
-
-      {/* 12. PATRONS & ADVISORY BOARD */}
+      {/* 10. PATRONS & GUIDANCE BOARD */}
       {patrons.length > 0 && (
-        <section className="py-16 sm:py-24 bg-white border-t border-[#D6DCE3]">
-          <div className="editorial-shell space-y-12">
+        <section className="py-16 sm:py-22 bg-[#F4F6F9] border-t border-[#D6DCE3]">
+          <div className="editorial-shell space-y-10 sm:space-y-12">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div className="space-y-2">
-                <h2 className="font-display text-3xl sm:text-4xl text-[#121820]">
+                <h2 className="font-display text-3xl sm:text-5xl text-[#121820]">
                   Patrons &amp; Guidance Board
                 </h2>
-                <p className="font-reading text-[15px] text-[#4E5A68]">
+                <p className="font-reading text-[15.5px] text-[#4E5A68]">
                   Academicians, judicial officers, legislators, and community leaders supporting the mission.
                 </p>
               </div>
@@ -468,7 +490,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenHelpdesk }) => {
               </Link>
             </div>
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+            {/* Desktop: 4-Column Portrait Grid */}
+            <div className="hidden md:grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
               {patrons.slice(0, 8).map((patron) => (
                 <Link
                   key={patron.id}
@@ -481,8 +504,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenHelpdesk }) => {
                       alt={patron.name}
                       className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500 ease-out"
                       onError={(e) => {
-                        (e.target as HTMLImageElement).src =
-                          'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80';
+                        (e.target as HTMLImageElement).src = '/images/hero/slide-1-classroom.jpg';
                       }}
                     />
                   </div>
@@ -490,25 +512,57 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenHelpdesk }) => {
                     <h3 className="font-display text-base sm:text-lg text-[#121820] group-hover:text-[#0050A0] transition-colors leading-snug">
                       {patron.name}
                     </h3>
-                    <p className="text-[12px] font-semibold text-[#008830] leading-snug">
+                    <p className="text-[12.5px] font-semibold text-[#006B26] leading-snug">
                       {patron.title}
                     </p>
                   </div>
                 </Link>
               ))}
             </div>
+
+            {/* Mobile: Peeking Portrait Slider */}
+            <div className="md:hidden">
+              <MobileSnapStrip ariaLabel="Patrons and Guidance Board" itemClassName="w-[58vw] max-w-[220px]">
+                {patrons.slice(0, 8).map((patron) => (
+                  <Link
+                    key={patron.id}
+                    to={`/patrons-message?id=${patron.id}`}
+                    className="block space-y-2.5"
+                  >
+                    <div className="overflow-hidden rounded-[6px] bg-[#E8ECF0] aspect-[4/5]">
+                      <img
+                        src={patron.image}
+                        alt={patron.name}
+                        className="w-full h-full object-cover object-top"
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).src = '/images/hero/slide-1-classroom.jpg';
+                        }}
+                      />
+                    </div>
+                    <div className="space-y-0.5">
+                      <h3 className="font-display text-base text-[#121820] leading-snug">
+                        {patron.name}
+                      </h3>
+                      <p className="text-[12px] font-semibold text-[#006B26] line-clamp-2 leading-snug">
+                        {patron.title}
+                      </p>
+                    </div>
+                  </Link>
+                ))}
+              </MobileSnapStrip>
+            </div>
           </div>
         </section>
       )}
 
-      {/* 13. FULL-BLEED PHOTOGRAPHIC CLOSING CTA */}
+      {/* 11. FULL-BLEED PHOTOGRAPHIC CLOSING CTA */}
       <section className="relative w-full overflow-hidden bg-[#121820]">
         <img
           src="/images/story-header.jpg"
           alt="Students and mentors at The ShED Forum"
           className="absolute inset-0 w-full h-full object-cover object-center opacity-40"
           onError={(e) => {
-            (e.target as HTMLImageElement).src = '/images/hero/hero-1.jpg';
+            (e.target as HTMLImageElement).src = '/images/hero/slide-1-classroom.jpg';
           }}
         />
         <div className="absolute inset-0 bg-[#0050A0]/70 pointer-events-none" />

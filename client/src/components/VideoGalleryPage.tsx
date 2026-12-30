@@ -26,7 +26,7 @@ const videoDatabase: VideoItem[] = [
     category: 'Keynotes',
     duration: '24:15',
     date: 'March 8, 2025',
-    thumbnail: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80',
+    thumbnail: '/images/hero/slide-1-classroom.jpg',
     youtubeId: 'dQw4w9WgXcQ',
     description: 'Delivered at MANUU Campus Hyderabad on Foundation Day. Addresses higher education access, institutional awareness, and community empowerment for first-generation scholars.',
     featured: true
@@ -38,7 +38,7 @@ const videoDatabase: VideoItem[] = [
     category: 'CUET Webinars',
     duration: '45:30',
     date: 'January 18, 2026',
-    thumbnail: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80',
+    thumbnail: '/images/hero/edu-workshop.jpg',
     youtubeId: 'dQw4w9WgXcQ',
     description: 'A complete walkthrough of General Test (Section III), English verbal ability, and university-specific domain combinations for Jamia, AMU, MANUU, JNU, and DU.',
     featured: true
@@ -50,7 +50,7 @@ const videoDatabase: VideoItem[] = [
     category: 'Alumni Stories',
     duration: '35:10',
     date: 'November 12, 2025',
-    thumbnail: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80',
+    thumbnail: '/images/hero/edu-reading.jpg',
     youtubeId: 'dQw4w9WgXcQ',
     description: 'Scholars share authentic personal journeys, overcoming lack of local resources, clearing national entrances, and securing hostel accommodations.'
   },
@@ -61,7 +61,7 @@ const videoDatabase: VideoItem[] = [
     category: 'Women Leadership',
     duration: '28:45',
     date: 'August 15, 2025',
-    thumbnail: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=800&q=80',
+    thumbnail: '/images/hero/slide-4-girls.jpg',
     youtubeId: 'dQw4w9WgXcQ',
     description: 'Special panel discussion focusing on parental counseling, campus safety networks, scholarships, and women representation in central universities.'
   },
@@ -72,7 +72,7 @@ const videoDatabase: VideoItem[] = [
     category: 'Keynotes',
     duration: '31:20',
     date: 'October 2, 2025',
-    thumbnail: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80',
+    thumbnail: '/images/hero/edu-veranda.jpg',
     youtubeId: 'dQw4w9WgXcQ',
     description: 'An inspiring lecture on fundamental rights, legal literacy, and encouraging Seemanchal youth to pursue law and administrative services.'
   },
@@ -83,7 +83,7 @@ const videoDatabase: VideoItem[] = [
     category: 'Campus Roadmaps',
     duration: '22:15',
     date: 'September 20, 2025',
-    thumbnail: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=80',
+    thumbnail: '/images/hero/slide-3-campus.jpg',
     youtubeId: 'dQw4w9WgXcQ',
     description: 'Comprehensive orientation covering academic libraries, departmental facilities, student life, and city logistics in Hyderabad.'
   }
@@ -111,7 +111,7 @@ export const VideoGalleryPage: React.FC = () => {
     <div className="bg-white min-h-screen">
       {/* --- PRATHAM-STYLE TOP HERO BANNER --- */}
       <PageHeroBanner
-        image="/images/hero/hero-1.jpg"
+        image="/images/hero/slide-1-classroom.jpg"
         badgeText="VIDEO GALLERY"
         alt="The ShED Forum Video Gallery"
       />

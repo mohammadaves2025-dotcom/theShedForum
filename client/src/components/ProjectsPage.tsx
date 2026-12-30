@@ -247,7 +247,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onOpenHelpdesk }) =>
       
       {/* --- PRATHAM-STYLE TOP HERO BANNER --- */}
       <PageHeroBanner
-        image="/images/hero/hero-2.jpg"
+        image="/images/hero/edu-workshop.jpg"
         badgeText="OUR INITIATIVES"
         alt="The ShED Forum - Educational Initiatives & Social Impact"
       />
@@ -582,7 +582,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onOpenHelpdesk }) =>
       <div className="relative rounded-[6px] overflow-hidden bg-slate-950 p-8 sm:p-14 text-white shadow-sm border border-slate-800">
         {/* Documentary Photo Background */}
         <img
-          src="/images/hero/hero-2.jpg"
+          src="/images/hero/edu-workshop.jpg"
           alt="The ShED Forum Initiatives in Action"
           className="absolute inset-0 w-full h-full object-cover opacity-25 filter brightness-[0.7] contrast-[1.1]"
         />

@@ -36,7 +36,7 @@ export const PublicationsPage: React.FC = () => {
   return (
     <div className="bg-white min-h-screen">
       <PageHeroBanner
-        image="/images/hero/hero-4.jpg"
+        image="/images/hero/edu-reading.jpg"
         badgeText="Publications"
         subtitle="Official booklets, governance blueprints, and student guidance handbooks."
         alt="ShED Forum Official Booklets & Publications"

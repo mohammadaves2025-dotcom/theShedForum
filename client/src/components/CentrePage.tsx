@@ -205,7 +205,7 @@ export const CentrePage: React.FC<CentrePageProps> = ({ onOpenHelpdesk }) => {
       
       {/* --- PRATHAM-STYLE TOP HERO BANNER --- */}
       <PageHeroBanner
-        image="/images/hero/hero-2.jpg"
+        image="/images/hero/edu-workshop.jpg"
         badgeText="SGC Centre"
         subtitle="100% free CUET & central university entrance coaching for rural youth."
         alt="SGC Centre - Shershahbadi Guidance & Coaching"

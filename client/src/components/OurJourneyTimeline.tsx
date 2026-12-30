@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 
@@ -98,10 +98,16 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
   }
 ];
 
-const accentColor = {
+const accentText = {
   red: 'text-[#D90416]',
   blue: 'text-[#0050A0]',
   green: 'text-[#008830]'
+};
+
+const accentDot = {
+  red: 'bg-[#D90416] border-[#FCECED]',
+  blue: 'bg-[#0050A0] border-[#EBF2FA]',
+  green: 'bg-[#008830] border-[#EAF5EE]'
 };
 
 interface OurJourneyTimelineProps {
@@ -109,6 +115,58 @@ interface OurJourneyTimelineProps {
 }
 
 export const OurJourneyTimeline: React.FC<OurJourneyTimelineProps> = ({ showHeaderTitle = true }) => {
+  const mobileTrackRef = useRef<HTMLDivElement>(null);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [visibleIds, setVisibleIds] = useState<Record<string, boolean>>({});
+  const [activeId, setActiveId] = useState<string>(JOURNEY_MILESTONES[0].id);
+
+  // Smooth scroll-linked progress line on mobile timeline
+  useEffect(() => {
+    const updateProgress = () => {
+      const el = mobileTrackRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const viewportMid = window.innerHeight * 0.65;
+      const raw = (viewportMid - rect.top) / Math.max(rect.height, 1);
+      setScrollProgress(Math.min(Math.max(raw, 0), 1));
+    };
+
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+    return () => window.removeEventListener('scroll', updateProgress);
+  }, []);
+
+  // Reveal milestones sequentially as they enter the viewport on mobile
+  useEffect(() => {
+    const observers: IntersectionObserver[] = [];
+
+    JOURNEY_MILESTONES.forEach((m) => {
+      const el = document.getElementById(`mobile-${m.id}`);
+      if (!el) return;
+      const obs = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            setVisibleIds((prev) => ({ ...prev, [m.id]: true }));
+            setActiveId(m.id);
+          }
+        },
+        { threshold: 0.25, rootMargin: '0px 0px -15% 0px' }
+      );
+      obs.observe(el);
+      observers.push(obs);
+    });
+
+    return () => observers.forEach((o) => o.disconnect());
+  }, []);
+
+  const jumpTo = (id: string) => {
+    const target = document.getElementById(`mobile-${id}`);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setActiveId(id);
+    }
+  };
+
   return (
     <section className="bg-white border-t border-[#D6DCE3]">
       <div className="editorial-shell py-14 sm:py-20 space-y-10">
@@ -131,24 +189,25 @@ export const OurJourneyTimeline: React.FC<OurJourneyTimelineProps> = ({ showHead
           </div>
         )}
 
-        <ol className="divide-y divide-[#CFC9BE]">
+        {/* DESKTOP: Clean Hairline Ledger (Unchanged) */}
+        <ol className="hidden md:block divide-y divide-[#CFC9BE]">
           {JOURNEY_MILESTONES.map((m) => (
             <li
               key={m.id}
-              className="py-7 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start"
+              className="py-7 grid grid-cols-12 gap-8 items-start"
             >
-              <div className={`md:col-span-2 font-display text-3xl sm:text-4xl leading-none tabular-nums ${accentColor[m.accent]}`}>
+              <div className={`col-span-2 font-display text-4xl leading-none tabular-nums ${accentText[m.accent]}`}>
                 {m.year}
               </div>
-              <div className="md:col-span-5 space-y-2">
-                <h3 className="font-display text-xl sm:text-2xl text-[#121820] leading-snug">
+              <div className="col-span-5 space-y-2">
+                <h3 className="font-display text-2xl text-[#121820] leading-snug">
                   {m.phaseTitle}
                 </h3>
                 <p className="font-reading text-[15px] leading-relaxed text-[#525C68] max-w-[58ch]">
                   {m.summary}
                 </p>
               </div>
-              <ul className="md:col-span-5 space-y-2 text-[13px] leading-relaxed text-[#121820] md:pt-1">
+              <ul className="col-span-5 space-y-2 text-[13px] leading-relaxed text-[#121820] pt-1">
                 {m.details.map((d) => (
                   <li key={d} className="flex items-start gap-2.5">
                     <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#0050A0] shrink-0" aria-hidden="true" />
@@ -159,6 +218,104 @@ export const OurJourneyTimeline: React.FC<OurJourneyTimelineProps> = ({ showHead
             </li>
           ))}
         </ol>
+
+        {/* MOBILE: Scroll-Driven Animated Timeline */}
+        <div className="md:hidden space-y-6">
+          {/* Sticky Year Jump Strip */}
+          <div className="sticky top-[69px] z-20 -mx-6 px-6 py-2.5 bg-white/95 backdrop-blur-xs border-b border-[#E8ECF0]">
+            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
+              {JOURNEY_MILESTONES.map((m) => {
+                const isActive = activeId === m.id;
+                return (
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => jumpTo(m.id)}
+                    className={`shrink-0 px-3 py-1.5 text-[11.5px] font-bold rounded-full border transition-all duration-200 tabular-nums cursor-pointer ${
+                      isActive
+                        ? 'bg-[#0050A0] text-white border-[#0050A0]'
+                        : 'bg-[#F4F6F9] text-[#4E5A68] border-[#D6DCE3]'
+                    }`}
+                  >
+                    {m.year}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Animated Vertical Progress Track + Milestones */}
+          <div ref={mobileTrackRef} className="relative pl-10 space-y-10 pb-2">
+            {/* Static Background Track */}
+            <div
+              className="absolute left-[13px] top-2 bottom-2 w-[2px] bg-[#E2E8F0] rounded-full"
+              aria-hidden="true"
+            />
+
+            {/* Scroll-Driven Animated Progress Fill */}
+            <div
+              className="absolute left-[13px] top-2 w-[2px] rounded-full transition-[height] duration-150 ease-out"
+              style={{
+                height: `calc(${(scrollProgress * 100).toFixed(1)}% - 8px)`,
+                maxHeight: 'calc(100% - 16px)',
+                background: 'linear-gradient(to bottom, #D90416 0%, #0050A0 50%, #008830 100%)'
+              }}
+              aria-hidden="true"
+            />
+
+            {JOURNEY_MILESTONES.map((m, idx) => {
+              const isVisible = visibleIds[m.id] || idx === 0;
+              const isActive = activeId === m.id;
+
+              return (
+                <article
+                  key={m.id}
+                  id={`mobile-${m.id}`}
+                  className={`relative transition-all duration-500 ease-out ${
+                    isVisible
+                      ? 'opacity-100 translate-y-0'
+                      : 'opacity-25 translate-y-4'
+                  }`}
+                >
+                  {/* Milestone Node Dot */}
+                  <span
+                    className={`absolute -left-10 top-1.5 w-[28px] h-[28px] rounded-full flex items-center justify-center transition-transform duration-300 ${
+                      isActive ? 'scale-110' : 'scale-95'
+                    }`}
+                    aria-hidden="true"
+                  >
+                    <span
+                      className={`w-3.5 h-3.5 rounded-full border-4 transition-all duration-300 ${
+                        isVisible ? accentDot[m.accent] : 'bg-white border-[#C5CED8]'
+                      }`}
+                    />
+                  </span>
+
+                  {/* Milestone Content */}
+                  <div className="space-y-2 pb-6 border-b border-[#E8ECF0]">
+                    <div className={`font-display text-3xl leading-none tabular-nums ${accentText[m.accent]}`}>
+                      {m.year}
+                    </div>
+                    <h3 className="font-display text-xl text-[#121820] leading-snug">
+                      {m.phaseTitle}
+                    </h3>
+                    <p className="font-reading text-[14.5px] leading-[1.65] text-[#4E5A68]">
+                      {m.summary}
+                    </p>
+                    <ul className="space-y-1.5 pt-1 text-[13px] leading-relaxed text-[#2A3441]">
+                      {m.details.map((d) => (
+                        <li key={d} className="flex items-start gap-2">
+                          <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#0050A0] shrink-0" aria-hidden="true" />
+                          <span>{d}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
       </div>
     </section>
   );

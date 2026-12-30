@@ -27,9 +27,9 @@ export const AboutUsVideoSection: React.FC<AboutUsVideoSectionProps> = ({
               aria-label={`Watch ${videoTitle} on YouTube`}
             >
               <img
-                src="/images/hero/hero-2.jpg"
-                alt="ShED Forum community learning and mentorship session"
-                className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-700 ease-out"
+                src="/images/hero/slide-2-students.jpg"
+                alt="Smiling Indian school students during a ShED Forum community learning session"
+                className="w-full h-full object-cover object-[50%_22%] group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                 onError={(e) => {
                   (e.target as HTMLImageElement).src = '/gallery/manuu-unit/manuu-group-night-01.jpg';
                 }}
@@ -68,17 +68,9 @@ export const AboutUsVideoSection: React.FC<AboutUsVideoSectionProps> = ({
 
           {/* Right: Crisp, Balanced Editorial Narrative (No duplicate vision quote) */}
           <div className="lg:col-span-6 space-y-6">
-            <div className="space-y-2">
-              <div className="flex items-center gap-3">
-                <span className="w-8 h-[2px] bg-[#0050A0]" aria-hidden="true" />
-                <span className="text-[12px] font-bold uppercase tracking-[0.1em] text-[#0050A0]">
-                  About Us
-                </span>
-              </div>
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] text-[#121820] leading-[1.15]">
-                Opening India’s central universities to Seemanchal’s scholars
-              </h2>
-            </div>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] text-[#121820] leading-[1.15]">
+              Opening India’s central universities to Seemanchal’s scholars
+            </h2>
 
             <div className="space-y-4 font-reading text-[16px] leading-[1.7] text-[#3B4654] max-w-[58ch]">
               <p>

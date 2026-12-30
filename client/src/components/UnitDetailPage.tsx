@@ -591,7 +591,7 @@ export const UnitDetailPage: React.FC<UnitDetailPageProps> = ({ unitIdProp, onOp
     <div className="bg-white min-h-screen">
       {/* --- PRATHAM-STYLE TOP HERO BANNER --- */}
       <PageHeroBanner
-        image={images[0] || "/images/hero/hero-1.jpg"}
+        image={images[0] || "/images/hero/slide-3-campus.jpg"}
         badgeText={`${unit.code} Unit`}
         subtitle={unit.name}
         alt={unit.name}

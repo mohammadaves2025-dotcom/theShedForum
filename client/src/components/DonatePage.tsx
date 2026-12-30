@@ -33,7 +33,7 @@ export const DonatePage: React.FC = () => {
   return (
     <div className="bg-white min-h-screen">
       <PageHeroBanner
-        image="/images/hero/hero-3.jpg"
+        image="/images/hero/slide-2-students.jpg"
         badgeText="Support Our Scholars"
         subtitle="Every contribution funds free CUET coaching, study materials, and emergency student grants."
         alt="Support The ShED Forum"

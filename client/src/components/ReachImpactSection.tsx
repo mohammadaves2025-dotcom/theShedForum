@@ -28,7 +28,7 @@ export const ReachImpactSection: React.FC<{ title?: string; subtitle?: string }>
       labelTop: 'Women Enrolled',
       number: '38%',
       labelBottom: 'through outreach drives & peer mentorship circles',
-      colorClass: 'text-[#008830]'
+      colorClass: 'text-[#006B26]'
     },
     {
       labelTop: 'Campus Units',
@@ -50,21 +50,29 @@ export const ReachImpactSection: React.FC<{ title?: string; subtitle?: string }>
           </p>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#C9D6E6]">
+        <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-[#C9D6E6] lg:border-t-0">
           {metrics.map((metric, idx) => (
             <div
               key={metric.labelTop}
-              className={`py-7 lg:py-8 flex flex-col justify-between gap-2 ${
-                idx === 0 ? 'lg:pr-8' : idx === metrics.length - 1 ? 'lg:pl-8' : 'lg:px-8'
-              } ${idx % 2 === 1 ? 'pl-5 sm:pl-8 lg:pl-8' : 'pr-5 sm:pr-8 lg:pr-8'}`}
+              className={`py-6 sm:py-7 lg:py-8 flex flex-col justify-between gap-1.5 sm:gap-2 ${
+                idx < 2 ? 'border-b border-[#C9D6E6] lg:border-b-0' : ''
+              } ${
+                idx % 2 === 0 ? 'pr-4 sm:pr-6 border-r border-[#C9D6E6] lg:border-r-0' : 'pl-4 sm:pl-6'
+              } ${
+                idx === 0
+                  ? 'lg:pl-0 lg:pr-8 lg:border-r lg:border-[#C9D6E6]'
+                  : idx === metrics.length - 1
+                  ? 'lg:pl-8 lg:pr-0'
+                  : 'lg:px-8 lg:border-r lg:border-[#C9D6E6]'
+              }`}
             >
-              <span className="text-[11px] font-bold uppercase tracking-[0.09em] text-[#525C68]">
+              <span className="text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.08em] text-[#525C68]">
                 {metric.labelTop}
               </span>
               <span className={`font-display text-4xl sm:text-5xl lg:text-6xl leading-none tabular-nums ${metric.colorClass}`}>
                 {metric.number}
               </span>
-              <p className="text-[13px] leading-snug text-[#525C68] max-w-[26ch]">
+              <p className="text-[12px] sm:text-[13px] leading-snug text-[#525C68] max-w-[26ch]">
                 {metric.labelBottom}
               </p>
             </div>

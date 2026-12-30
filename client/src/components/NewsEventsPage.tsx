@@ -4,11 +4,12 @@ import { ApiService } from '../services/api';
 import { PageHeroBanner } from './PageHeroBanner';
 
 const FALLBACK_PHOTOS = [
-  '/images/hero/hero-1.jpg',
-  '/images/hero/hero-2.jpg',
-  '/images/hero/hero-3.jpg',
-  '/images/hero/hero-4.jpg',
-  '/gallery/manuu-unit/manuu-group-night-01.jpg'
+  '/images/hero/slide-1-classroom.jpg',
+  '/images/hero/slide-2-students.jpg',
+  '/images/hero/slide-3-campus.jpg',
+  '/images/hero/slide-4-girls.jpg',
+  '/images/hero/edu-reading.jpg',
+  '/images/hero/edu-workshop.jpg'
 ];
 
 export const NewsEventsPage: React.FC = () => {

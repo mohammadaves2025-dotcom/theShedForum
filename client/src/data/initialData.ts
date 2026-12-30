@@ -118,7 +118,7 @@ export const initialData = {
         "Policy research discussions & seminar series"
       ],
       contactEmail: "jnu.unit@shedforum.org",
-      image: "https://images.unsplash.com/photo-1592280771190-3e2e4d571952?auto=format&fit=crop&w=1200&q=80"
+      image: "/images/hero/slide-3-campus.jpg"
     },
     {
       id: "du-unit",
@@ -137,7 +137,7 @@ export const initialData = {
         "Career guidance & campus placement support"
       ],
       contactEmail: "du.unit@shedforum.org",
-      image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80"
+      image: "/images/hero/edu-veranda.jpg"
     },
     {
       id: "hcu-unit",
@@ -156,7 +156,7 @@ export const initialData = {
         "Peer study circles"
       ],
       contactEmail: "hcu.unit@shedforum.org",
-      image: "https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?auto=format&fit=crop&w=1200&q=80"
+      image: "/images/hero/edu-reading.jpg"
     },
     {
       id: "patna-unit",
@@ -175,7 +175,7 @@ export const initialData = {
         "Direct connection with local administration & colleges"
       ],
       contactEmail: "patna.unit@shedforum.org",
-      image: "https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?auto=format&fit=crop&w=1200&q=80"
+      image: "/images/hero/edu-workshop.jpg"
     }
   ],
   initiatives: [

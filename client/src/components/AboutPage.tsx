@@ -306,11 +306,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
                   }`}
                 >
                   <Icon className={`w-4 h-4 shrink-0 transition-colors ${
-                    isActive ? 'text-black' : 'text-slate-500'
+                    isActive ? 'text-white' : 'text-slate-500'
                   }`} />
                   <span>{tab.label}</span>
-                  <span className={`text-[10px] px-2 py-0.5 rounded-full font-mono font-bold hidden md:inline-block ${
-                    isActive ? 'bg-black/15 text-black' : 'bg-slate-100 text-slate-500'
+                  <span className={`text-[11px] px-2 py-0.5 rounded-full font-mono font-bold hidden md:inline-block ${
+                    isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
                   }`}>
                     {tab.tag}
                   </span>
@@ -330,7 +330,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
             
             {/* Lead Summary Paragraph */}
-            <p className="text-base sm:text-lg text-slate-900 font-bold leading-relaxed">
+            <p className="text-base sm:text-lg text-slate-900 font-bold leading-relaxed max-w-[60ch] text-pretty">
               The ShED Forum’s story evolved from the conviction that higher education is the single most transformative catalyst to break generational poverty. The movement was born in 2018 at Maulana Azad National Urdu University (MANUU) in Hyderabad with the belief that when first-generation scholars unite, guide, and support the next generation, an entire marginalized community can step into India’s premier academic institutions.
             </p>
 
@@ -343,7 +343,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
                 <div className="w-0 h-0 border-y-[18px] border-y-transparent border-l-[16px] border-l-[#0050A0]" />
               </div>
 
-              <div className="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed font-normal">
+              <div className="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed font-normal max-w-[60ch] text-pretty">
                 <p>
                   After witnessing the severe under-representation of rural Shershahbadi youth across India’s central universities, a handful of first-generation scholars at MANUU Hyderabad convened to establish a formal student movement in early 2018. They recognized that while raw talent, resilience, and ambition were abundant throughout the Seemanchal region of Bihar (Katihar, Purnea, Araria, Kishanganj) and neighboring districts of West Bengal and Jharkhand, students faced immense systemic hurdles: lack of entrance information, zero guidance on university preference filling, fear of metropolitan campus cultures, and severe economic deprivation.
                 </p>
@@ -365,7 +365,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
                 <div className="w-0 h-0 border-y-[18px] border-y-transparent border-l-[16px] border-l-[#0050A0]" />
               </div>
 
-              <div className="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed font-normal">
+              <div className="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed font-normal max-w-[60ch] text-pretty">
                 <p>
                   The success of the MANUU unit sparked demand across northern campuses. In 2021, ShED Forum formally established its Jamia Millia Islamia (JMI) Unit in New Delhi and launched the <strong>SCG Centre (Shershahbadi Guidance & Coaching)</strong>—a dedicated academic wing providing 100% free CUET and central university entrance exam preparation, printed study modules, and NTA-aligned mock tests. To date, over 450+ successful admissions have been secured through this free coaching initiative.
                 </p>
@@ -691,7 +691,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
           {/* Quick Helpdesk Banner */}
           <div className="bg-slate-900 text-white rounded-[6px] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-sm">
             <div className="space-y-1">
-              <span className="text-[10px] font-black uppercase tracking-widest text-[#0050A0] bg-black/40 px-3 py-1 rounded-full border border-[#BFD4EC]/30 inline-block">
+              <span className="text-[11px] font-black uppercase tracking-widest text-white bg-white/15 px-3 py-1 rounded-full border border-white/25 inline-block">
                 Admissions & Guidance Active
               </span>
               <h3 className="text-xl sm:text-2xl font-serif-heading font-semibold text-white">
@@ -705,7 +705,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
               onClick={() => onOpenHelpdesk ? onOpenHelpdesk() : window.location.href = '/contact'}
               className="bg-[#0050A0] hover:bg-[#003B78] text-white font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-xs transition-all flex items-center gap-2 whitespace-nowrap active:scale-98 cursor-pointer shrink-0"
             >
-              <Sparkles className="w-4 h-4 text-black" />
+              <Sparkles className="w-4 h-4 text-white" />
               <span>Connect with Helpdesk</span>
             </button>
           </div>
@@ -840,7 +840,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
           {/* Dual-Tier Audit Governance Card & Support CTA */}
           <div className="bg-gradient-to-r from-slate-900 to-slate-950 text-white rounded-[6px] p-6 sm:p-10 border border-slate-800 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
             <div className="space-y-2 max-w-2xl">
-              <span className="text-[10px] font-black uppercase tracking-widest text-[#0050A0] bg-black/40 px-3 py-1 rounded-full border border-[#BFD4EC]/30 inline-block">
+              <span className="text-[11px] font-black uppercase tracking-widest text-white bg-white/15 px-3 py-1 rounded-full border border-white/25 inline-block">
                 Governance & Verification
               </span>
               <h3 className="text-2xl font-serif-heading font-semibold text-white">
@@ -855,7 +855,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHelpdesk }) => {
                 onClick={() => onOpenHelpdesk ? onOpenHelpdesk() : window.location.href = '/contact'}
                 className="bg-[#0050A0] hover:bg-[#003B78] text-white font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 active:scale-98 cursor-pointer"
               >
-                <Sparkles className="w-4 h-4 text-black" />
+                <Sparkles className="w-4 h-4 text-white" />
                 <span>Support an Initiative</span>
               </button>
               <Link

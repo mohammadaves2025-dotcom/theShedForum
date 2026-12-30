@@ -30,7 +30,7 @@ export const ContactPage: React.FC = () => {
   return (
     <div className="bg-white min-h-screen">
       <PageHeroBanner
-        image="/images/hero/hero-1.jpg"
+        image="/images/hero/slide-1-classroom.jpg"
         badgeText="Contact Us"
         subtitle="Reach our central helpdesk, campus coordinators, and regional teams."
         alt="The ShED Forum Community and Scholars"

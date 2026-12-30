@@ -8,6 +8,7 @@ import { HeroSlider } from './HeroSlider';
 import { AboutUsVideoSection } from './AboutUsVideoSection';
 import { MobileSnapStrip } from './MobileSnapStrip';
 import { IndiaReachMap } from './IndiaReachMap';
+import { distinguishedPatrons } from './PatronsMessagePage';
 
 interface HomePageProps {
   onOpenHelpdesk: () => void;
@@ -62,12 +63,10 @@ const PRATHAM_PROGRAMS = [
 
 export const HomePage: React.FC<HomePageProps> = ({ onOpenHelpdesk }) => {
   const [events, setEvents] = useState<any[]>([]);
-  const [patrons, setPatrons] = useState<any[]>([]);
   const [ticker, setTicker] = useState<any>(null);
 
   useEffect(() => {
     ApiService.getEvents().then(setEvents);
-    ApiService.getPatrons().then(setPatrons);
     ApiService.getTicker().then((t) => {
       if (t) setTicker(t);
     });
@@ -470,90 +469,88 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenHelpdesk }) => {
       </section>
 
       {/* 10. PATRONS & GUIDANCE BOARD */}
-      {patrons.length > 0 && (
-        <section className="py-16 sm:py-22 bg-[#F4F6F9] border-t border-[#D6DCE3]">
-          <div className="editorial-shell space-y-10 sm:space-y-12">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <div className="space-y-2">
-                <h2 className="font-display text-3xl sm:text-5xl text-[#121820]">
-                  Patrons &amp; Guidance Board
-                </h2>
-                <p className="font-reading text-[15.5px] text-[#4E5A68]">
-                  Academicians, judicial officers, legislators, and community leaders supporting the mission.
-                </p>
-              </div>
-              <Link
-                to="/patrons-message"
-                className="shrink-0 inline-flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0050A0] hover:underline editorial-link"
-              >
-                All Messages <ArrowRight className="w-4 h-4" />
-              </Link>
+      <section className="py-16 sm:py-22 bg-[#F4F6F9] border-t border-[#D6DCE3]">
+        <div className="editorial-shell space-y-10 sm:space-y-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-2">
+              <h2 className="font-display text-3xl sm:text-5xl text-[#121820]">
+                Patrons &amp; Guidance Board
+              </h2>
+              <p className="font-reading text-[15.5px] text-[#4E5A68]">
+                Academicians, administrators, judicial officers, and community leaders supporting the mission.
+              </p>
             </div>
+            <Link
+              to="/patrons-message"
+              className="shrink-0 inline-flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0050A0] hover:underline editorial-link"
+            >
+              All Messages <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
 
-            {/* Desktop: 4-Column Portrait Grid */}
-            <div className="hidden md:grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-              {patrons.slice(0, 8).map((patron) => (
+          {/* Desktop: 4-Column Portrait Grid */}
+          <div className="hidden md:grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+            {distinguishedPatrons.slice(0, 8).map((patron) => (
+              <Link
+                key={patron.id}
+                to={`/patrons-message?id=${patron.id}`}
+                className="group block space-y-3"
+              >
+                <div className="overflow-hidden rounded-[6px] bg-white border border-[#D6DCE3] aspect-[4/5]">
+                  <img
+                    src={patron.image}
+                    alt={patron.name}
+                    className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = '/images/hero/slide-3-campus.jpg';
+                    }}
+                  />
+                </div>
+                <div className="space-y-0.5">
+                  <h3 className="font-display text-base sm:text-lg text-[#121820] group-hover:text-[#0050A0] transition-colors leading-snug">
+                    {patron.name}
+                  </h3>
+                  <p className="text-[12.5px] font-semibold text-[#006B26] leading-snug">
+                    {patron.institution}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          {/* Mobile: Peeking Portrait Slider */}
+          <div className="md:hidden">
+            <MobileSnapStrip ariaLabel="Patrons and Guidance Board" itemClassName="w-[58vw] max-w-[220px]">
+              {distinguishedPatrons.slice(0, 8).map((patron) => (
                 <Link
                   key={patron.id}
                   to={`/patrons-message?id=${patron.id}`}
-                  className="group block space-y-3"
+                  className="block space-y-2.5"
                 >
-                  <div className="overflow-hidden rounded-[6px] bg-[#E8ECF0] aspect-[4/5]">
+                  <div className="overflow-hidden rounded-[6px] bg-white border border-[#D6DCE3] aspect-[4/5]">
                     <img
                       src={patron.image}
                       alt={patron.name}
-                      className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+                      className="w-full h-full object-cover object-top"
                       onError={(e) => {
-                        (e.target as HTMLImageElement).src = '/images/hero/slide-1-classroom.jpg';
+                        (e.target as HTMLImageElement).src = '/images/hero/slide-3-campus.jpg';
                       }}
                     />
                   </div>
                   <div className="space-y-0.5">
-                    <h3 className="font-display text-base sm:text-lg text-[#121820] group-hover:text-[#0050A0] transition-colors leading-snug">
+                    <h3 className="font-display text-base text-[#121820] leading-snug">
                       {patron.name}
                     </h3>
-                    <p className="text-[12.5px] font-semibold text-[#006B26] leading-snug">
-                      {patron.title}
+                    <p className="text-[12px] font-semibold text-[#006B26] line-clamp-2 leading-snug">
+                      {patron.institution}
                     </p>
                   </div>
                 </Link>
               ))}
-            </div>
-
-            {/* Mobile: Peeking Portrait Slider */}
-            <div className="md:hidden">
-              <MobileSnapStrip ariaLabel="Patrons and Guidance Board" itemClassName="w-[58vw] max-w-[220px]">
-                {patrons.slice(0, 8).map((patron) => (
-                  <Link
-                    key={patron.id}
-                    to={`/patrons-message?id=${patron.id}`}
-                    className="block space-y-2.5"
-                  >
-                    <div className="overflow-hidden rounded-[6px] bg-[#E8ECF0] aspect-[4/5]">
-                      <img
-                        src={patron.image}
-                        alt={patron.name}
-                        className="w-full h-full object-cover object-top"
-                        onError={(e) => {
-                          (e.target as HTMLImageElement).src = '/images/hero/slide-1-classroom.jpg';
-                        }}
-                      />
-                    </div>
-                    <div className="space-y-0.5">
-                      <h3 className="font-display text-base text-[#121820] leading-snug">
-                        {patron.name}
-                      </h3>
-                      <p className="text-[12px] font-semibold text-[#006B26] line-clamp-2 leading-snug">
-                        {patron.title}
-                      </p>
-                    </div>
-                  </Link>
-                ))}
-              </MobileSnapStrip>
-            </div>
+            </MobileSnapStrip>
           </div>
-        </section>
-      )}
+        </div>
+      </section>
 
       {/* 11. FULL-BLEED PHOTOGRAPHIC CLOSING CTA */}
       <section className="relative w-full overflow-hidden bg-[#121820]">

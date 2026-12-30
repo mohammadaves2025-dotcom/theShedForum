@@ -3,6 +3,7 @@ import cors from 'cors';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import crypto from 'crypto';
+import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -13,6 +14,7 @@ import { Submission } from './models/Submission.js';
 import { GalleryItem } from './models/Gallery.js';
 import { Event } from './models/Event.js';
 import { Stats } from './models/Stats.js';
+import { Patron } from './models/Patron.js';
 import multer from 'multer';
 import { uploadBufferToCloudinary, isCloudinaryConfigured } from './cloudinary.js';
 import { askRagQuestion, retrieveChunks, isRagConfigured } from './ragService.js';
@@ -56,7 +58,7 @@ app.use(
       if (allowedOrigins.has(origin) || (!isProduction && /^https?:\/\/localhost:\d+$/.test(origin))) {
         return callback(null, true);
       }
-      if (/^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin)) {
+      if (/^https:\/\/(the-?shed-?forum)(-[a-z0-9-]+)?\.vercel\.app$/i.test(origin)) {
         return callback(null, true);
       }
       return callback(new Error('Origin not allowed by CORS'));
@@ -119,6 +121,40 @@ function getCache(key) {
 function setCache(key, value, ttlMs = CACHE_TTL_MS) {
   responseCache.set(key, { value, expiresAt: Date.now() + ttlMs });
 }
+
+const isValidObjectId = (id) => typeof id === 'string' && mongoose.Types.ObjectId.isValid(id);
+
+function pickFields(source, allowedKeys) {
+  const out = {};
+  if (!source || typeof source !== 'object' || Array.isArray(source)) return out;
+  for (const key of allowedKeys) {
+    if (key.startsWith('$') || key.includes('.')) continue;
+    if (Object.prototype.hasOwnProperty.call(source, key) && source[key] !== undefined) {
+      out[key] = source[key];
+    }
+  }
+  return out;
+}
+
+function isSafeUrl(value) {
+  if (!value || typeof value !== 'string') return false;
+  const trimmed = value.trim();
+  if (trimmed.startsWith('/') && !trimmed.startsWith('//')) return true;
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
+const ALLOWED_CONTACT_STATUSES = new Set([
+  'New Inquiry',
+  'Contacted',
+  'Mentor Assigned',
+  'Admitted',
+  'Closed'
+]);
 
 function invalidateCache(prefix) {
   for (const key of responseCache.keys()) {
@@ -277,15 +313,26 @@ router.get('/stats', async (req, res) => {
 
 router.put('/stats', requireAdmin, async (req, res) => {
   try {
+    const updates = pickFields(req.body, [
+      'totalGraduates',
+      'activeUnits',
+      'districtsCovered',
+      'coachingBeneficiaries',
+      'womenParticipationRate',
+      'establishedYear'
+    ]);
+    if (Object.keys(updates).length === 0) {
+      return res.status(400).json({ success: false, message: 'No valid stats fields provided.' });
+    }
     invalidateCache('stats');
     if (isConnected()) {
-      const updated = await Stats.findOneAndUpdate({}, req.body, { upsert: true, new: true });
+      const updated = await Stats.findOneAndUpdate({}, { $set: updates }, { upsert: true, new: true });
       return res.json({ success: true, message: 'Stats updated in MongoDB', data: updated });
     }
-    db.stats = { ...db.stats, ...req.body };
+    db.stats = { ...db.stats, ...updates };
     res.json({ success: true, message: 'Stats updated successfully', data: db.stats });
   } catch (e) {
-    res.status(500).json({ success: false, message: e.message });
+    res.status(500).json({ success: false, message: 'Failed to update stats.' });
   }
 });
 
@@ -315,9 +362,147 @@ router.get('/initiatives/:id', (req, res) => {
   res.json({ success: true, data: item });
 });
 
-// Patrons & Leadership
-router.get('/patrons', (req, res) => {
-  res.json({ success: true, data: db.patrons });
+// Patrons & Leadership (MongoDB-backed with fallback)
+router.get('/patrons', async (req, res) => {
+  res.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+  const cached = getCache('patrons');
+  if (cached) return res.json({ success: true, data: cached });
+  try {
+    if (isConnected()) {
+      const patrons = await Patron.find().sort({ order: 1, createdAt: -1 }).lean();
+      if (patrons.length > 0) {
+        const mapped = patrons.map((p) => ({ ...p, id: p._id.toString() }));
+        setCache('patrons', mapped);
+        return res.json({ success: true, data: mapped });
+      }
+    }
+    res.json({ success: true, data: db.patrons });
+  } catch (e) {
+    res.json({ success: true, data: db.patrons });
+  }
+});
+
+router.post('/patrons', requireAdmin, upload.single('image'), async (req, res) => {
+  invalidateCache('patrons');
+  try {
+    let imageUrl = req.body.image || req.body.url || '/images/hero/slide-3-campus.jpg';
+    if (req.file) {
+      if (!isCloudinaryConfigured()) {
+        return res.status(503).json({
+          success: false,
+          message: 'Cloudinary is not configured in server/.env.'
+        });
+      }
+      const uploadResult = await uploadBufferToCloudinary(req.file.buffer, 'shed_forum/patrons');
+      imageUrl = uploadResult.url;
+    }
+
+    const payload = {
+      name: req.body.name,
+      role: req.body.role || 'Patron, The ShED Forum',
+      institution: req.body.institution || req.body.designation || '',
+      designation: req.body.designation || req.body.institution || '',
+      messageTitle: req.body.messageTitle || '',
+      quote: req.body.quote || '',
+      fullMessage: req.body.fullMessage || '',
+      image: imageUrl,
+      featured: req.body.featured === true || req.body.featured === 'true',
+      isVerbatimMessage: req.body.isVerbatimMessage !== false && req.body.isVerbatimMessage !== 'false',
+      order: Number(req.body.order) || 100
+    };
+
+    if (!payload.name || !payload.name.trim()) {
+      return res.status(400).json({ success: false, message: 'Patron name is required.' });
+    }
+    if (!isSafeUrl(payload.image)) {
+      return res.status(400).json({ success: false, message: 'Invalid image URL protocol.' });
+    }
+
+    if (isConnected()) {
+      const created = await Patron.create(payload);
+      return res.status(201).json({
+        success: true,
+        message: 'Patron added to MongoDB',
+        data: { ...created.toObject(), id: created._id.toString() }
+      });
+    }
+
+    const fallback = { id: 'p_' + Date.now().toString(), ...payload };
+    db.patrons.push(fallback);
+    res.status(201).json({ success: true, message: 'Patron added', data: fallback });
+  } catch (e) {
+    res.status(500).json({ success: false, message: e.message });
+  }
+});
+
+router.put('/patrons/:id', requireAdmin, upload.single('image'), async (req, res) => {
+  invalidateCache('patrons');
+  try {
+    const updates = pickFields(req.body, [
+      'name',
+      'role',
+      'institution',
+      'designation',
+      'messageTitle',
+      'quote',
+      'fullMessage',
+      'image',
+      'featured',
+      'isVerbatimMessage',
+      'order'
+    ]);
+    if (req.file) {
+      if (!isCloudinaryConfigured()) {
+        return res.status(503).json({ success: false, message: 'Cloudinary is not configured in server/.env.' });
+      }
+      const uploadResult = await uploadBufferToCloudinary(req.file.buffer, 'shed_forum/patrons');
+      updates.image = uploadResult.url;
+    }
+    if (updates.image !== undefined && !isSafeUrl(updates.image)) {
+      return res.status(400).json({ success: false, message: 'Invalid image URL protocol.' });
+    }
+    if (typeof updates.featured === 'string') updates.featured = updates.featured === 'true';
+    if (typeof updates.isVerbatimMessage === 'string') updates.isVerbatimMessage = updates.isVerbatimMessage === 'true';
+    if (updates.order !== undefined) updates.order = Number(updates.order) || 100;
+
+    if (isConnected()) {
+      if (!isValidObjectId(req.params.id)) {
+        return res.status(404).json({ success: false, message: 'Patron not found' });
+      }
+      const updated = await Patron.findByIdAndUpdate(req.params.id, { $set: updates }, { new: true });
+      if (!updated) return res.status(404).json({ success: false, message: 'Patron not found' });
+      return res.json({
+        success: true,
+        message: 'Patron updated in MongoDB',
+        data: { ...updated.toObject(), id: updated._id.toString() }
+      });
+    }
+
+    const idx = db.patrons.findIndex((p) => p.id === req.params.id);
+    if (idx === -1) return res.status(404).json({ success: false, message: 'Patron not found' });
+    db.patrons[idx] = { ...db.patrons[idx], ...updates };
+    res.json({ success: true, message: 'Patron updated', data: db.patrons[idx] });
+  } catch (e) {
+    res.status(500).json({ success: false, message: e.message });
+  }
+});
+
+router.delete('/patrons/:id', requireAdmin, async (req, res) => {
+  invalidateCache('patrons');
+  try {
+    if (isConnected()) {
+      if (!isValidObjectId(req.params.id)) {
+        return res.status(404).json({ success: false, message: 'Patron not found' });
+      }
+      const deleted = await Patron.findByIdAndDelete(req.params.id);
+      if (!deleted) return res.status(404).json({ success: false, message: 'Patron not found' });
+      return res.json({ success: true, message: 'Patron deleted from MongoDB' });
+    }
+    db.patrons = db.patrons.filter((p) => p.id !== req.params.id);
+    res.json({ success: true, message: 'Patron deleted' });
+  } catch (e) {
+    res.status(500).json({ success: false, message: e.message });
+  }
 });
 
 // News & Events
@@ -342,32 +527,71 @@ router.get('/events', async (req, res) => {
 
 router.post('/events', requireAdmin, async (req, res) => {
   try {
+    const payload = pickFields(req.body, ['title', 'date', 'category', 'location', 'summary', 'details']);
+    if (!payload.title || typeof payload.title !== 'string') {
+      return res.status(400).json({ success: false, message: 'Event title is required.' });
+    }
     invalidateCache('events');
     if (isConnected()) {
-      const newEvent = await Event.create(req.body);
+      const newEvent = await Event.create(payload);
       const resEvent = { ...newEvent.toObject(), id: newEvent._id.toString() };
       return res.status(201).json({ success: true, message: 'Event added to MongoDB', data: resEvent });
     }
     const newEvent = {
       id: Date.now().toString(),
-      ...req.body,
-      date: req.body.date || new Date().toISOString().split('T')[0]
+      ...payload,
+      date: payload.date || new Date().toISOString().split('T')[0]
     };
     db.events.unshift(newEvent);
     res.status(201).json({ success: true, message: 'Event added', data: newEvent });
   } catch (e) {
-    res.status(500).json({ success: false, message: e.message });
+    res.status(500).json({ success: false, message: 'Failed to create event.' });
+  }
+});
+
+router.put('/events/:id', requireAdmin, async (req, res) => {
+  try {
+    const updates = pickFields(req.body, ['title', 'date', 'category', 'location', 'summary', 'details']);
+    if (Object.keys(updates).length === 0) {
+      return res.status(400).json({ success: false, message: 'No valid event fields provided.' });
+    }
+    invalidateCache('events');
+    if (isConnected()) {
+      if (!isValidObjectId(req.params.id)) {
+        return res.status(404).json({ success: false, message: 'Event not found' });
+      }
+      const updated = await Event.findByIdAndUpdate(req.params.id, { $set: updates }, { new: true });
+      if (!updated) return res.status(404).json({ success: false, message: 'Event not found' });
+      return res.json({
+        success: true,
+        message: 'Event updated in MongoDB',
+        data: { ...updated.toObject(), id: updated._id.toString() }
+      });
+    }
+    const idx = db.events.findIndex((e) => e.id === req.params.id || e._id === req.params.id);
+    if (idx === -1) return res.status(404).json({ success: false, message: 'Event not found' });
+    db.events[idx] = { ...db.events[idx], ...updates };
+    res.json({ success: true, message: 'Event updated', data: db.events[idx] });
+  } catch (e) {
+    res.status(500).json({ success: false, message: 'Failed to update event.' });
   }
 });
 
 router.delete('/events/:id', requireAdmin, async (req, res) => {
   try {
     invalidateCache('events');
-    if (isConnected()) {
-      await Event.findByIdAndDelete(req.params.id);
-      return res.json({ success: true, message: 'Event deleted from MongoDB' });
+    if (isConnected() && isValidObjectId(req.params.id)) {
+      const deleted = await Event.findByIdAndDelete(req.params.id);
+      if (deleted) {
+        return res.json({ success: true, message: 'Event deleted from MongoDB' });
+      }
+      return res.status(404).json({ success: false, message: 'Event not found' });
     }
+    const before = db.events.length;
     db.events = db.events.filter(e => e.id !== req.params.id && e._id !== req.params.id);
+    if (db.events.length === before && isConnected()) {
+      return res.status(404).json({ success: false, message: 'Event not found' });
+    }
     res.json({ success: true, message: 'Event deleted' });
   } catch (e) {
     res.status(500).json({ success: false, message: e.message });
@@ -443,8 +667,8 @@ router.post('/gallery', requireAdmin, upload.single('image'), async (req, res) =
       }
     }
 
-    if (!imageUrl) {
-      return res.status(400).json({ success: false, message: 'An image file or valid image URL is required' });
+    if (!imageUrl || !isSafeUrl(imageUrl)) {
+      return res.status(400).json({ success: false, message: 'A valid image file or safe HTTP(S)/relative image URL is required' });
     }
 
     const assetData = {
@@ -475,18 +699,52 @@ router.post('/gallery', requireAdmin, upload.single('image'), async (req, res) =
   }
 });
 
+router.put('/gallery/:id', requireAdmin, async (req, res) => {
+  invalidateCache('gallery');
+  try {
+    const allowed = ['title', 'unit', 'category', 'eventTag', 'caption', 'isHero'];
+    const updates = {};
+    for (const k of allowed) {
+      if (req.body[k] !== undefined) updates[k] = req.body[k];
+    }
+    if (isConnected()) {
+      if (!isValidObjectId(req.params.id)) {
+        return res.status(404).json({ success: false, message: 'Gallery item not found' });
+      }
+      const updated = await GalleryItem.findByIdAndUpdate(req.params.id, updates, { new: true });
+      if (!updated) return res.status(404).json({ success: false, message: 'Gallery item not found' });
+      return res.json({
+        success: true,
+        message: 'Gallery item updated in MongoDB',
+        data: { ...updated.toObject(), id: updated._id.toString() }
+      });
+    }
+    const idx = db.gallery.findIndex((g) => g.id === req.params.id || g._id === req.params.id);
+    if (idx === -1) return res.status(404).json({ success: false, message: 'Gallery item not found' });
+    db.gallery[idx] = { ...db.gallery[idx], ...updates };
+    res.json({ success: true, message: 'Gallery item updated', data: db.gallery[idx] });
+  } catch (e) {
+    res.status(500).json({ success: false, message: e.message });
+  }
+});
+
 router.delete('/gallery/:id', requireAdmin, async (req, res) => {
   invalidateCache('gallery');
   try {
     if (isConnected()) {
-      await GalleryItem.findByIdAndDelete(req.params.id);
-      return res.json({ success: true, message: 'Gallery item deleted from MongoDB' });
+      if (!isValidObjectId(req.params.id)) {
+        return res.status(404).json({ success: false, message: 'Gallery item not found' });
+      }
+      const deleted = await GalleryItem.findByIdAndDelete(req.params.id);
+      if (deleted) {
+        return res.json({ success: true, message: 'Gallery item deleted from MongoDB' });
+      }
+      return res.status(404).json({ success: false, message: 'Gallery item not found' });
     }
     db.gallery = db.gallery.filter(g => g.id !== req.params.id && g._id !== req.params.id);
     res.json({ success: true, message: 'Gallery item deleted' });
   } catch (e) {
-    db.gallery = db.gallery.filter(g => g.id !== req.params.id && g._id !== req.params.id);
-    res.json({ success: true, message: 'Gallery item deleted' });
+    res.status(500).json({ success: false, message: e.message });
   }
 });
 
@@ -496,12 +754,16 @@ router.put('/gallery/:id/hero', requireAdmin, async (req, res) => {
   invalidateCache('stats');
   try {
     if (isConnected()) {
+      if (!isValidObjectId(req.params.id)) {
+        return res.status(404).json({ success: false, message: 'Gallery item not found' });
+      }
       await GalleryItem.updateMany({}, { isHero: false });
       const target = await GalleryItem.findByIdAndUpdate(req.params.id, { isHero: true }, { new: true });
       if (target) {
         await Stats.findOneAndUpdate({}, { 'heroImage.url': target.url, 'heroImage.title': target.title }, { upsert: true });
         return res.json({ success: true, message: 'Hero image updated in MongoDB', data: { ...target.toObject(), id: target._id.toString() } });
       }
+      return res.status(404).json({ success: false, message: 'Gallery item not found' });
     }
     db.gallery = db.gallery.map(g => ({
       ...g,
@@ -533,22 +795,24 @@ router.put('/gallery/set-hero', requireAdmin, async (req, res) => {
 
 // Contact Form Submission (Helpdesk CRM)
 router.post('/contact', contactLimiter, async (req, res) => {
-  const { name, email, phone, university, course, district, message, type } = req.body;
-  if (!name || (!email && !phone)) {
-    return res.status(400).json({ success: false, message: 'Name and contact info are required.' });
+  const { name, email, phone, university, course, district, message, type } = req.body || {};
+  if (!name || typeof name !== 'string' || name.trim().length > 120 || (!email && !phone)) {
+    return res.status(400).json({ success: false, message: 'Valid name and contact info are required.' });
   }
+  const cleanEmail = typeof email === 'string' && !/[\r\n]/.test(email) ? email.trim().slice(0, 160) : '';
+  const cleanPhone = typeof phone === 'string' ? phone.trim().slice(0, 40) : '';
 
   let savedDoc = null;
   const submissionData = {
-    name,
-    email: email || '',
-    phone,
-    university: university || 'General',
-    course: course || 'CUET / Entrance Preparation',
-    district: district || 'Seemanchal Region',
-    message: message || '',
-    type: type || 'General Inquiry',
-    status: req.body.status || 'New Inquiry'
+    name: name.trim().slice(0, 120),
+    email: cleanEmail,
+    phone: cleanPhone,
+    university: typeof university === 'string' ? university.trim().slice(0, 120) : 'General',
+    course: typeof course === 'string' ? course.trim().slice(0, 160) : 'CUET / Entrance Preparation',
+    district: typeof district === 'string' ? district.trim().slice(0, 120) : 'Seemanchal Region',
+    message: typeof message === 'string' ? message.trim().slice(0, 2000) : '',
+    type: typeof type === 'string' ? type.trim().slice(0, 80) : 'General Inquiry',
+    status: 'New Inquiry'
   };
 
   try {
@@ -600,10 +864,17 @@ router.get('/contact', requireAdmin, async (req, res) => {
 // Update submission status in CRM
 router.put('/contact/:id', requireAdmin, async (req, res) => {
   try {
-    if (isConnected()) {
+    const { status } = req.body || {};
+    if (typeof status !== 'string' || !ALLOWED_CONTACT_STATUSES.has(status)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid status value.'
+      });
+    }
+    if (isConnected() && isValidObjectId(req.params.id)) {
       const updated = await Submission.findByIdAndUpdate(
         req.params.id, 
-        { status: req.body.status }, 
+        { $set: { status } }, 
         { new: true }
       );
       if (updated) {
@@ -613,6 +884,7 @@ router.put('/contact/:id', requireAdmin, async (req, res) => {
           data: { ...updated.toObject(), id: updated._id.toString() } 
         });
       }
+      return res.status(404).json({ success: false, message: 'Submission not found' });
     }
 
     const item = db.contactSubmissions.find(s => s.id === req.params.id || s._id === req.params.id);
@@ -629,9 +901,12 @@ router.put('/contact/:id', requireAdmin, async (req, res) => {
 // Delete submission from CRM
 router.delete('/contact/:id', requireAdmin, async (req, res) => {
   try {
-    if (isConnected()) {
-      await Submission.findByIdAndDelete(req.params.id);
-      return res.json({ success: true, message: 'Submission deleted from MongoDB' });
+    if (isConnected() && isValidObjectId(req.params.id)) {
+      const deleted = await Submission.findByIdAndDelete(req.params.id);
+      if (deleted) {
+        return res.json({ success: true, message: 'Submission deleted from MongoDB' });
+      }
+      return res.status(404).json({ success: false, message: 'Submission not found' });
     }
     db.contactSubmissions = db.contactSubmissions.filter(s => s.id !== req.params.id && s._id !== req.params.id);
     res.json({ success: true, message: 'Submission deleted' });
@@ -664,17 +939,22 @@ router.get('/ticker', async (req, res) => {
 });
 
 router.put('/ticker', requireAdmin, async (req, res) => {
+  const ticker = pickFields(req.body, ['enabled', 'category', 'text', 'link']);
+  if (ticker.link !== undefined && !isSafeUrl(ticker.link)) {
+    return res.status(400).json({ success: false, message: 'Invalid ticker link URL protocol.' });
+  }
+  if (typeof ticker.enabled === 'string') ticker.enabled = ticker.enabled === 'true';
   invalidateCache('ticker');
   invalidateCache('stats');
   try {
     if (isConnected()) {
-      const updated = await Stats.findOneAndUpdate({}, { ticker: req.body }, { upsert: true, new: true });
+      const updated = await Stats.findOneAndUpdate({}, { $set: { ticker } }, { upsert: true, new: true });
       return res.json({ success: true, message: 'Ticker updated in MongoDB', data: updated.ticker });
     }
-    db.ticker = req.body;
-    res.json({ success: true, message: 'Ticker updated', data: req.body });
+    db.ticker = ticker;
+    res.json({ success: true, message: 'Ticker updated', data: ticker });
   } catch (e) {
-    res.status(500).json({ success: false, message: e.message });
+    res.status(500).json({ success: false, message: 'Failed to update ticker.' });
   }
 });
 
@@ -704,17 +984,28 @@ router.get('/settings', async (req, res) => {
 });
 
 router.put('/settings', requireAdmin, async (req, res) => {
+  const ngoSettings = pickFields(req.body, [
+    'helplinePhone',
+    'helplineEmail',
+    'whatsappGroupUrl',
+    'delhiOffice',
+    'biharOffice',
+    'registrationNo'
+  ]);
+  if (ngoSettings.whatsappGroupUrl !== undefined && !isSafeUrl(ngoSettings.whatsappGroupUrl)) {
+    return res.status(400).json({ success: false, message: 'Invalid WhatsApp URL protocol.' });
+  }
   invalidateCache('settings');
   invalidateCache('stats');
   try {
     if (isConnected()) {
-      const updated = await Stats.findOneAndUpdate({}, { ngoSettings: req.body }, { upsert: true, new: true });
+      const updated = await Stats.findOneAndUpdate({}, { $set: { ngoSettings } }, { upsert: true, new: true });
       return res.json({ success: true, message: 'NGO settings saved in MongoDB', data: updated.ngoSettings });
     }
-    db.ngoSettings = req.body;
-    res.json({ success: true, message: 'NGO settings saved', data: req.body });
+    db.ngoSettings = ngoSettings;
+    res.json({ success: true, message: 'NGO settings saved', data: ngoSettings });
   } catch (e) {
-    res.status(500).json({ success: false, message: e.message });
+    res.status(500).json({ success: false, message: 'Failed to save settings.' });
   }
 });
 
@@ -748,6 +1039,14 @@ router.post('/admin/login', loginLimiter, (req, res) => {
   }
 
   res.status(401).json({ success: false, message: 'Invalid password.' });
+});
+
+// Verify active Admin session token
+router.get('/admin/verify', requireAdmin, (req, res) => {
+  res.json({
+    success: true,
+    user: { name: req.admin.name || 'ShED Forum Admin', role: req.admin.role || 'SuperAdmin' }
+  });
 });
 
 // --- Live ShED RAG AI Endpoints (Gemini + MongoDB Atlas Vector Search) ---
@@ -832,6 +1131,16 @@ router.post('/retrieve', ragLimiter, async (req, res) => {
 // Mount router on both '/api' and '/' to ensure 100% compatibility in all environments
 app.use('/api', router);
 app.use('/', router);
+
+// Clean JSON error handler (handles Multer size/MIME errors & CORS rejections)
+app.use((err, req, res, next) => {
+  if (!err) return next();
+  if (err.code === 'LIMIT_FILE_SIZE') {
+    return res.status(400).json({ success: false, message: 'File is too large. Maximum image size is 12 MB.' });
+  }
+  const status = err.status || 400;
+  res.status(status).json({ success: false, message: err.message || 'Request failed.' });
+});
 
 // --- Universal Execution Controller (Local Machine, Vercel Services, and Serverless) ---
 if (!isVercel) {

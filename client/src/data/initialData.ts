@@ -263,12 +263,48 @@ export const initialData = {
   patrons: [
     {
       id: "1",
-      name: "Prof. Mujibur Rahman",
-      title: "Chief Patron & Academic Mentor",
+      name: "Prof. Mujeebur Rahman",
+      title: "Patron, ShED Forum",
       email: "mujeeburrahman1972@gmail.com",
-      designation: "Professor & Senior University Academician",
-      quote: "Education is not merely a means of personal advancement; it is the foundation of community empowerment and lasting social transformation.",
-      image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80"
+      designation: "Professor at Jawaharlal Nehru University",
+      quote: "Education is the surest path to empowerment and lasting social progress.",
+      image: "/images/patrons/prof-mujeebur-rahman.jpg"
+    },
+    {
+      id: "9",
+      name: "Md Shahnawaz Haidar",
+      title: "Patron, ShED Forum",
+      email: "patron.shahnawaz@shedforum.org",
+      designation: "Section Officer, MANUU",
+      quote: "Education is not merely a means of acquiring knowledge or securing employment; it is the most powerful instrument for individual empowerment, social transformation and collective progress.",
+      image: "/images/patrons/md-shahnawaz-haidar.jpg"
+    },
+    {
+      id: "4",
+      name: "Tauquir Alam",
+      title: "Patron, The ShED Forum",
+      email: "tauquir1983@gmail.com",
+      designation: "Community Leader & Educational Catalyst",
+      quote: "Education is not merely a means of acquiring a degree; it is a powerful instrument of empowerment, dignity, equality and social transformation.",
+      image: "/images/patrons/tauquir-alam.jpg"
+    },
+    {
+      id: "9",
+      name: "Md Shahnawaz Haidar",
+      title: "Patron, ShED Forum",
+      email: "patron.shahnawaz@shedforum.org",
+      designation: "Section Officer, MANUU",
+      quote: "Education is not merely a means of acquiring knowledge or securing employment; it is the most powerful instrument for individual empowerment, social transformation and collective progress.",
+      image: "/images/patrons/md-shahnawaz-haidar.jpg"
+    },
+    {
+      id: "4",
+      name: "Tauquir Alam",
+      title: "Patron, The ShED Forum",
+      email: "tauquir1983@gmail.com",
+      designation: "Community Leader & Educational Catalyst",
+      quote: "Education is not merely a means of acquiring a degree; it is a powerful instrument of empowerment, dignity, equality and social transformation.",
+      image: "/images/patrons/tauquir-alam.jpg"
     },
     {
       id: "2",
@@ -287,15 +323,6 @@ export const initialData = {
       designation: "Imam Bukhari University",
       quote: "Connecting our young scholars with national centers of excellence ensures a bright future anchored in knowledge and moral ethics.",
       image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80"
-    },
-    {
-      id: "4",
-      name: "Tauquir Alam",
-      title: "Patron & Executive Advisor",
-      email: "tauquir1983@gmail.com",
-      designation: "Community Leader & Educational Catalyst",
-      quote: "Every student supported today becomes a mentor for ten more tomorrow. This chain reaction is the heart of ShED Forum.",
-      image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80"
     },
     {
       id: "5",

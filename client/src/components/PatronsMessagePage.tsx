@@ -1,23 +1,64 @@
-import React, { useState, useEffect } from 'react';
-import { ArrowLeft, ArrowRight, Play, X, FileText, ChevronRight } from 'lucide-react';
+import React from 'react';
+import { ArrowLeft, ArrowRight, FileText, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { PageHeroBanner } from './PageHeroBanner';
 
-const distinguishedPatrons = [
+export interface PatronItem {
+  id: string;
+  name: string;
+  role: string;
+  institution: string;
+  designation: string;
+  messageTitle?: string;
+  quote: string;
+  fullMessage: string;
+  image: string;
+  featured?: boolean;
+  isVerbatimMessage?: boolean;
+}
+
+export const distinguishedPatrons: PatronItem[] = [
   {
     id: '1',
-    name: 'Prof. Mujibur Rahman',
-    role: 'Chief Academic Patron & Senior University Mentor',
-    institution: 'Jamia Millia Islamia / Academician',
-    designation: 'Professor & Senior University Academician',
-    quote:
-      'Education is not merely a means of personal advancement; it is the foundation of community empowerment and lasting social transformation.',
+    name: 'Prof. Mujeebur Rahman',
+    role: 'Patron, ShED Forum',
+    institution: 'Professor, Jawaharlal Nehru University',
+    designation: 'Professor at Jawaharlal Nehru University (JNU)',
+    quote: 'Education is the surest path to empowerment and lasting social progress.',
     fullMessage:
-      'When we established ShED Forum in 2018, our goal was simple yet profound: to ensure that no talented student in Seemanchal remains deprived of higher education simply due to lack of guidance or awareness. Higher education opens doors to self-reliance, intellectual leadership, and social dignity. I invite every scholar, mentor, and family member to join hands in this educational crusade.',
-    image:
-      'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80',
-    badge: 'Chief Academic Patron',
-    hasVideo: true
+      'It gives me immense pleasure to be associated with the ShED Forum as its Patron. What began as a modest student initiative has grown into a meaningful educational movement, creating pathways to higher education for young people of the Shershabadi community. Its emphasis on guidance, mentorship, academic support and collective responsibility reflects a simple but powerful conviction: education is the surest path to empowerment and lasting social progress. I particularly appreciate the Forum’s efforts to reach students at the grassroots and connect them with universities and wider opportunities. I congratulate the founders, mentors, alumni and volunteers for their dedicated service and hope that ShED Forum will continue to educate, empower and inspire generations to excel.',
+    image: '/images/patrons/prof-mujeebur-rahman.jpg',
+    featured: true,
+    isVerbatimMessage: true
+  },
+  {
+    id: '9',
+    name: 'Md Shahnawaz Haidar',
+    role: 'Patron, ShED Forum',
+    institution: 'Section Officer, MANUU',
+    designation: 'Section Officer, Maulana Azad National Urdu University (MANUU)',
+    messageTitle: 'Education is the Foundation of Empowerment and Social Transformation',
+    quote:
+      'Education is not merely a means of acquiring knowledge or securing employment; it is the most powerful instrument for individual empowerment, social transformation and collective progress.',
+    fullMessage:
+      "It is a matter of great pleasure and honour for me to be associated with the Shershahbadi Educational Dialogue Forum (ShED Forum). I sincerely appreciate the initiative taken by the Forum to promote education, intellectual awareness, social responsibility and community development.\n\nEducation is not merely a means of acquiring knowledge or securing employment; it is the most powerful instrument for individual empowerment, social transformation and collective progress. A community's true strength lies in its commitment to education, particularly in ensuring equal opportunities for children, girls, women and socio-economically disadvantaged sections of society.\n\nThe Shershahbadi community possesses immense potential, talent and determination. However, unlocking this potential requires sustained efforts towards educational awareness, academic excellence, career guidance, skill development and greater participation in higher and professional education. I believe that ShED Forum can play a meaningful role in bringing together academicians, professionals, intellectuals and socially committed individuals to create opportunities for the younger generation.\n\nI particularly encourage the Forum to focus on girls' education, mentorship, scholarships, competitive examination guidance, digital literacy and leadership development. Special attention should be given to first-generation learners and students from economically weaker backgrounds so that financial or social circumstances do not prevent them from realising their aspirations.\n\nI firmly believe that the progress of any community must be rooted in the values of inclusiveness, mutual respect, integrity and service to humanity. Our collective endeavour should not only be to achieve educational advancement within the community but also to contribute positively to the development of society and the nation.\n\nI extend my wholehearted support, encouragement and best wishes to ShED Forum. I hope the Forum emerges as a credible, inclusive and forward-looking platform that inspires young minds, nurtures talent and transforms educational aspirations into meaningful achievements.\n\nWith warm wishes for the continued success of ShED Forum.",
+    image: '/images/patrons/md-shahnawaz-haidar.jpg',
+    featured: true,
+    isVerbatimMessage: true
+  },
+  {
+    id: '4',
+    name: 'Tauquir Alam',
+    role: 'Patron, The ShED Forum',
+    institution: 'Community Leader & Educational Catalyst',
+    designation: 'Community Leader & Educational Catalyst',
+    quote:
+      'Education is not merely a means of acquiring a degree; it is a powerful instrument of empowerment, dignity, equality and social transformation.',
+    fullMessage:
+      'Education is not merely a means of acquiring a degree; it is a powerful instrument of empowerment, dignity, equality and social transformation. For any community seeking meaningful progress, investing in the education of its young generation must remain the highest priority.\n\nThe ShED Forum is playing an important role in creating awareness about higher education and encouraging Shershahbadi students to dream beyond limitations. By connecting students with educational opportunities, guidance, mentorship and a supportive network, the Forum is helping build a culture where education is seen not only as a personal achievement but also as a responsibility towards society.\n\nI firmly believe that every talented and hardworking student deserves the opportunity to pursue higher education, irrespective of social or economic circumstances. Our collective responsibility is to identify talent, remove barriers and provide young people with the confidence and resources they need to move forward.\n\nI congratulate all the students, alumni, mentors, patrons, well-wishers and members of The ShED Forum whose collective efforts are contributing to this important mission.',
+    image: '/images/patrons/tauquir-alam.jpg',
+    featured: true,
+    isVerbatimMessage: true
   },
   {
     id: '2',
@@ -30,9 +71,7 @@ const distinguishedPatrons = [
     fullMessage:
       'An educated community is a resilient community. By guiding our young men and women into top central universities, ShED Forum is preparing the next generation of lawyers, administrators, judges, and policy experts who will defend rights and serve the nation.',
     image:
-      'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80',
-    badge: 'Legal Luminary',
-    hasVideo: false
+      'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: '3',
@@ -45,24 +84,7 @@ const distinguishedPatrons = [
     fullMessage:
       'Knowledge combined with ethical character is the cornerstone of societal progress. ShED Forum nurtures both academic brilliance and community responsibility in every student.',
     image:
-      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80',
-    badge: 'Educational Patron',
-    hasVideo: false
-  },
-  {
-    id: '4',
-    name: 'Tauquir Alam',
-    role: 'Patron & Executive Advisor',
-    institution: 'Community Leader & Educational Catalyst',
-    designation: 'Community Leader & Educational Catalyst',
-    quote:
-      'Every student supported today becomes a mentor for ten more tomorrow. This chain reaction is the heart of ShED Forum.',
-    fullMessage:
-      "Our 'Pay-It-Forward' framework ensures that community progress becomes self-sustaining. When one student clears CUET and enters university, they light the lamp for their entire village.",
-    image:
-      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80',
-    badge: 'Executive Pillar',
-    hasVideo: false
+      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: '5',
@@ -75,9 +97,7 @@ const distinguishedPatrons = [
     fullMessage:
       "Choosing International Women's Day as ShED's Foundation Day was a conscious commitment. Today, seeing 38% female enrollment in our coaching drives fills us with immense hope for the future.",
     image:
-      'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=800&q=80',
-    badge: "Women's Empowerment Lead",
-    hasVideo: false
+      'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: '6',
@@ -90,9 +110,7 @@ const distinguishedPatrons = [
     fullMessage:
       'Seemanchal has been left behind for too long when it comes to quality educational infrastructure. ShED Forum is filling that void through dedicated volunteer work, and I am proud to stand by its mission.',
     image:
-      'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=800&q=80',
-    badge: 'Legislative Patron',
-    hasVideo: false
+      'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: '7',
@@ -105,9 +123,7 @@ const distinguishedPatrons = [
     fullMessage:
       'Seemanchal possesses boundless human potential. What our youth needed was awareness and campus helpdesks. ShED Forum has successfully bridged that distance.',
     image:
-      'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80',
-    badge: 'Community Patron',
-    hasVideo: false
+      'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: '8',
@@ -120,30 +136,22 @@ const distinguishedPatrons = [
     fullMessage:
       'The state legislature must work hand in hand with civil society organisations like ShED Forum. Educational equity is not a privilege; it is a constitutional right for every child in Seemanchal.',
     image:
-      'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80',
-    badge: 'MLA Patron',
-    hasVideo: false
+      'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80'
   }
 ];
 
-/* ── Individual Patron Detail View (Pratham Editorial Spread) ─────── */
-const PatronDetail: React.FC<{ patron: (typeof distinguishedPatrons)[0] }> = ({ patron }) => {
-  const [videoOpen, setVideoOpen] = useState(false);
-
-  useEffect(() => {
-    if (!videoOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setVideoOpen(false);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [videoOpen]);
+/* ── Individual Patron Letter Reader (Clean Editorial Spread) ─────── */
+const PatronDetail: React.FC<{ patron: PatronItem }> = ({ patron }) => {
+  const currentIndex = distinguishedPatrons.findIndex((p) => p.id === patron.id);
+  const prevPatron =
+    distinguishedPatrons[(currentIndex - 1 + distinguishedPatrons.length) % distinguishedPatrons.length];
+  const nextPatron = distinguishedPatrons[(currentIndex + 1) % distinguishedPatrons.length];
 
   return (
     <div className="bg-white min-h-screen">
       {/* Quiet Breadcrumb Bar */}
       <div className="bg-[#F4F6F9] border-b border-[#D6DCE3]">
-        <div className="editorial-shell py-3 flex items-center justify-between gap-4 text-[12.5px]">
+        <div className="editorial-shell py-3.5 flex items-center justify-between gap-4 text-[12.5px]">
           <nav className="flex items-center gap-2 text-[#4E5A68] truncate" aria-label="Breadcrumb">
             <Link to="/" className="hover:text-[#0050A0] transition-colors">
               Home
@@ -158,96 +166,138 @@ const PatronDetail: React.FC<{ patron: (typeof distinguishedPatrons)[0] }> = ({ 
 
           <Link
             to="/patrons-message"
-            className="shrink-0 inline-flex items-center gap-1.5 font-semibold text-[#0050A0] hover:underline"
+            className="inline-flex items-center gap-1.5 font-semibold text-[#0050A0] hover:underline shrink-0"
           >
-            <ArrowLeft className="w-4 h-4" /> All Patrons
+            <ArrowLeft className="w-3.5 h-3.5" /> All Patrons
           </Link>
         </div>
       </div>
 
-      {/* Main Spread */}
-      <article className="editorial-shell py-12 sm:py-18">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* Left: Clean Uncluttered Portrait */}
-          <div className="lg:col-span-4 space-y-4">
-            <div className="relative overflow-hidden rounded-[6px] bg-[#E8ECF0] aspect-[4/5]">
+      {/* Main Letter Spread */}
+      <article className="editorial-shell py-14 sm:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+          {/* Left: Plain Framed Portrait & Credentials */}
+          <aside className="lg:col-span-4 lg:sticky lg:top-[104px] space-y-5">
+            <div className="overflow-hidden rounded-[6px] bg-[#F4F6F9] border border-[#D6DCE3] aspect-[4/5]">
               <img
                 src={patron.image}
                 alt={patron.name}
                 className="w-full h-full object-cover object-top"
                 onError={(e) => {
-                  (e.target as HTMLImageElement).src = '/images/hero/slide-1-classroom.jpg';
+                  (e.target as HTMLImageElement).src = '/images/hero/slide-3-campus.jpg';
                 }}
               />
-              {patron.hasVideo && (
-                <button
-                  type="button"
-                  onClick={() => setVideoOpen(true)}
-                  aria-label={`Play keynote message by ${patron.name}`}
-                  className="absolute inset-0 bg-[#121820]/25 hover:bg-[#121820]/15 transition-colors flex items-center justify-center cursor-pointer"
-                >
-                  <span className="w-16 h-16 rounded-full bg-white text-[#D90416] flex items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.25)]">
-                    <Play className="w-6 h-6 fill-current ml-0.5" />
-                  </span>
-                </button>
-              )}
             </div>
 
-            <div className="pt-1 space-y-1 border-t border-[#E8ECF0]">
-              <div className="text-[13px] font-semibold text-[#006B26] pt-2">{patron.role}</div>
-              <div className="text-[13px] text-[#4E5A68]">{patron.institution}</div>
+            <div className="space-y-1 pt-1">
+              <div className="font-display text-2xl text-[#121820] leading-snug">
+                {patron.name}
+              </div>
+              <div className="text-[13px] font-semibold text-[#006B26]">{patron.role}</div>
+              <div className="text-[13.5px] text-[#4E5A68] leading-snug">{patron.institution}</div>
             </div>
-          </div>
 
-          {/* Right: Editorial Message */}
-          <div className="lg:col-span-8 space-y-7 max-w-[68ch]">
-            <header className="space-y-2">
-              <h1 className="font-display text-3xl sm:text-5xl text-[#121820] leading-[1.15]">
-                Message from {patron.name}
+            <div className="h-[2px] w-full flex overflow-hidden rounded-full" aria-hidden="true">
+              <span className="flex-1 bg-[#D90416]" />
+              <span className="flex-1 bg-[#0050A0]" />
+              <span className="flex-1 bg-[#008830]" />
+            </div>
+          </aside>
+
+          {/* Right: Editorial Message Column */}
+          <div className="lg:col-span-8 space-y-7 max-w-[64ch]">
+            <header className="space-y-3">
+              <h1 className="font-display text-3xl sm:text-5xl text-[#121820] leading-[1.12] text-pretty">
+                {patron.messageTitle ? patron.messageTitle : `Message from ${patron.name}`}
               </h1>
-              <p className="text-[14px] font-medium text-[#4E5A68]">{patron.badge}</p>
+              <p className="text-[14px] font-medium text-[#4E5A68]">
+                {patron.name} · {patron.institution}
+              </p>
             </header>
 
-            <blockquote className="py-6 border-y border-[#D6DCE3]">
-              <p className="font-reading italic text-[20px] sm:text-[23px] leading-[1.55] text-[#0050A0]">
+            <blockquote className="pl-5 sm:pl-6 border-l-[3px] border-[#0050A0] py-1">
+              <p className="font-reading italic text-[20px] sm:text-[23px] leading-[1.55] text-[#121820] text-pretty">
                 “{patron.quote}”
               </p>
             </blockquote>
 
-            <div className="space-y-5 font-reading text-[17px] leading-[1.8] text-[#2A3441]">
-              <p>{patron.fullMessage}</p>
-              <p>
-                As a patron of <strong className="text-[#121820]">The ShED Forum</strong>, I remain
-                committed to ensuring that every student from Seemanchal’s Shershahbadi community has
-                access to the same opportunities as students from privileged backgrounds. The work of
-                our volunteers, mentors, and scholars is a testament to what collective determination
-                can achieve.
-              </p>
+            <div className="space-y-5 font-reading text-[17px] leading-[1.82] text-[#2A3441] text-pretty">
+              {patron.fullMessage.split('\n\n').map((para, idx) => (
+                <p key={idx}>{para}</p>
+              ))}
+              {!patron.isVerbatimMessage && (
+                <p>
+                  As a patron of <strong className="text-[#121820]">The ShED Forum</strong>, I remain
+                  committed to ensuring that every student from Seemanchal’s Shershahbadi community has
+                  access to the same opportunities as students from privileged backgrounds. The work of
+                  our volunteers, mentors, and scholars is a testament to what collective determination
+                  can achieve.
+                </p>
+              )}
             </div>
 
-            <div className="pt-6 border-t border-[#D6DCE3] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            {/* Signature & Booklet Action */}
+            <div className="pt-8 border-t border-[#D6DCE3] flex flex-col sm:flex-row sm:items-center justify-between gap-5">
               <div>
                 <div className="font-reading italic text-xl font-bold text-[#121820]">
                   {patron.name}
                 </div>
-                <div className="text-[13px] text-[#4E5A68]">{patron.role}, The ShED Forum</div>
+                <div className="text-[13px] text-[#4E5A68]">
+                  {patron.role} · {patron.institution}
+                </div>
               </div>
               <Link
                 to="/publications"
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0050A0] hover:bg-[#003B78] text-white text-[12px] font-bold uppercase tracking-[0.06em] rounded-[3px] transition-colors shrink-0"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#0050A0] hover:bg-[#003B78] text-white text-[12px] font-bold uppercase tracking-[0.06em] rounded-[3px] transition-colors shrink-0"
               >
                 <FileText className="w-4 h-4" /> Official Booklet PDF
               </Link>
             </div>
+
+            {/* Previous / Next Patron Navigation */}
+            <nav
+              aria-label="Navigate patron messages"
+              className="pt-6 border-t border-[#E8ECF0] grid grid-cols-1 sm:grid-cols-2 gap-4"
+            >
+              <Link
+                to={`/patrons-message?id=${prevPatron.id}`}
+                className="group flex items-center gap-3 p-4 rounded-[6px] bg-[#F4F6F9] hover:bg-[#EBF2FA] border border-[#D6DCE3] transition-colors"
+              >
+                <ChevronLeft className="w-4 h-4 text-[#0050A0] shrink-0" />
+                <div className="min-w-0">
+                  <div className="text-[11px] font-bold uppercase tracking-[0.07em] text-[#4E5A68]">
+                    Previous
+                  </div>
+                  <div className="font-display text-[15.5px] text-[#121820] group-hover:text-[#0050A0] truncate transition-colors">
+                    {prevPatron.name}
+                  </div>
+                </div>
+              </Link>
+
+              <Link
+                to={`/patrons-message?id=${nextPatron.id}`}
+                className="group flex items-center justify-end gap-3 p-4 rounded-[6px] bg-[#F4F6F9] hover:bg-[#EBF2FA] border border-[#D6DCE3] transition-colors text-right"
+              >
+                <div className="min-w-0">
+                  <div className="text-[11px] font-bold uppercase tracking-[0.07em] text-[#4E5A68]">
+                    Next
+                  </div>
+                  <div className="font-display text-[15.5px] text-[#121820] group-hover:text-[#0050A0] truncate transition-colors">
+                    {nextPatron.name}
+                  </div>
+                </div>
+                <ChevronRight className="w-4 h-4 text-[#0050A0] shrink-0" />
+              </Link>
+            </nav>
           </div>
         </div>
       </article>
 
-      {/* Other Patrons Strip */}
+      {/* Other Advisory Council Members */}
       <section className="py-14 bg-[#F4F6F9] border-t border-[#D6DCE3]">
         <div className="editorial-shell space-y-8">
           <h2 className="font-display text-2xl sm:text-3xl text-[#121820]">
-            Other Members of Our Advisory Council
+            More from Our Patrons &amp; Guidance Board
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
             {distinguishedPatrons
@@ -258,170 +308,208 @@ const PatronDetail: React.FC<{ patron: (typeof distinguishedPatrons)[0] }> = ({ 
                   to={`/patrons-message?id=${p.id}`}
                   className="group block space-y-2.5"
                 >
-                  <div className="overflow-hidden rounded-[6px] bg-[#E8ECF0] aspect-[4/5]">
+                  <div className="overflow-hidden rounded-[6px] bg-white border border-[#D6DCE3] aspect-[4/5]">
                     <img
                       src={p.image}
                       alt={p.name}
                       className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500 ease-out"
                     />
                   </div>
-                  <div>
-                    <h3 className="font-display text-lg text-[#121820] group-hover:text-[#0050A0] transition-colors leading-snug">
+                  <div className="space-y-0.5">
+                    <div className="font-display text-base text-[#121820] group-hover:text-[#0050A0] transition-colors leading-snug">
                       {p.name}
-                    </h3>
-                    <p className="text-[12.5px] font-semibold text-[#006B26] leading-snug">
-                      {p.badge}
-                    </p>
+                    </div>
+                    <div className="text-[12px] text-[#4E5A68] line-clamp-1">{p.institution}</div>
                   </div>
                 </Link>
               ))}
           </div>
         </div>
       </section>
-
-      {/* Keynote Video Modal */}
-      {videoOpen && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#121820]/80"
-          onClick={() => setVideoOpen(false)}
-          role="dialog"
-          aria-modal="true"
-        >
-          <div
-            className="bg-[#121820] rounded-[6px] max-w-3xl w-full border border-white/15 overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="px-5 py-3 flex justify-between items-center border-b border-white/10 text-white">
-              <span className="text-[13px] font-semibold">{patron.name} — Keynote Address</span>
-              <button
-                type="button"
-                onClick={() => setVideoOpen(false)}
-                className="p-1 text-white/80 hover:text-white cursor-pointer"
-                aria-label="Close video"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            <div className="aspect-video w-full bg-black">
-              <iframe
-                className="w-full h-full border-0"
-                src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1"
-                title="ShED Forum Keynote Address"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 };
 
-/* ── Main Patrons Listing Page (Pratham Leadership Layout) ────────── */
+/* ── Main Patrons & Leadership Listing Page ───────────────────────── */
 export const PatronsMessagePage: React.FC = () => {
   const [searchParams] = useSearchParams();
   const patronId = searchParams.get('id');
-  const selectedPatron = patronId ? distinguishedPatrons.find((p) => p.id === patronId) : null;
 
-  if (selectedPatron) {
-    return <PatronDetail patron={selectedPatron} />;
+  if (patronId) {
+    const selectedPatron = distinguishedPatrons.find((p) => p.id === patronId);
+    if (selectedPatron) {
+      return <PatronDetail patron={selectedPatron} />;
+    }
   }
 
-  const [featured, ...others] = distinguishedPatrons;
+  const featuredPatrons = distinguishedPatrons.filter((p) => p.featured);
+  const councilPatrons = distinguishedPatrons.filter((p) => !p.featured);
 
   return (
     <div className="bg-white min-h-screen">
       <PageHeroBanner
-        image="/images/story-header.jpg"
-        badgeText="Patrons & Advisory Council"
-        subtitle="Academicians, judicial officers, legislators, and community leaders guiding The ShED Forum."
-        alt="The ShED Forum Patrons & Advisory Council"
+        image="/images/hero/slide-3-campus.jpg"
+        badgeText="Patrons & Messages"
+        subtitle="Guidance, vision, and reflections from the academicians, administrators, and community leaders supporting The ShED Forum."
+        alt="ShED Forum Patrons and Guidance Board"
       />
 
-      {/* Chief Patron 50/50 Spotlight (Pratham Leadership Style) */}
-      <section className="py-14 sm:py-20 bg-[#F4F6F9] border-b border-[#D6DCE3]">
-        <div className="editorial-shell grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-          <Link
-            to={`/patrons-message?id=${featured.id}`}
-            className="lg:col-span-5 block overflow-hidden rounded-[6px] bg-[#E8ECF0] aspect-[4/5] max-w-[420px] w-full mx-auto lg:mx-0 group"
-          >
-            <img
-              src={featured.image}
-              alt={featured.name}
-              className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500 ease-out"
-            />
-          </Link>
-
-          <div className="lg:col-span-7 space-y-5">
-            <h2 className="font-display text-3xl sm:text-5xl text-[#121820] leading-[1.12]">
-              {featured.name}
+      {/* Editorial Opening Intro */}
+      <section className="py-12 sm:py-16 bg-white border-b border-[#E8ECF0]">
+        <div className="editorial-shell">
+          <div className="max-w-3xl space-y-4">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.6rem] text-[#121820] leading-[1.15]">
+              Voices guiding a grassroots educational movement
             </h2>
-            <p className="text-[14px] font-semibold text-[#006B26]">{featured.role}</p>
-            <blockquote className="font-reading italic text-[18px] sm:text-[21px] leading-[1.6] text-[#121820] max-w-[54ch] text-pretty">
-              “{featured.quote}”
-            </blockquote>
-            <p className="font-reading text-[15.5px] leading-[1.7] text-[#4E5A68] max-w-[60ch]">
-              {featured.fullMessage}
+            <p className="font-reading text-[16.5px] sm:text-[17.5px] leading-[1.7] text-[#3B4654] text-pretty">
+              Our Patrons and Advisory Council bring together university faculty, administrators,
+              judicial officers, and community advocates committed to widening higher education
+              access for first-generation scholars from Seemanchal.
             </p>
-            <div className="pt-2">
-              <Link
-                to={`/patrons-message?id=${featured.id}`}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-[#0050A0] hover:bg-[#003B78] text-white text-[12px] font-bold uppercase tracking-[0.06em] rounded-[3px] transition-colors"
-              >
-                Read Full Message <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
           </div>
         </div>
       </section>
 
-      {/* Remaining Advisory Council Grid (Clean Portraits, Zero Overlays) */}
-      <section className="py-14 sm:py-22">
-        <div className="editorial-shell space-y-12">
-          <div className="max-w-2xl space-y-2">
+      {/* Featured Patron Letters (Alternating 50/50 Editorial Spreads) */}
+      <section className="divide-y divide-[#D6DCE3]">
+        {featuredPatrons.map((patron, idx) => {
+          const reverse = idx % 2 === 1;
+          const openingParagraph = patron.fullMessage.split('\n\n')[0];
+          return (
+            <div
+              key={patron.id}
+              className={idx % 2 === 0 ? 'bg-[#F4F6F9] py-14 sm:py-20' : 'bg-white py-14 sm:py-20'}
+            >
+              <div className="editorial-shell grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                {/* Portrait Column */}
+                <Link
+                  to={`/patrons-message?id=${patron.id}`}
+                  className={`lg:col-span-5 block group ${reverse ? 'lg:order-2' : 'lg:order-1'}`}
+                >
+                  <div className="overflow-hidden rounded-[6px] bg-white border border-[#D6DCE3] aspect-[4/5] max-w-[420px] mx-auto lg:mx-0 lg:ml-auto">
+                    <img
+                      src={patron.image}
+                      alt={patron.name}
+                      className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700 ease-out"
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).src = '/images/hero/slide-3-campus.jpg';
+                      }}
+                    />
+                  </div>
+                </Link>
+
+                {/* Message Column */}
+                <div
+                  className={`lg:col-span-7 space-y-5 max-w-[60ch] ${
+                    reverse ? 'lg:order-1' : 'lg:order-2'
+                  }`}
+                >
+                  <div className="space-y-1.5">
+                    <h3 className="font-display text-3xl sm:text-4xl text-[#121820] leading-[1.15]">
+                      {patron.name}
+                    </h3>
+                    <p className="text-[13.5px] font-semibold text-[#006B26]">
+                      {patron.role} · {patron.institution}
+                    </p>
+                  </div>
+
+                  <blockquote className="pl-5 border-l-[3px] border-[#0050A0]">
+                    <p className="font-reading italic text-[19px] sm:text-[21px] leading-[1.55] text-[#121820] text-pretty">
+                      “{patron.quote}”
+                    </p>
+                  </blockquote>
+
+                  <p className="font-reading text-[16px] leading-[1.72] text-[#3B4654] text-pretty line-clamp-4">
+                    {openingParagraph}
+                  </p>
+
+                  <div className="pt-2">
+                    <Link
+                      to={`/patrons-message?id=${patron.id}`}
+                      className="inline-flex items-center gap-2 px-6 py-3 bg-[#0050A0] hover:bg-[#003B78] text-white text-[12px] font-bold uppercase tracking-[0.06em] rounded-[3px] transition-colors"
+                    >
+                      Read Full Message <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </section>
+
+      {/* Advisory Council Directory Grid */}
+      <section className="py-16 sm:py-22 bg-[#F4F6F9] border-t border-[#D6DCE3]">
+        <div className="editorial-shell space-y-10 sm:space-y-12">
+          <div className="space-y-2 max-w-2xl">
             <h2 className="font-display text-3xl sm:text-4xl text-[#121820]">
-              Our Guidance Board
+              Advisory Council &amp; Patrons
             </h2>
-            <p className="font-reading text-[15.5px] text-[#4E5A68]">
-              Select any patron below to read their full address to scholars and families.
+            <p className="font-reading text-[16px] text-[#4E5A68]">
+              Select any patron below to read their full message and vision for ShED Forum.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 sm:gap-x-8 gap-y-12">
-            {others.map((patron) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-7 gap-y-10">
+            {councilPatrons.map((patron) => (
               <Link
                 key={patron.id}
                 to={`/patrons-message?id=${patron.id}`}
-                className="group flex flex-col gap-3.5"
+                className="group flex flex-col bg-white rounded-[6px] border border-[#D6DCE3] overflow-hidden hover:border-[#0050A0]/40 transition-colors"
               >
-                <div className="overflow-hidden rounded-[6px] bg-[#E8ECF0] aspect-[4/5]">
+                <div className="overflow-hidden bg-[#E8ECF0] aspect-[4/5]">
                   <img
                     src={patron.image}
                     alt={patron.name}
                     className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500 ease-out"
                     onError={(e) => {
-                      (e.target as HTMLImageElement).src = '/images/hero/slide-1-classroom.jpg';
+                      (e.target as HTMLImageElement).src = '/images/hero/slide-3-campus.jpg';
                     }}
                   />
                 </div>
-                <div className="space-y-1">
-                  <h3 className="font-display text-lg sm:text-xl text-[#121820] group-hover:text-[#0050A0] transition-colors leading-snug">
-                    {patron.name}
-                  </h3>
-                  <p className="text-[12.5px] font-semibold text-[#006B26] leading-snug">
-                    {patron.badge}
-                  </p>
-                  <p className="font-reading italic text-[13.5px] leading-relaxed text-[#4E5A68] line-clamp-2 pt-1">
-                    “{patron.quote}”
-                  </p>
-                  <div className="pt-1 inline-flex items-center gap-1 text-[12px] font-bold uppercase tracking-[0.05em] text-[#0050A0] group-hover:underline">
+                <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                  <div className="space-y-1.5">
+                    <h3 className="font-display text-xl text-[#121820] group-hover:text-[#0050A0] transition-colors leading-snug">
+                      {patron.name}
+                    </h3>
+                    <p className="text-[12.5px] font-semibold text-[#006B26] leading-snug">
+                      {patron.role}
+                    </p>
+                    <p className="text-[12.5px] text-[#4E5A68] leading-snug">
+                      {patron.institution}
+                    </p>
+                    <p className="pt-2 font-reading italic text-[14px] leading-[1.55] text-[#3B4654] line-clamp-3">
+                      “{patron.quote}”
+                    </p>
+                  </div>
+                  <div className="pt-2 border-t border-[#E8ECF0] inline-flex items-center gap-1 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0050A0]">
                     Read Message <ChevronRight className="w-3.5 h-3.5" />
                   </div>
                 </div>
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Closing CTA */}
+      <section className="bg-[#0050A0] text-white">
+        <div className="editorial-shell py-14 sm:py-16 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+          <div className="space-y-2 max-w-xl">
+            <h2 className="font-display text-3xl sm:text-4xl text-white">
+              Read the official 2026 ShED Forum booklet
+            </h2>
+            <p className="font-reading text-[16px] text-[#DCE9F7] leading-relaxed">
+              Download our complete annual publication covering university chapters, coaching
+              results, and patron reflections.
+            </p>
+          </div>
+          <Link
+            to="/publications"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-white text-[#0050A0] hover:bg-[#F4F6F9] text-[12px] font-bold uppercase tracking-[0.06em] rounded-[3px] transition-colors shrink-0"
+          >
+            <FileText className="w-4 h-4" /> Browse Publications
+          </Link>
         </div>
       </section>
     </div>

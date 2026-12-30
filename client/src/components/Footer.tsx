@@ -263,9 +263,6 @@ export const Footer: React.FC = () => {
             <Link to="/patrons-message" className="hover:text-[#0050A0] transition-colors">
               Advisory Board
             </Link>
-            <Link to="/admin" className="hover:text-[#0050A0] transition-colors">
-              Admin Portal
-            </Link>
           </div>
         </div>
       </div>

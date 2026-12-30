@@ -8,71 +8,34 @@ import {
 } from 'lucide-react';
 import { ApiService } from '../services/api';
 
-// Sample mock submissions to showcase full CRM if server array is fresh
-const demoSubmissions = [
-  {
-    id: 'sub_1',
-    name: 'Md Tarique Anwer',
-    phone: '9876543210',
-    email: 'tarique.anwer@gmail.com',
-    university: 'Jamia Millia Islamia',
-    course: 'B.A. (Hons) Political Science',
-    district: 'Kishanganj, Bihar',
-    status: 'Admitted',
-    message: 'Need hostel application assistance and scholarship guidance for Jamia.',
-    createdAt: '2026-04-02T10:30:00Z'
-  },
-  {
-    id: 'sub_2',
-    name: 'Zeba Parveen',
-    phone: '9123456780',
-    email: 'zeba.parveen@gmail.com',
-    university: 'AMU Aligarh',
-    course: 'B.Sc. Chemistry',
-    district: 'Purnea, Bihar',
-    status: 'Mentor Assigned',
-    message: 'Attending SCG online classes. Inquired about AMU girls hostel allocation dates.',
-    createdAt: '2026-04-05T14:15:00Z'
-  },
-  {
-    id: 'sub_3',
-    name: 'Shahid Raza',
-    phone: '9988776655',
-    email: 'shahid.raza@gmail.com',
-    university: 'MANUU Hyderabad',
-    course: 'Diploma in Education (D.El.Ed)',
-    district: 'Katihar, Bihar',
-    status: 'Contacted',
-    message: 'Interested in MANUU education entrance syllabus and free test series.',
-    createdAt: '2026-04-08T09:45:00Z'
-  },
-  {
-    id: 'sub_4',
-    name: 'Farhana Khatoon',
-    phone: '9811223344',
-    email: 'farhana.khatoon@gmail.com',
-    university: 'JNU New Delhi',
-    course: 'M.A. International Relations',
-    district: 'Malda, West Bengal',
-    status: 'New Inquiry',
-    message: 'First generation learner from Malda seeking CUET PG study materials.',
-    createdAt: '2026-04-09T16:20:00Z'
-  }
-];
-
 export const AdminPage: React.FC = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [password, setPassword] = useState('');
   const [loginError, setLoginError] = useState('');
   
   // Tabs
-  const [activeTab, setActiveTab] = useState<'gallery' | 'crm' | 'ticker' | 'events' | 'settings'>('gallery');
+  const [activeTab, setActiveTab] = useState<'gallery' | 'crm' | 'ticker' | 'events' | 'patrons' | 'settings'>('gallery');
 
   // Core Data States
   const [stats, setStats] = useState<any>({});
   const [events, setEvents] = useState<any[]>([]);
   const [gallery, setGallery] = useState<any[]>([]);
-  const [submissions, setSubmissions] = useState<any[]>(demoSubmissions);
+  const [patrons, setPatrons] = useState<any[]>([]);
+  const [submissions, setSubmissions] = useState<any[]>([]);
+
+  // Patrons CMS Form State
+  const [editingPatronId, setEditingPatronId] = useState<string | null>(null);
+  const [patronFile, setPatronFile] = useState<File | null>(null);
+  const [newPatron, setNewPatron] = useState({
+    name: '',
+    role: 'Patron, The ShED Forum',
+    institution: '',
+    messageTitle: '',
+    quote: '',
+    fullMessage: '',
+    image: '',
+    featured: false
+  });
 
   // Gallery Filters & Hero State
   const [unitFilter, setUnitFilter] = useState<string>('all');
@@ -130,17 +93,41 @@ export const AdminPage: React.FC = () => {
   });
 
   const [toastMessage, setToastMessage] = useState('');
+  const [toastType, setToastType] = useState<'success' | 'error'>('success');
+  const [serverHealth, setServerHealth] = useState<any>(null);
 
-  const showToast = (msg: string) => {
+  const showToast = (msg: string, type: 'success' | 'error' = 'success') => {
+    setToastType(type);
     setToastMessage(msg);
-    setTimeout(() => setToastMessage(''), 3500);
+    setTimeout(() => setToastMessage(''), 4000);
+  };
+
+  const handleAuthError = (res: any) => {
+    if (res?.status === 401) {
+      localStorage.removeItem('shed_admin_token');
+      setIsAuthenticated(false);
+      setLoginError('Your session expired. Please sign in again.');
+      return true;
+    }
+    return false;
   };
 
   useEffect(() => {
+    ApiService.getHealth().then(setServerHealth);
     const token = localStorage.getItem('shed_admin_token');
     if (token) {
-      setIsAuthenticated(true);
-      loadDashboardData();
+      ApiService.verifyAdminSession().then((res) => {
+        if (res && res.success) {
+          setIsAuthenticated(true);
+          loadDashboardData();
+        } else {
+          localStorage.removeItem('shed_admin_token');
+          setIsAuthenticated(false);
+          if (res?.status === 401) {
+            setLoginError('Your session expired. Please sign in again.');
+          }
+        }
+      });
     }
   }, []);
 
@@ -162,12 +149,12 @@ export const AdminPage: React.FC = () => {
         }
       }
     });
+    ApiService.getPatrons().then((items) => {
+      if (items) setPatrons(items);
+    });
     ApiService.getContactSubmissions().then((data) => {
-      if (data && data.length > 0) {
-        const normalized = data.map((d: any) => ({ ...d, id: d.id || d._id }));
-        const serverIds = new Set(normalized.map((d: any) => d.id));
-        const nonDuplicateMock = demoSubmissions.filter(m => !serverIds.has(m.id));
-        setSubmissions([...normalized, ...nonDuplicateMock]);
+      if (data) {
+        setSubmissions(data.map((d: any) => ({ ...d, id: d.id || d._id })));
       }
     });
     ApiService.getTicker().then((ticker) => {
@@ -199,15 +186,76 @@ export const AdminPage: React.FC = () => {
     try {
       const data = await ApiService.getContactSubmissions();
       if (data) {
-        const normalized = data.map((d: any) => ({ ...d, id: d.id || d._id }));
-        const serverIds = new Set(normalized.map((d: any) => d.id));
-        const nonDuplicateMock = demoSubmissions.filter(m => !serverIds.has(m.id));
-        setSubmissions([...normalized, ...nonDuplicateMock]);
-        showToast(`✓ Synced leads from server (${data.length} live web inquiries)`);
+        setSubmissions(data.map((d: any) => ({ ...d, id: d.id || d._id })));
+        showToast(`✓ Synced live leads from MongoDB (${data.length} inquiries)`);
       }
     } finally {
       setTimeout(() => setIsRefreshing(false), 500);
     }
+  };
+
+  // Patrons CMS Handlers
+  const handleSavePatron = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newPatron.name.trim()) {
+      showToast('Patron name is required.', 'error');
+      return;
+    }
+    try {
+      const res = editingPatronId
+        ? await ApiService.updatePatron(editingPatronId, newPatron, patronFile)
+        : await ApiService.addPatron(newPatron, patronFile);
+      if (handleAuthError(res)) return;
+      if (!res?.success) {
+        showToast(res?.message || 'Failed to save patron.', 'error');
+        return;
+      }
+      const updated = await ApiService.getPatrons();
+      setPatrons(updated || []);
+      setEditingPatronId(null);
+      setPatronFile(null);
+      setNewPatron({
+        name: '',
+        role: 'Patron, The ShED Forum',
+        institution: '',
+        messageTitle: '',
+        quote: '',
+        fullMessage: '',
+        image: '',
+        featured: false
+      });
+      showToast(editingPatronId ? '✓ Patron updated!' : '✓ Patron added to MongoDB!');
+    } catch (err: any) {
+      showToast(err.message || 'Error saving patron.', 'error');
+    }
+  };
+
+  const handleEditPatron = (p: any) => {
+    setEditingPatronId(p.id || p._id);
+    setPatronFile(null);
+    setNewPatron({
+      name: p.name || '',
+      role: p.role || p.title || 'Patron, The ShED Forum',
+      institution: p.institution || p.designation || '',
+      messageTitle: p.messageTitle || '',
+      quote: p.quote || '',
+      fullMessage: p.fullMessage || '',
+      image: p.image || '',
+      featured: Boolean(p.featured)
+    });
+  };
+
+  const handleDeletePatron = async (p: any) => {
+    const id = p.id || p._id;
+    if (!id) return;
+    const res = await ApiService.deletePatron(id);
+    if (handleAuthError(res)) return;
+    if (!res?.success) {
+      showToast(res?.message || 'Failed to delete patron.', 'error');
+      return;
+    }
+    setPatrons((prev) => prev.filter((item) => (item.id || item._id) !== id));
+    showToast('Patron removed');
   };
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -252,28 +300,24 @@ export const AdminPage: React.FC = () => {
   const handleAddGallery = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedFile && !newGallery.url) {
-      showToast('Please select a photo file or enter an image URL');
+      showToast('Please select a photo file or enter an image URL', 'error');
       return;
     }
 
     setIsUploading(true);
     try {
       const res = await ApiService.addGalleryItem(newGallery, selectedFile);
+      if (handleAuthError(res)) return;
       if (res && res.success && res.data) {
         const created = { ...res.data, id: res.data.id || res.data._id };
         setGallery([created, ...gallery]);
         if (newGallery.isHero) {
           setActiveHeroImage(created.url);
         }
-        showToast('✓ Photo uploaded & saved to MongoDB Atlas!');
+        showToast('✓ Photo uploaded & saved to server!');
       } else {
-        const fallbackAsset = {
-          ...newGallery,
-          id: 'g_' + Date.now().toString(),
-          url: previewUrl || newGallery.url || '/gallery/jmi-unit/jmi-seminar-indoor-01.jpg'
-        };
-        setGallery([fallbackAsset, ...gallery]);
-        showToast('✓ Photo added to gallery!');
+        showToast(res?.message || 'Failed to upload photo.', 'error');
+        return;
       }
 
       // Reset Form
@@ -290,7 +334,7 @@ export const AdminPage: React.FC = () => {
       setSelectedFile(null);
       setPreviewUrl('');
     } catch (err: any) {
-      showToast(err.message || 'Upload error');
+      showToast(err.message || 'Upload error', 'error');
     } finally {
       setIsUploading(false);
     }
@@ -301,12 +345,17 @@ export const AdminPage: React.FC = () => {
     if (!targetId) return;
     try {
       if (!targetId.toString().startsWith('g_')) {
-        await ApiService.deleteGalleryItem(targetId);
+        const res = await ApiService.deleteGalleryItem(targetId);
+        if (handleAuthError(res)) return;
+        if (res && !res.success) {
+          showToast(res.message || 'Failed to delete gallery asset', 'error');
+          return;
+        }
       }
       setGallery(gallery.filter(g => (g.id || g._id) !== targetId));
       showToast('Asset removed from gallery');
     } catch (err: any) {
-      showToast(err.message || 'Error deleting gallery asset');
+      showToast(err.message || 'Error deleting gallery asset', 'error');
     }
   };
 
@@ -314,13 +363,18 @@ export const AdminPage: React.FC = () => {
   const handleAddEvent = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      await ApiService.addEvent(newEvent);
+      const res = await ApiService.addEvent(newEvent);
+      if (handleAuthError(res)) return;
+      if (!res?.success) {
+        showToast(res?.message || 'Error publishing event', 'error');
+        return;
+      }
       setNewEvent({ title: '', category: 'Coaching', date: '', summary: '', details: '', location: 'Online' });
       const updatedEvents = await ApiService.getEvents();
       if (updatedEvents) setEvents(updatedEvents);
-      showToast('Event / Announcement published live!');
+      showToast('✓ Event / Announcement published live!');
     } catch (err: any) {
-      showToast(err.message || 'Error publishing event');
+      showToast(err.message || 'Error publishing event', 'error');
     }
   };
 
@@ -328,11 +382,16 @@ export const AdminPage: React.FC = () => {
     const targetId = typeof item === 'string' ? item : (item.id || item._id);
     if (!targetId) return;
     try {
-      await ApiService.deleteEvent(targetId);
+      const res = await ApiService.deleteEvent(targetId);
+      if (handleAuthError(res)) return;
+      if (!res?.success) {
+        showToast(res?.message || 'Error deleting event', 'error');
+        return;
+      }
       setEvents(events.filter(e => (e.id || e._id) !== targetId));
       showToast('Event deleted');
     } catch (err: any) {
-      showToast(err.message || 'Error deleting event');
+      showToast(err.message || 'Error deleting event', 'error');
     }
   };
 
@@ -368,20 +427,30 @@ export const AdminPage: React.FC = () => {
   // Ticker Save Action
   const handleSaveTicker = async () => {
     try {
-      await ApiService.updateTicker(tickerConfig);
+      const res = await ApiService.updateTicker(tickerConfig);
+      if (handleAuthError(res)) return;
+      if (!res?.success) {
+        showToast(res?.message || 'Failed to update ticker', 'error');
+        return;
+      }
       showToast('✓ Homepage Live Announcement Ticker Saved & Updated!');
     } catch (err: any) {
-      showToast(err.message || 'Failed to update ticker');
+      showToast(err.message || 'Failed to update ticker', 'error');
     }
   };
 
   // NGO Settings Save Action
   const handleSaveNgoSettings = async () => {
     try {
-      await ApiService.updateNgoSettings(ngoSettings);
+      const res = await ApiService.updateNgoSettings(ngoSettings);
+      if (handleAuthError(res)) return;
+      if (!res?.success) {
+        showToast(res?.message || 'Failed to update settings', 'error');
+        return;
+      }
       showToast('✓ Global Contact Settings Saved to Server!');
     } catch (err: any) {
-      showToast(err.message || 'Failed to update settings');
+      showToast(err.message || 'Failed to update settings', 'error');
     }
   };
 
@@ -492,9 +561,17 @@ export const AdminPage: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="hidden sm:flex items-center gap-2 bg-emerald-500/20 text-emerald-300 px-3.5 py-1.5 rounded-xl text-xs font-bold border border-emerald-500/30">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span>Live Server Connected</span>
+          <div className={`hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold border ${
+            serverHealth?.online
+              ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
+              : 'bg-red-500/20 text-red-200 border-red-500/30'
+          }`}>
+            <span className={`w-2 h-2 rounded-full ${serverHealth?.online ? 'bg-emerald-400 animate-pulse' : 'bg-red-400'}`}></span>
+            <span>
+              {serverHealth?.online
+                ? (serverHealth.database?.includes('MongoDB') ? 'MongoDB Atlas Connected' : 'Server Online (In-Memory)')
+                : 'Backend Server Offline'}
+            </span>
           </div>
 
           <button
@@ -511,8 +588,12 @@ export const AdminPage: React.FC = () => {
 
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-5 py-3.5 rounded-[4px] shadow-sm border border-slate-700 text-xs font-bold flex items-center gap-2.5 animate-pulse">
-          <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
+        <div className={`fixed bottom-6 right-6 z-50 px-5 py-3.5 rounded-[4px] shadow-sm border text-xs font-bold flex items-center gap-2.5 ${
+          toastType === 'error'
+            ? 'bg-[#991B1B] text-white border-[#DC2626]'
+            : 'bg-slate-900 text-white border-slate-700'
+        }`}>
+          <CheckCircle2 className={`w-5 h-5 shrink-0 ${toastType === 'error' ? 'text-red-200' : 'text-emerald-400'}`} />
           <span>{toastMessage}</span>
         </div>
       )}
@@ -566,6 +647,18 @@ export const AdminPage: React.FC = () => {
         >
           <Calendar className="w-4 h-4 text-[#0050A0]" />
           <span>News & Events ({events.length})</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab('patrons')}
+          className={`px-4 sm:px-5 py-3 text-xs font-bold rounded-xl transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
+            activeTab === 'patrons' 
+              ? 'bg-white text-[#0050A0] shadow-sm font-black' 
+              : 'text-slate-600 hover:text-slate-900'
+          }`}
+        >
+          <MessageSquare className="w-4 h-4 text-[#006B26]" />
+          <span>Patrons CMS ({patrons.length})</span>
         </button>
 
         <button
@@ -1375,9 +1468,14 @@ export const AdminPage: React.FC = () => {
             </div>
 
             <button
-              onClick={() => {
-                ApiService.updateStats(stats);
-                showToast('✓ Impact Statistics Saved & Updated Live!');
+              onClick={async () => {
+                const res = await ApiService.updateStats(stats);
+                if (handleAuthError(res)) return;
+                if (res?.success) {
+                  showToast('✓ Impact Statistics Saved & Updated Live!');
+                } else {
+                  showToast(res?.message || 'Failed to save impact counters', 'error');
+                }
               }}
               className="bg-[#0050A0] text-white font-bold px-6 py-2.5 rounded-xl text-xs hover:bg-[#003B78] transition-all flex items-center gap-2 cursor-pointer shadow-md"
             >
@@ -1441,6 +1539,193 @@ export const AdminPage: React.FC = () => {
             </button>
           </div>
 
+        </div>
+      )}
+
+      {/* TAB: PATRONS & MESSAGES CMS */}
+      {activeTab === 'patrons' && (
+        <div className="space-y-8">
+          <form
+            onSubmit={handleSavePatron}
+            className="bg-white rounded-[6px] p-6 sm:p-8 border border-slate-200 space-y-5 shadow-sm"
+          >
+            <div className="flex items-center justify-between gap-4">
+              <div>
+                <h3 className="text-lg font-black text-slate-900">
+                  {editingPatronId ? 'Edit Patron Entry' : 'Add Patron & Message'}
+                </h3>
+                <p className="text-xs text-slate-500">
+                  Saved directly in MongoDB. Upload a portrait photo (Cloudinary) or paste an image URL.
+                </p>
+              </div>
+              {editingPatronId && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEditingPatronId(null);
+                    setPatronFile(null);
+                    setNewPatron({
+                      name: '',
+                      role: 'Patron, The ShED Forum',
+                      institution: '',
+                      messageTitle: '',
+                      quote: '',
+                      fullMessage: '',
+                      image: '',
+                      featured: false
+                    });
+                  }}
+                  className="text-xs font-bold text-[#4E5A68] hover:text-[#121820] underline cursor-pointer"
+                >
+                  Cancel Edit
+                </button>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Full Name *</label>
+                <input
+                  type="text"
+                  required
+                  value={newPatron.name}
+                  onChange={(e) => setNewPatron({ ...newPatron, name: e.target.value })}
+                  placeholder="e.g. Prof. Mujeebur Rahman"
+                  className="w-full px-3.5 py-2 rounded-[4px] border border-slate-300 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Role</label>
+                <input
+                  type="text"
+                  value={newPatron.role}
+                  onChange={(e) => setNewPatron({ ...newPatron, role: e.target.value })}
+                  className="w-full px-3.5 py-2 rounded-[4px] border border-slate-300 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Institution / Designation</label>
+                <input
+                  type="text"
+                  value={newPatron.institution}
+                  onChange={(e) => setNewPatron({ ...newPatron, institution: e.target.value })}
+                  placeholder="e.g. Professor, Jawaharlal Nehru University"
+                  className="w-full px-3.5 py-2 rounded-[4px] border border-slate-300 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Message Heading (Optional)</label>
+                <input
+                  type="text"
+                  value={newPatron.messageTitle}
+                  onChange={(e) => setNewPatron({ ...newPatron, messageTitle: e.target.value })}
+                  className="w-full px-3.5 py-2 rounded-[4px] border border-slate-300 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Portrait Image URL</label>
+                <input
+                  type="text"
+                  value={newPatron.image}
+                  onChange={(e) => setNewPatron({ ...newPatron, image: e.target.value })}
+                  placeholder="/images/patrons/... or https://..."
+                  className="w-full px-3.5 py-2 rounded-[4px] border border-slate-300 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Or Upload Portrait (Cloudinary)</label>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => setPatronFile(e.target.files?.[0] || null)}
+                  className="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-[3px] file:border-0 file:bg-[#EBF2FA] file:text-[#0050A0] file:font-bold"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">Pull Quote</label>
+              <input
+                type="text"
+                value={newPatron.quote}
+                onChange={(e) => setNewPatron({ ...newPatron, quote: e.target.value })}
+                className="w-full px-3.5 py-2 rounded-[4px] border border-slate-300 text-xs"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">Full Message (separate paragraphs with blank line)</label>
+              <textarea
+                rows={5}
+                value={newPatron.fullMessage}
+                onChange={(e) => setNewPatron({ ...newPatron, fullMessage: e.target.value })}
+                className="w-full px-3.5 py-2 rounded-[4px] border border-slate-300 text-xs"
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+              <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={newPatron.featured}
+                  onChange={(e) => setNewPatron({ ...newPatron, featured: e.target.checked })}
+                  className="rounded border-slate-300"
+                />
+                Feature prominently in alternating editorial spreads
+              </label>
+
+              <button
+                type="submit"
+                className="bg-[#0050A0] hover:bg-[#003B78] text-white font-bold px-6 py-2.5 rounded-[4px] text-xs inline-flex items-center gap-2 cursor-pointer"
+              >
+                <Save className="w-4 h-4" />
+                <span>{editingPatronId ? 'Update Patron' : 'Save Patron'}</span>
+              </button>
+            </div>
+          </form>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {patrons.map((p) => (
+              <div
+                key={p.id || p._id}
+                className="bg-white rounded-[6px] border border-slate-200 overflow-hidden flex flex-col"
+              >
+                <div className="aspect-[4/3] bg-slate-100 overflow-hidden">
+                  <img
+                    src={p.image}
+                    alt={p.name}
+                    className="w-full h-full object-cover object-top"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = '/images/hero/slide-3-campus.jpg';
+                    }}
+                  />
+                </div>
+                <div className="p-4 flex-1 flex flex-col justify-between gap-3">
+                  <div>
+                    <div className="font-bold text-sm text-slate-900">{p.name}</div>
+                    <div className="text-[11.5px] font-semibold text-[#006B26]">{p.institution || p.designation}</div>
+                    <p className="text-xs text-slate-500 mt-1 line-clamp-2">{p.quote}</p>
+                  </div>
+                  <div className="flex items-center gap-2 pt-2 border-t border-slate-100">
+                    <button
+                      type="button"
+                      onClick={() => handleEditPatron(p)}
+                      className="flex-1 text-[11px] font-bold px-3 py-1.5 bg-[#EBF2FA] text-[#0050A0] rounded-[3px] hover:bg-[#DCE9F7] cursor-pointer"
+                    >
+                      Edit
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleDeletePatron(p)}
+                      className="text-[11px] font-bold px-3 py-1.5 bg-red-50 text-[#D90416] rounded-[3px] hover:bg-red-100 cursor-pointer"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       )}
 

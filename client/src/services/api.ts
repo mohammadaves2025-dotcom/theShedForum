@@ -25,7 +25,45 @@ async function fetchWithFallback<T>(endpoint: string, fallbackData: T): Promise<
   }
 }
 
+async function parseJsonResponse(res: Response) {
+  let body: any = null;
+  try {
+    body = await res.json();
+  } catch {
+    body = null;
+  }
+  if (!res.ok) {
+    return {
+      success: false,
+      status: res.status,
+      message: body?.message || body?.error || `Request failed (HTTP ${res.status})`,
+      data: body?.data
+    };
+  }
+  return body || { success: true };
+}
+
 export const ApiService = {
+  async getHealth() {
+    try {
+      const res = await fetch(`${API_BASE}/health`);
+      if (!res.ok) return { online: false, status: 'offline' };
+      const json = await res.json();
+      return { online: true, ...json };
+    } catch {
+      return { online: false, status: 'offline' };
+    }
+  },
+
+  async verifyAdminSession() {
+    try {
+      const res = await fetch(`${API_BASE}/admin/verify`, { headers: getAuthHeaders(false) });
+      return await parseJsonResponse(res);
+    } catch {
+      return { success: false, status: 0, message: 'Unable to reach backend server.' };
+    }
+  },
+
   async getStats() {
     return fetchWithFallback('/stats', initialData.stats);
   },
@@ -37,10 +75,9 @@ export const ApiService = {
         headers: getAuthHeaders(true),
         body: JSON.stringify(newStats)
       });
-      return await res.json();
-    } catch (e) {
-      initialData.stats = { ...initialData.stats, ...newStats };
-      return { success: true, data: initialData.stats };
+      return await parseJsonResponse(res);
+    } catch {
+      return { success: false, message: 'Unable to reach backend server.' };
     }
   },
 
@@ -61,6 +98,96 @@ export const ApiService = {
     return fetchWithFallback('/patrons', initialData.patrons);
   },
 
+  async addPatron(patronData: any, file?: File | null) {
+    try {
+      if (file) {
+        const fd = new FormData();
+        fd.append('image', file);
+        Object.entries(patronData).forEach(([k, v]) => {
+          if (k !== 'image' && v !== undefined && v !== null) fd.append(k, String(v));
+        });
+        const res = await fetch(`${API_BASE}/patrons`, {
+          method: 'POST',
+          headers: getAuthHeaders(false),
+          body: fd
+        });
+        return await parseJsonResponse(res);
+      }
+      const res = await fetch(`${API_BASE}/patrons`, {
+        method: 'POST',
+        headers: getAuthHeaders(true),
+        body: JSON.stringify(patronData)
+      });
+      return await parseJsonResponse(res);
+    } catch {
+      return { success: false, message: 'Unable to reach backend server.' };
+    }
+  },
+
+  async updatePatron(id: string, patronData: any, file?: File | null) {
+    try {
+      if (file) {
+        const fd = new FormData();
+        fd.append('image', file);
+        Object.entries(patronData).forEach(([k, v]) => {
+          if (k !== 'image' && v !== undefined && v !== null) fd.append(k, String(v));
+        });
+        const res = await fetch(`${API_BASE}/patrons/${id}`, {
+          method: 'PUT',
+          headers: getAuthHeaders(false),
+          body: fd
+        });
+        return await parseJsonResponse(res);
+      }
+      const res = await fetch(`${API_BASE}/patrons/${id}`, {
+        method: 'PUT',
+        headers: getAuthHeaders(true),
+        body: JSON.stringify(patronData)
+      });
+      return await parseJsonResponse(res);
+    } catch {
+      return { success: false, message: 'Unable to reach backend server.' };
+    }
+  },
+
+  async deletePatron(id: string) {
+    try {
+      const res = await fetch(`${API_BASE}/patrons/${id}`, {
+        method: 'DELETE',
+        headers: getAuthHeaders(false)
+      });
+      return await parseJsonResponse(res);
+    } catch {
+      return { success: false, message: 'Unable to reach backend server.' };
+    }
+  },
+
+  async updateEvent(id: string, eventData: any) {
+    try {
+      const res = await fetch(`${API_BASE}/events/${id}`, {
+        method: 'PUT',
+        headers: getAuthHeaders(true),
+        body: JSON.stringify(eventData)
+      });
+      return await parseJsonResponse(res);
+    } catch {
+      return { success: false, message: 'Unable to reach backend server.' };
+    }
+  },
+
+  async updateGalleryItem(id: string, itemData: any) {
+    try {
+      const res = await fetch(`${API_BASE}/gallery/${id}`, {
+        method: 'PUT',
+        headers: getAuthHeaders(true),
+        body: JSON.stringify(itemData)
+      });
+      return await parseJsonResponse(res);
+    } catch {
+      return { success: false, message: 'Unable to reach backend server.' };
+    }
+  },
+
   async getEvents() {
     return fetchWithFallback('/events', initialData.events);
   },
@@ -72,19 +199,18 @@ export const ApiService = {
         headers: getAuthHeaders(true),
         body: JSON.stringify(eventData)
       });
-      return await res.json();
-    } catch (e) {
-      const newEvent = { id: Date.now().toString(), ...eventData };
-      initialData.events.unshift(newEvent);
-      return { success: true, data: newEvent };
+      return await parseJsonResponse(res);
+    } catch {
+      return { success: false, message: 'Unable to reach backend server.' };
     }
   },
 
   async deleteEvent(id: string) {
     try {
-      await fetch(`${API_BASE}/events/${id}`, { method: 'DELETE', headers: getAuthHeaders(false) });
-    } catch (e) {
-      initialData.events = initialData.events.filter((e: any) => e.id !== id);
+      const res = await fetch(`${API_BASE}/events/${id}`, { method: 'DELETE', headers: getAuthHeaders(false) });
+      return await parseJsonResponse(res);
+    } catch {
+      return { success: false, message: 'Unable to reach backend server.' };
     }
   },
 
@@ -110,7 +236,7 @@ export const ApiService = {
           headers: getAuthHeaders(false),
           body: formData
         });
-        return await res.json();
+        return await parseJsonResponse(res);
       }
 
       const res = await fetch(`${API_BASE}/gallery`, {
@@ -118,11 +244,9 @@ export const ApiService = {
         headers: getAuthHeaders(true),
         body: JSON.stringify(item)
       });
-      return await res.json();
-    } catch (e) {
-      const newItem = { id: 'g_' + Date.now().toString(), ...item };
-      initialData.gallery.unshift(newItem);
-      return { success: true, data: newItem };
+      return await parseJsonResponse(res);
+    } catch {
+      return { success: false, message: 'Unable to reach backend server.' };
     }
   },
 
@@ -135,17 +259,18 @@ export const ApiService = {
         headers: getAuthHeaders(false),
         body: formData
       });
-      return await res.json();
-    } catch (e) {
-      return { success: false, message: 'Upload failed' };
+      return await parseJsonResponse(res);
+    } catch {
+      return { success: false, message: 'Upload failed — unable to reach server.' };
     }
   },
 
   async deleteGalleryItem(id: string) {
     try {
-      await fetch(`${API_BASE}/gallery/${id}`, { method: 'DELETE', headers: getAuthHeaders(false) });
-    } catch (e) {
-      initialData.gallery = initialData.gallery.filter((g: any) => g.id !== id);
+      const res = await fetch(`${API_BASE}/gallery/${id}`, { method: 'DELETE', headers: getAuthHeaders(false) });
+      return await parseJsonResponse(res);
+    } catch {
+      return { success: false, message: 'Unable to reach backend server.' };
     }
   },
 
@@ -235,9 +360,9 @@ export const ApiService = {
         headers: getAuthHeaders(true),
         body: JSON.stringify(tickerData)
       });
-      return await res.json();
-    } catch (e) {
-      return { success: true, data: tickerData };
+      return await parseJsonResponse(res);
+    } catch {
+      return { success: false, message: 'Unable to reach backend server.' };
     }
   },
 
@@ -259,9 +384,9 @@ export const ApiService = {
         headers: getAuthHeaders(true),
         body: JSON.stringify(settingsData)
       });
-      return await res.json();
-    } catch (e) {
-      return { success: true, data: settingsData };
+      return await parseJsonResponse(res);
+    } catch {
+      return { success: false, message: 'Unable to reach backend server.' };
     }
   },
 
